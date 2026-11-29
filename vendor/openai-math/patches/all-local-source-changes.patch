@@ -1,0 +1,638 @@
+--- a/OAI/Combinatorics/SharpThreshold/BlockAverage.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockAverage.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
+-
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: f67301d373f989729aa44f915b16ec14c6807eb619a905f76bf228eb399458d8
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
++
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v w
+--- a/OAI/Combinatorics/SharpThreshold/BlockCapture.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockCapture.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: fb9da935a5f5312f10a7d8c3bc81585f1c46789f05dd48b446f8edf50651d5d5
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/BlockCounting.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockCounting.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
+-
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: c94e246de97e27d8bc02ee0be8d06996a957198c7fcf1329dd39fa99f2a78968
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
++
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/BlockSize.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockSize.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: bec950832b2b2689b8881f5aa96145b163df898deb70a2e986b1f94ca81e1487
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: c596b770b97d1418c508124b4aa77284c241f420a0f5090f3026d67bcd5d6fe8
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v w
+--- a/OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean
++++ b/OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 3003b77b7faa1560b5eb60740453e475ee167e6e9d856dd1409e015d64061d9f
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean
++++ b/OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 5e42c05e4c93469eaff26c1081fffdbb69ba4f770f5fcfa52fb53827f638594e
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/FourierBasis.lean
++++ b/OAI/Combinatorics/SharpThreshold/FourierBasis.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: aeceae8f3086db576592717ad941a9001720d2cd03ec0f65a46389ba48289b00
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean
++++ b/OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 5588f4bdde133db99d29f8914beb0c3045ee90eace84e578bb712edb8a94846e
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean
++++ b/OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: d54971b5a9967e57a703865f88b7acb79c818a773320fb7ae9fe06689921424c
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: b06629c42094e915ecb007798c5a7af725cdf7cf0a8640538000ae1d0a46bf6e
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 582e539f39f60f3d39b957d13a0427356f7415795b12f856827b09e3b361bc8d
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 8ba317bab53aa0c378b2a1ceaa7c22e852adcfa7a0374a8572977999e954dec8
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/Model.lean
++++ b/OAI/Combinatorics/SharpThreshold/Model.lean
+@@ -1,4 +1,15 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 356b3bd7227c834e46f41357b749fc87918a142cb0dd7ec0041ec411075ef73d
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
++
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
+ 
+ namespace OAI
+ 
+--- a/OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean
++++ b/OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 666b73aa488de05d390a63ed2becee16045d64863ab3d1f0180e92fe28eed4e5
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean
++++ b/OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 1152335228224f263d816d477ae9a358499fecbbfbd0dd93a7d903f97fba4f93
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean
++++ b/OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 045422fa557e15485d93055d97803bd82b3817dbe89401d1e46cc545442edff7
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/RussoReindex.lean
++++ b/OAI/Combinatorics/SharpThreshold/RussoReindex.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: c9d6645fd197d4e09d45733d2c3176985a99e89d2eca0c9009688b16c98a714f
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/SpectralBounds.lean
++++ b/OAI/Combinatorics/SharpThreshold/SpectralBounds.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
+-
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 5c2c4590923430b80d9e4b481a68d5d8072e7208887abec648a8ff937e0894cd
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
++
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/SupportDegree.lean
++++ b/OAI/Combinatorics/SharpThreshold/SupportDegree.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: a42f39e43aa555d3ec9c888957f3b8854e8c1d19dc921c03e7911a5477c158eb
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/TwoPoint.lean
++++ b/OAI/Combinatorics/SharpThreshold/TwoPoint.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: bd6149be25c3c9cacd32dd2d9ffe85123ad758f58a7efd429aad778aee61299a
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/VarianceConstants.lean
++++ b/OAI/Combinatorics/SharpThreshold/VarianceConstants.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: 2bf2149129917888c48b588ff31e56582dbd7bc16ac94fded25e680fb8d55501
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Probability/RandomSAT/Model.lean
++++ b/OAI/Probability/RandomSAT/Model.lean
+@@ -1,5 +1,24 @@
+-import Mathlib
++/-
++Vendored from https://github.com/openai/math at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a.
++Local change: the import header uses the precise imports from the completed
++186-01 build in place of the upstream Mathlib umbrella import.
++All mathematical declarations and proof bodies are unchanged.
++Upstream source SHA256: b40f7cbd50cf2d301fda3b19ecafe8a9c571667ae5a4c855766afc1217ae35f5
++See PROVENANCE.json and patches/minimal-imports.patch.
++-/
+ 
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ /-!

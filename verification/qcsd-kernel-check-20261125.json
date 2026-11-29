@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-25",
+  "project": "qcsd-subexponential",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "cslib_rev": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "target_theorem": "QCSD_main",
+  "method": "Clean-room Lake build of Master_QCSD_Main and strict Lean kernel axiom audit via Verify.lean.",
+  "passed": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axioms_exactly_standard_three": true,
+  "total_lean_files": 17,
+  "total_lines": 59862
+}

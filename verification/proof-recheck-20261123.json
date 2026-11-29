@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-23",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "upstream_openai_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "method": "Fresh compilation of unchanged proof/context files into isolated outputs; exact target-type checks; strict axiom audit. Fixed upstream dependency artifacts were reused for this recheck.",
+  "results": {
+    "186-01": {
+      "passed": true,
+      "original_proof_and_context_bytes_preserved": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_exactly_standard_three": true,
+      "compiled_artifact_hashes_verified": true,
+      "main_proof_trust_level": 0
+    },
+    "116-zero-characteristic": {
+      "passed": true,
+      "original_proof_and_context_bytes_preserved": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_exactly_standard_three": true,
+      "compiled_artifact_hashes_verified": true,
+      "main_proof_trust_level": 0
+    }
+  },
+  "scope_note": "This records the earlier proof recheck. A fresh build of the vendored OpenAI dependency sources in this repository is a separate validation."
+}

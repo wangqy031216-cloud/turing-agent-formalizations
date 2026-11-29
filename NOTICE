@@ -1,0 +1,53 @@
+Turing Agent Formalizations — Attribution and Source Provenance
+===============================================================
+
+This repository is a continuously maintained archive of machine-checked Lean 4
+formalizations. Individual packages under `problems/` preserve their original
+verified Lean source files byte for byte.
+
+1. Subexponential QCSD under Tensor Contraction (`problems/qcsd-subexponential`)
+--------------------------------------------------------------------------------
+Complete Lean 4.35.0 formalization (~59,900 lines, Mathlib + Cslib) of `QCSD_main`
+for general two-block binary Quasi-Cyclic Syndrome Decoding (Exact, Separated, and
+Upper-bound weight variants) under the exact Boolean tensor-network contraction
+hypothesis `QCSD_TC10`. Recorded file hashes are stored in `provenance/qcsd-sources.json`.
+
+2. OpenAI Math Formalizations (`problems/116-zero-characteristic`, `186-01`, `235-random-3sat`)
+-----------------------------------------------------------------------------------------------
+OpenAI Math Lean proofs
+Attribution and source provenance
+
+This distribution includes Lean source derived from:
+
+  Repository: https://github.com/openai/math
+  Pinned commit: 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a
+  Upstream license: Apache License, Version 2.0
+
+The accompanying LICENSE reproduces the license text from that upstream
+commit. Existing copyright, patent, trademark, and attribution notices in
+the redistributed source are retained.
+
+Mathematical source papers:
+
+  A uniform influence bound for hypergraph properties
+  (October 5, 2026).
+
+  One Rational Matrix Hitting Point for Noncommutative Formulas
+  (September 24, 2026).
+
+The matrix-hitting export concerns the second paper's characteristic-zero
+main theorem. Its statement quantifies over every characteristic-zero
+coefficient field and division-free noncommutative formula of bounded size.
+The export uses OpenAI Math's existing FormulaHitting library. The
+positive-characteristic paper is a separate result outside this export.
+
+Publication change policy:
+
+  Preserve the archived declaration statements and proof bodies. Allow only
+  documented import/module-layout and build-packaging adjustments needed
+  for the standalone project. Mark each modified Lean file prominently,
+  and record the original path, pinned source identity, original hash,
+  published hash, and change description in the provenance manifest.
+
+This NOTICE records attribution and provenance. It does not change the
+terms of the accompanying Apache License.

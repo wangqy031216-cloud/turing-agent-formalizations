@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "repository": "turing-agent-formalizations",
+  "status": "actively-maintained",
+  "description": "Living archive of kernel-verified Lean 4 mathematical and theoretical computer science formalizations produced with Turing Agent.",
+  "portal_url": "https://wangqy031216-cloud.github.io/turing-agent/",
+  "allowed_standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "shared_vendors": [
+    {
+      "id": "openai-math",
+      "path": "vendor/openai-math",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "upstream_url": "https://github.com/openai/math",
+      "upstream_rev": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a"
+    }
+  ],
+  "entries": [
+    {
+      "id": "qcsd-subexponential",
+      "title": "Conditional Subexponential Algorithm for General Binary QCSD under Tensor Contraction",
+      "category": "Coding Theory & Fine-Grained Complexity",
+      "collection": "Research Paper Formalization",
+      "added_at": "2026-11-25",
+      "status": "verified",
+      "path": "problems/qcsd-subexponential",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "shared_vendor": null,
+      "cache_package_dir": "problems/qcsd-subexponential",
+      "build_targets": [
+        "Master_QCSD_Main"
+      ],
+      "verify_file": "Verify.lean",
+      "theorem": "QCSD_main",
+      "lean_files": 17,
+      "lines": 59862,
+      "provenance_manifest": "provenance/qcsd-sources.json",
+      "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#qcsd-subexponential",
+      "standalone_archive": "https://github.com/wangqy031216-cloud/qcsd-subexponential-lean"
+    },
+    {
+      "id": "186-01",
+      "title": "A Uniform Influence Bound for Hypergraph Properties",
+      "category": "Probabilistic Combinatorics & Boolean Analysis",
+      "collection": "OpenAI Math (186-01)",
+      "added_at": "2026-11-23",
+      "status": "verified",
+      "path": "problems/186-01",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "shared_vendor": "openai-math",
+      "cache_package_dir": "vendor/openai-math",
+      "build_targets": [
+        "+PaperContext",
+        "+ProofSteps",
+        "+FinalProof",
+        "+Verification"
+      ],
+      "verify_file": "Verification.lean",
+      "theorem": "ProofTarget_186",
+      "lean_files": 4,
+      "lines": 1951,
+      "provenance_manifest": "provenance/proof-sources.json",
+      "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-186-ds",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#hypergraph-influence",
+      "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
+    },
+    {
+      "id": "235-random-3sat",
+      "title": "Linear Variance Upper Bound for the Random 3-SAT Hitting Time",
+      "category": "Random Constraint Satisfaction",
+      "collection": "OpenAI Math (235-02)",
+      "added_at": "2026-11-23",
+      "status": "verified",
+      "path": "problems/235-random-3sat",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "shared_vendor": "openai-math",
+      "cache_package_dir": "vendor/openai-math",
+      "build_targets": [
+        "+PaperContext",
+        "+ProofSteps",
+        "+FinalProof",
+        "+Verification"
+      ],
+      "verify_file": "Verification.lean",
+      "theorem": "Random3Sat.variance_upper_bound",
+      "lean_files": 4,
+      "lines": 3106,
+      "provenance_manifest": "provenance/235-sources.json",
+      "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-235",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#random-3sat",
+      "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
+    },
+    {
+      "id": "116-zero-characteristic",
+      "title": "Algorithmic Uniform Rational Matrix Hitting Points (Characteristic Zero)",
+      "category": "Algebraic Complexity",
+      "collection": "OpenAI Math (116-01)",
+      "added_at": "2026-11-23",
+      "status": "verified",
+      "path": "problems/116-zero-characteristic",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "shared_vendor": "openai-math",
+      "cache_package_dir": "vendor/openai-math",
+      "build_targets": [
+        "+PaperContext",
+        "+FinalProof",
+        "+Verification"
+      ],
+      "verify_file": "Verification.lean",
+      "theorem": "ProofTarget_116",
+      "lean_files": 3,
+      "lines": 53,
+      "provenance_manifest": "provenance/proof-sources.json",
+      "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-116",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#matrix-hitting",
+      "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
+    }
+  ]
+}

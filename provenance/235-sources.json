@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "source_repository": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs",
+  "proof_files": [
+    {
+      "project": "235-random-3sat",
+      "path": "problems/235-random-3sat/PaperContext.lean",
+      "sha256": "48905ebd7c1c66802560658017913a5b2b04fc19aebe5c2abe9b252ee146d650",
+      "bytes": 7608,
+      "lines": 170,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "235-random-3sat",
+      "path": "problems/235-random-3sat/ProofSteps.lean",
+      "sha256": "6122a5537d5ce0c04869a3d0e95dbb00189fb779445c2f261a802c1044bba394",
+      "bytes": 155487,
+      "lines": 2796,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "235-random-3sat",
+      "path": "problems/235-random-3sat/FinalProof.lean",
+      "sha256": "85f76dfbd9b59cbac8965dcf26c55c4f8b9bf92dfde9332acb63b2fb0a1695c0",
+      "bytes": 7258,
+      "lines": 116,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "235-random-3sat",
+      "path": "problems/235-random-3sat/Verification.lean",
+      "sha256": "d72a93aa8cb8dda49c29fd7b4806f2df746f7e595b70028b595e234800f40ed1",
+      "bytes": 1102,
+      "lines": 24,
+      "unchanged_original_artifact": true
+    }
+  ]
+}

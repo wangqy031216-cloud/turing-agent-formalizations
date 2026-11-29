@@ -1,0 +1,271 @@
+{
+  "source": "235-lean proof package",
+  "files": [
+    {
+      "module": "OAI.Probability.SATVariance.BlockKilling",
+      "path": "OAI/Probability/SATVariance/BlockKilling.lean",
+      "vendored_sha256": "a79e3c9b492c4e93b83408f22f0133342b49a77f5c83f48a6b69eae172216e3d",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.FrozenReplacement"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.BystanderStops",
+      "path": "OAI/Probability/SATVariance/BystanderStops.lean",
+      "vendored_sha256": "3a285b2d6e13fc0948876ac10ad21a36c29e913f80f86846871e2f940c4d0050",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.ShuffleAverages"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.BystanderVariance",
+      "path": "OAI/Probability/SATVariance/BystanderVariance.lean",
+      "vendored_sha256": "87803fbc65041b6568e31580733dc52b7dd380038962bca0aa92ec47b9cc8cb0",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.SentinelBridge"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.CapBridge",
+      "path": "OAI/Probability/SATVariance/CapBridge.lean",
+      "vendored_sha256": "776a3c0c8497e0b8f0640197b70216ec0113d8639c8d20f8b35c00ee8437189a",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.CappedUpper"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.CappedUpper",
+      "path": "OAI/Probability/SATVariance/CappedUpper.lean",
+      "vendored_sha256": "bae0d80b75960e7283811d99a52628ceead5181f09766ba4f8f1d84c11a7dd4b",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.OmissionCompression",
+        "OAI.Probability.SATVariance.LinearUpper"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.ClauseCombinatorics",
+      "path": "OAI/Probability/SATVariance/ClauseCombinatorics.lean",
+      "vendored_sha256": "2fde717da33ff1e579e253383c5d1b3e76b3ed705cf489c3fec8b8c1194e6edb",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.Model"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.CountMoments",
+      "path": "OAI/Probability/SATVariance/CountMoments.lean",
+      "vendored_sha256": "497ee7d79ce661bde0c14affbc0580a3dc5d161be20af92d47695976588e71fb",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.WeightedRewards"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.FailureWindows",
+      "path": "OAI/Probability/SATVariance/FailureWindows.lean",
+      "vendored_sha256": "66aa3434039cb54078b592a7d5fa23d0d3fdf63ca90f2420f8838bc0d0c9f6e5",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.BystanderVariance"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.FiberRefresh",
+      "path": "OAI/Probability/SATVariance/FiberRefresh.lean",
+      "vendored_sha256": "184a7f10c660e3caf282571167178d05528716840ae46b6fb104dc83cedf78c3",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.RootDisintegration"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.FiniteVariance",
+      "path": "OAI/Probability/SATVariance/FiniteVariance.lean",
+      "vendored_sha256": "7da346ba79a16ea8c8a20a8df9a02af6dbb23b3e10288ce3c71039e6315f1581",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.Moments"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.FirstFailure",
+      "path": "OAI/Probability/SATVariance/FirstFailure.lean",
+      "vendored_sha256": "9b01933b5fad3d2b134a7fb186a8602a3e6e0634034715f6f78c6128bd83ce97",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.ClauseCombinatorics"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.FrozenReplacement",
+      "path": "OAI/Probability/SATVariance/FrozenReplacement.lean",
+      "vendored_sha256": "1e1515c47e1b9a5fc701fcc654299478bc866dd447e012dd8cad93a678aa80bb",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.FirstFailure"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.HallSatisfiability",
+      "path": "OAI/Probability/SATVariance/HallSatisfiability.lean",
+      "vendored_sha256": "11928e0b4f37111d70b33fe58d9aba7cf8a7d8f021af210091ec7a9ec1a06960",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.CapBridge"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.HiddenTests",
+      "path": "OAI/Probability/SATVariance/HiddenTests.lean",
+      "vendored_sha256": "a9edee8d9043e0249255493bc23c6ca406c69beb0aa0e25baf2134ade14c2bf5",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.PairEvolution"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.InsertionVariance",
+      "path": "OAI/Probability/SATVariance/InsertionVariance.lean",
+      "vendored_sha256": "e36c8e7adbdadb19ad2d32887c5df7889fa041c13ba3209d215bad3ff8ae3d2c",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.BystanderStops"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.IsolatedSupports",
+      "path": "OAI/Probability/SATVariance/IsolatedSupports.lean",
+      "vendored_sha256": "b25009ab4beaa79c0ac2ce9d226213c132ac97f7dc04981b37911ee68d55c5e1",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.InsertionVariance"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.LifetimePotential",
+      "path": "OAI/Probability/SATVariance/LifetimePotential.lean",
+      "vendored_sha256": "15077d1f86ab1df004450bbc83c6546289b077019bda366601cdf73425af0d55",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.OccupationBounds"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.LifetimeSharpness",
+      "path": "OAI/Probability/SATVariance/LifetimeSharpness.lean",
+      "vendored_sha256": "1facaf8c48ecb38af1f747bae955caf5d410edbb59289702f10544003b47dc17",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.SharpnessEstimates"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.LinearUpper",
+      "path": "OAI/Probability/SATVariance/LinearUpper.lean",
+      "vendored_sha256": "70a9329cb347e843b1551130e53572c5ba2160e3773017cdf679dae049db37a4",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.SupportProbabilities",
+        "OAI.Probability.SATVariance.Potential3"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.MarkovReplacement",
+      "path": "OAI/Probability/SATVariance/MarkovReplacement.lean",
+      "vendored_sha256": "cb790d963c0782704c10bb200be8f3e6ff6f51cf50272da5f7e7e77a3946d4ea",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.BlockKilling"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.Model",
+      "path": "OAI/Probability/SATVariance/Model.lean",
+      "vendored_sha256": "071b18dd85a659895b171b8f2881c567457f5412a123c63f2621483119880929",
+      "actual_imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.Moments",
+      "path": "OAI/Probability/SATVariance/Moments.lean",
+      "vendored_sha256": "40e9e495188d6b8d0f7217c3f7d0aa0b7f93335cf2aa514c6d30cccf8fb5433c",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.MarkovReplacement"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.OccupationBounds",
+      "path": "OAI/Probability/SATVariance/OccupationBounds.lean",
+      "vendored_sha256": "6fc6c593e241e2dc5595db2926733a588f9afc5db353ac6b70fb8bbc98532bf9",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.FiniteVariance"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.OmissionCompression",
+      "path": "OAI/Probability/SATVariance/OmissionCompression.lean",
+      "vendored_sha256": "224e352aaf6979d4d5ffdd4049c730c2c2c6522a9fe8b6a67e9a000719843109",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.SupportProbabilities"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.PairEvolution",
+      "path": "OAI/Probability/SATVariance/PairEvolution.lean",
+      "vendored_sha256": "66b367b766b22515e8d4ba2a753ce07f35b906e33d6d73a9c10649b251d3eb57",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.FiberRefresh"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.Potential3",
+      "path": "OAI/Probability/SATVariance/Potential3.lean",
+      "vendored_sha256": "0e89c181587267ad8b123a3f0c37c9f269efaae226df745ac89663789b5a826c",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.LifetimePotential"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.RootDisintegration",
+      "path": "OAI/Probability/SATVariance/RootDisintegration.lean",
+      "vendored_sha256": "4ccaf6f19caec8837159ebf36c3b85fac7d31310a680fca223e02165d7b9a949",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.LifetimePotential"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.SentinelBridge",
+      "path": "OAI/Probability/SATVariance/SentinelBridge.lean",
+      "vendored_sha256": "f2c4eb7bdfed23589d384206317f5181d0ca00a239218c76e848424fefc1a0f4",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.IsolatedSupports"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.SharpnessEstimates",
+      "path": "OAI/Probability/SATVariance/SharpnessEstimates.lean",
+      "vendored_sha256": "0381c3ec96a27dd456068f5736fd4716cdb6a3e5e5c66bf9cd832d9e0a75177f",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.Subcube"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.ShuffleAverages",
+      "path": "OAI/Probability/SATVariance/ShuffleAverages.lean",
+      "vendored_sha256": "f47290e9c75733b81974d2d7225d94c389211b08f16cbce3b7f643ff899764d3",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.HallSatisfiability"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.Subcube",
+      "path": "OAI/Probability/SATVariance/Subcube.lean",
+      "vendored_sha256": "c8b113af67a744cbc7f107df863dfe4abed5140051ea81f7e2c0594deedcd3eb",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.HallSatisfiability"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.SupportProbabilities",
+      "path": "OAI/Probability/SATVariance/SupportProbabilities.lean",
+      "vendored_sha256": "ac6cc3162200ae2b5db5ea383173b7171cd87c885f5091a858ce83ae9c77da2d",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.CountMoments"
+      ]
+    },
+    {
+      "module": "OAI.Probability.SATVariance.WeightedRewards",
+      "path": "OAI/Probability/SATVariance/WeightedRewards.lean",
+      "vendored_sha256": "084dc694788eb98254eba8c8f522d0c762023cd336f866aa8efb74b8b72d2b90",
+      "actual_imports": [
+        "OAI.Probability.SATVariance.HiddenTests"
+      ]
+    }
+  ]
+}

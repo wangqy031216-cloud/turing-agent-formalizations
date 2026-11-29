@@ -1,0 +1,450 @@
+--- a/OAI/Combinatorics/SharpThreshold/BlockAverage.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockAverage.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v w
+--- a/OAI/Combinatorics/SharpThreshold/BlockCapture.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockCapture.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/BlockCounting.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockCounting.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/BlockSize.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockSize.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean
++++ b/OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v w
+--- a/OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean
++++ b/OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean
++++ b/OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/FourierBasis.lean
++++ b/OAI/Combinatorics/SharpThreshold/FourierBasis.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean
++++ b/OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean
++++ b/OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean
++++ b/OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/Model.lean
++++ b/OAI/Combinatorics/SharpThreshold/Model.lean
+@@ -1,4 +1,6 @@
+-import Mathlib
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
+ 
+ namespace OAI
+ 
+--- a/OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean
++++ b/OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u v
+--- a/OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean
++++ b/OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean
++++ b/OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/RussoReindex.lean
++++ b/OAI/Combinatorics/SharpThreshold/RussoReindex.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/SpectralBounds.lean
++++ b/OAI/Combinatorics/SharpThreshold/SpectralBounds.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/SupportDegree.lean
++++ b/OAI/Combinatorics/SharpThreshold/SupportDegree.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ universe u
+--- a/OAI/Combinatorics/SharpThreshold/TwoPoint.lean
++++ b/OAI/Combinatorics/SharpThreshold/TwoPoint.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Combinatorics/SharpThreshold/VarianceConstants.lean
++++ b/OAI/Combinatorics/SharpThreshold/VarianceConstants.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ noncomputable section
+--- a/OAI/Probability/RandomSAT/Model.lean
++++ b/OAI/Probability/RandomSAT/Model.lean
+@@ -1,5 +1,15 @@
+-import Mathlib
+-
++import Mathlib.Probability.ProbabilityMassFunction.Constructions
++import Mathlib.Analysis.SpecialFunctions.Pow.Real
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.NormNum
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.FieldSimp
++import Mathlib.Tactic.FinCases
++import Mathlib.Tactic.FunProp
+ namespace OAI
+ 
+ /-!

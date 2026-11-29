@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "proof_files": [
+    {
+      "project": "186-01",
+      "path": "problems/186-01/PaperContext.lean",
+      "sha256": "3c7b2f162557018c1a7018c355490915f92d0de3f64a9e8cefc12cdce14385cb",
+      "bytes": 1628,
+      "lines": 42,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "186-01",
+      "path": "problems/186-01/ProofSteps.lean",
+      "sha256": "2065262dee904cab8e9ad70ceec39c398fcd2a891fe0fb068bd5ffc344e04170",
+      "bytes": 77677,
+      "lines": 1516,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "186-01",
+      "path": "problems/186-01/FinalProof.lean",
+      "sha256": "b12b2c4784391087c3cd7369884ff24b47fc83698349ddfb6911d29f29b1e4f1",
+      "bytes": 20673,
+      "lines": 380,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "116-zero-characteristic",
+      "path": "problems/116-zero-characteristic/PaperContext.lean",
+      "sha256": "1b8290099d9885dacd1a280609b64cd9bcfc2861fdbd1aa37939d549b8d2d258",
+      "bytes": 60,
+      "lines": 3,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "116-zero-characteristic",
+      "path": "problems/116-zero-characteristic/FinalProof.lean",
+      "sha256": "cb70eaa91575d8d1c31658bc318cd32c8b3df4e5d34bd5a9d795b5bdbaee90f7",
+      "bytes": 1241,
+      "lines": 25,
+      "unchanged_original_artifact": true
+    }
+  ],
+  "openai_sources_manifest": "vendor/openai-math/PROVENANCE.json",
+  "scope": {
+    "186-01": "Main variance-influence inequality for uniform hypergraph properties",
+    "116-zero-characteristic": "Characteristic-zero CompleteTheorem; reuse/bridge of existing OpenAI library results"
+  }
+}

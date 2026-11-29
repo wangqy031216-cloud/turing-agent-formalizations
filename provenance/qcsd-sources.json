@@ -1,0 +1,148 @@
+{
+  "format_version": 1,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "cslib_rev": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "source_repository": "https://github.com/wangqy031216-cloud/qcsd-subexponential-lean",
+  "total_lean_files": 17,
+  "total_lines": 59862,
+  "total_bytes": 3234756,
+  "proof_files": [
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch1_Recovery.lean",
+      "sha256": "4bf93d64f194f96420de0a4c21d283d8c607d8f92b99b1413b7dd5db52d2741f",
+      "bytes": 519526,
+      "lines": 9814,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch2_Algebra.lean",
+      "sha256": "5a0ea45b486598f10fac85b9baf4a74a854bfa660c5de9e36a05b3acf526400a",
+      "bytes": 105852,
+      "lines": 2336,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch3_Network.lean",
+      "sha256": "3d1bd103d6ad7aee84bb5263c179b1f8a308d9dc38aef60548e90b394bb614a4",
+      "bytes": 451507,
+      "lines": 8793,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch4_Phase1Dev.lean",
+      "sha256": "c0c5f37abfdc84dae2922ba7ded99cb1b01100aaea1de14346661ca1469b4c42",
+      "bytes": 498597,
+      "lines": 8517,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch4_TMCompiler.lean",
+      "sha256": "c0f33fa3f9443187e91b5a390c07e3d175317e07093f305da870531bf853fba1",
+      "bytes": 392001,
+      "lines": 7175,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch5_PadAndSep.lean",
+      "sha256": "4fbf172f36a213adb3bae6a0c232bd778c0f0a1885fe7ef5c4b89f202e71614c",
+      "bytes": 50820,
+      "lines": 1149,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch6_EncoderMacros.lean",
+      "sha256": "f10ed99aa9b831415630d3d1a7874c25ac401475dba51e9577f8f356c8a89b67",
+      "bytes": 133697,
+      "lines": 2514,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch6b_ParseAndEdges.lean",
+      "sha256": "d5d1da5db59648dfc40f3e90596279d78472d2c6807d4c11cda780e44325acee",
+      "bytes": 375370,
+      "lines": 6196,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch7_EncodeNetSpec.lean",
+      "sha256": "ff671b9d1ea5364d902a6c737461c9d17f66062240cf10ea3d5298edb79038b6",
+      "bytes": 66751,
+      "lines": 1491,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch8_CircuitEmitters.lean",
+      "sha256": "111b777d6b9c7f47640db57e2cff0ee3cbabade41eb33ce32e2c8df2044a5566",
+      "bytes": 296465,
+      "lines": 5468,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Branch8b_TailCircuitsEmit.lean",
+      "sha256": "3898d3190d0d34aa22b45f8f02836618ab50765773be9425dec279bdcda13e9d",
+      "bytes": 145241,
+      "lines": 2526,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Glue_MnetRMProg.lean",
+      "sha256": "b93ab8fb81c6e2114af0b2ea6039c11774675d0598cc7b8783d3d45222cbecbe",
+      "bytes": 108557,
+      "lines": 1953,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Glue_NetworkAndConv.lean",
+      "sha256": "f27e7fd0d43cdbb8c10761955ab3cf2fafcbbbf0c376819c95b3c88a9bd1089f",
+      "bytes": 28171,
+      "lines": 567,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Glue_TwoLayerConv.lean",
+      "sha256": "d70070a6d67cfed71c3a9464d061df482c39762a20ff0c24d5c3c00bfd0589af",
+      "bytes": 36990,
+      "lines": 789,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Master_QCSD_Main.lean",
+      "sha256": "e53ca24a930c587c4086b43c5d3b4c253c65f78b6814de105dd3fa1a105fe4e9",
+      "bytes": 11876,
+      "lines": 231,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/QCSD/Defs.lean",
+      "sha256": "7a3459c73e5fcc7a9f4b83a8c92639be58cfcd5c1a7c8427e050a9a5d77fd72b",
+      "bytes": 13268,
+      "lines": 339,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "qcsd-subexponential",
+      "path": "problems/qcsd-subexponential/Verify.lean",
+      "sha256": "cd6715b2fac263daa80e88eddf6bd7ba3c473bb5565f3555dd72199f03cf87e3",
+      "bytes": 67,
+      "lines": 4,
+      "unchanged_original_artifact": true
+    }
+  ]
+}

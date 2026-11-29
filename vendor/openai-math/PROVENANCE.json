@@ -1,0 +1,2708 @@
+{
+  "upstream_repository": "https://github.com/openai/math",
+  "upstream_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "scope": "Recursive OAI source-import closure of the two completed proof packages; no OAI umbrella aggregator and no unused FormulaHitting.Result module.",
+  "problems": {
+    "186-01": 56,
+    "116-zero-characteristic": 35
+  },
+  "union_oai_module_count": 91,
+  "overlap_count": 0,
+  "local_import_header_changes": 23,
+  "all_mathematical_declarations_and_proof_bodies_unchanged": true,
+  "all_recursive_oai_imports_present": true,
+  "direct_external_prefixes": [
+    "Lean",
+    "Mathlib"
+  ],
+  "direct_external_imports": [
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.Algebra.Rat",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Group.List.Basic",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+    "Mathlib.Algebra.FreeMonoid.Basic",
+    "Mathlib.Algebra.MonoidAlgebra.Basic",
+    "Mathlib.Algebra.Polynomial.BigOperators",
+    "Mathlib.Algebra.Polynomial.Derivative",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finsupp.Basic",
+    "Mathlib.Data.List.Range",
+    "Mathlib.Data.Matrix.Basic",
+    "Mathlib.Data.Matrix.Block",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Data.Rat.Cast.Lemmas",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+    "Mathlib.LinearAlgebra.LinearIndependent.BaseChange",
+    "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.Order.Filter.AtTopBot.Archimedean",
+    "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+    "Mathlib.RingTheory.Artinian.Module",
+    "Mathlib.RingTheory.Polynomial.Wronskian",
+    "Mathlib.RingTheory.PowerSeries.Basic",
+    "Mathlib.RingTheory.PowerSeries.Derivative",
+    "Mathlib.RingTheory.PowerSeries.Inverse",
+    "Mathlib.RingTheory.PowerSeries.NoZeroDivisors",
+    "Mathlib.RingTheory.PowerSeries.Order",
+    "Mathlib.RingTheory.PrincipalIdealDomain",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_repository": "https://github.com/leanprover-community/mathlib4",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "mathlib_transitive_packages": [
+    {
+      "name": "plausible",
+      "repository": "https://github.com/leanprover-community/plausible",
+      "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+    },
+    {
+      "name": "LeanSearchClient",
+      "repository": "https://github.com/leanprover-community/LeanSearchClient",
+      "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+    },
+    {
+      "name": "importGraph",
+      "repository": "https://github.com/leanprover-community/import-graph",
+      "commit": "e928b72544873815af278d38681b31c0293588e3"
+    },
+    {
+      "name": "proofwidgets",
+      "repository": "https://github.com/leanprover-community/ProofWidgets4",
+      "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+    },
+    {
+      "name": "aesop",
+      "repository": "https://github.com/leanprover-community/aesop",
+      "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+    },
+    {
+      "name": "Qq",
+      "repository": "https://github.com/leanprover-community/quote4",
+      "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+    },
+    {
+      "name": "batteries",
+      "repository": "https://github.com/leanprover-community/batteries",
+      "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+    },
+    {
+      "name": "Cli",
+      "repository": "https://github.com/leanprover/lean4-cli",
+      "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+    }
+  ],
+  "cslib_required": false,
+  "source_policy": "Unchanged upstream files remain byte-identical. Changed files add an explicit provenance comment and the exact successful-run minimal import headers; all declaration/proof text is retained. Both upstream and resulting hashes are listed per file.",
+  "files": [
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/BitArithmetic.lean",
+      "pristine_sha256": "00829ddc73f4531d3763e10b040763ef314d8feec57dacee610fc9d6d60f7f76",
+      "actual_sha256": "00829ddc73f4531d3763e10b040763ef314d8feec57dacee610fc9d6d60f7f76",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "Mathlib.Data.Nat.Size",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "Mathlib.Data.Nat.Size",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.BitArithmetic",
+      "path": "OAI/Algebra/FormulaHitting/BitArithmetic.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "00829ddc73f4531d3763e10b040763ef314d8feec57dacee610fc9d6d60f7f76",
+      "vendored_bytes": 18826
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/BitCost.lean",
+      "pristine_sha256": "fe4e0f34e6b055c9ebaaa25e018744e598cabd96357de6974caae6ce885d90ea",
+      "actual_sha256": "fe4e0f34e6b055c9ebaaa25e018744e598cabd96357de6974caae6ce885d90ea",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.GeneratorCost",
+        "OAI.Algebra.FormulaHitting.BitRefinement"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.GeneratorCost",
+        "OAI.Algebra.FormulaHitting.BitRefinement"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.BitCost",
+      "path": "OAI/Algebra/FormulaHitting/BitCost.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "fe4e0f34e6b055c9ebaaa25e018744e598cabd96357de6974caae6ce885d90ea",
+      "vendored_bytes": 1194
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/BitModel.lean",
+      "pristine_sha256": "9bde5d2e37fb9f0eede8b83e8d65917dd0d0fc61f079070194b61c7fcbc00e1e",
+      "actual_sha256": "9bde5d2e37fb9f0eede8b83e8d65917dd0d0fc61f079070194b61c7fcbc00e1e",
+      "actual_imports": [
+        "Mathlib.Data.Nat.Size",
+        "Mathlib.Data.List.Range",
+        "Mathlib.Algebra.BigOperators.Group.List.Basic"
+      ],
+      "pristine_imports": [
+        "Mathlib.Data.Nat.Size",
+        "Mathlib.Data.List.Range",
+        "Mathlib.Algebra.BigOperators.Group.List.Basic"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.BitModel",
+      "path": "OAI/Algebra/FormulaHitting/BitModel.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "9bde5d2e37fb9f0eede8b83e8d65917dd0d0fc61f079070194b61c7fcbc00e1e",
+      "vendored_bytes": 4627
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/BitRefinement.lean",
+      "pristine_sha256": "827c7d451a63e7143abef9b289a9da1e30b19f65d33f4bd7ce2fe755108cbe7e",
+      "actual_sha256": "827c7d451a63e7143abef9b289a9da1e30b19f65d33f4bd7ce2fe755108cbe7e",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.BitArithmetic",
+        "OAI.Algebra.FormulaHitting.ProgramCost"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.BitArithmetic",
+        "OAI.Algebra.FormulaHitting.ProgramCost"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.BitRefinement",
+      "path": "OAI/Algebra/FormulaHitting/BitRefinement.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "827c7d451a63e7143abef9b289a9da1e30b19f65d33f4bd7ce2fe755108cbe7e",
+      "vendored_bytes": 28157
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/DimensionBound.lean",
+      "pristine_sha256": "ecb9d85e55e42d7ce11c07e04f40e6a6ebcae2205e82476cad0d80433ea23353",
+      "actual_sha256": "ecb9d85e55e42d7ce11c07e04f40e6a6ebcae2205e82476cad0d80433ea23353",
+      "actual_imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.DimensionBound",
+      "path": "OAI/Algebra/FormulaHitting/DimensionBound.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "ecb9d85e55e42d7ce11c07e04f40e6a6ebcae2205e82476cad0d80433ea23353",
+      "vendored_bytes": 1367
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Evaluation.lean",
+      "pristine_sha256": "efe0a7c6ed0ec29ac35becb06abde05875d65594851a2d657842071c4278f4ba",
+      "actual_sha256": "efe0a7c6ed0ec29ac35becb06abde05875d65594851a2d657842071c4278f4ba",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Formula",
+        "Mathlib.Algebra.FreeMonoid.Basic",
+        "Mathlib.Algebra.MonoidAlgebra.Basic"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Formula",
+        "Mathlib.Algebra.FreeMonoid.Basic",
+        "Mathlib.Algebra.MonoidAlgebra.Basic"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Evaluation",
+      "path": "OAI/Algebra/FormulaHitting/Evaluation.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "efe0a7c6ed0ec29ac35becb06abde05875d65594851a2d657842071c4278f4ba",
+      "vendored_bytes": 6987
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Formula.lean",
+      "pristine_sha256": "7dccc59bd7b80ee480ffe0d7b5e67d6638f2bac9546f45b3cf54c97c71a438bf",
+      "actual_sha256": "7dccc59bd7b80ee480ffe0d7b5e67d6638f2bac9546f45b3cf54c97c71a438bf",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Model",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Model",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Formula",
+      "path": "OAI/Algebra/FormulaHitting/Formula.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "7dccc59bd7b80ee480ffe0d7b5e67d6638f2bac9546f45b3cf54c97c71a438bf",
+      "vendored_bytes": 4801
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/FormulaBridge.lean",
+      "pristine_sha256": "b2f5609e8cde25ec8ff9ce5dc90c017cdf8f4ff31adb4ef2e0ff33dcee2fe8de",
+      "actual_sha256": "b2f5609e8cde25ec8ff9ce5dc90c017cdf8f4ff31adb4ef2e0ff33dcee2fe8de",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Specification",
+        "OAI.Algebra.FormulaHitting.Formula"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Specification",
+        "OAI.Algebra.FormulaHitting.Formula"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.FormulaBridge",
+      "path": "OAI/Algebra/FormulaHitting/FormulaBridge.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "b2f5609e8cde25ec8ff9ce5dc90c017cdf8f4ff31adb4ef2e0ff33dcee2fe8de",
+      "vendored_bytes": 1451
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/FormulaSeries.lean",
+      "pristine_sha256": "597f3247d28c211c232a15a002d9e0ca8c87395f24deca584ca8a3d411b0253d",
+      "actual_sha256": "597f3247d28c211c232a15a002d9e0ca8c87395f24deca584ca8a3d411b0253d",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Evaluation",
+        "OAI.Algebra.FormulaHitting.Series"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Evaluation",
+        "OAI.Algebra.FormulaHitting.Series"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.FormulaSeries",
+      "path": "OAI/Algebra/FormulaHitting/FormulaSeries.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "597f3247d28c211c232a15a002d9e0ca8c87395f24deca584ca8a3d411b0253d",
+      "vendored_bytes": 1147
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Generator.lean",
+      "pristine_sha256": "35a43290c3da4fbd6f3750d5b344620d4fa17d7ab7e6d10f4f5067a4348421f2",
+      "actual_sha256": "35a43290c3da4fbd6f3750d5b344620d4fa17d7ab7e6d10f4f5067a4348421f2",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Model",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Data.Nat.Size",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Model",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Data.Nat.Size",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Generator",
+      "path": "OAI/Algebra/FormulaHitting/Generator.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "35a43290c3da4fbd6f3750d5b344620d4fa17d7ab7e6d10f4f5067a4348421f2",
+      "vendored_bytes": 3082
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/GeneratorBridge.lean",
+      "pristine_sha256": "453df9f6f910f538102d49178b01bcc3dffec2944146220cc65b0604f7cb915a",
+      "actual_sha256": "453df9f6f910f538102d49178b01bcc3dffec2944146220cc65b0604f7cb915a",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Specification",
+        "OAI.Algebra.FormulaHitting.Program",
+        "OAI.Algebra.FormulaHitting.GeneratorCost",
+        "OAI.Algebra.FormulaHitting.OutputBounds",
+        "OAI.Algebra.FormulaHitting.BitCost"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Specification",
+        "OAI.Algebra.FormulaHitting.Program",
+        "OAI.Algebra.FormulaHitting.GeneratorCost",
+        "OAI.Algebra.FormulaHitting.OutputBounds",
+        "OAI.Algebra.FormulaHitting.BitCost"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.GeneratorBridge",
+      "path": "OAI/Algebra/FormulaHitting/GeneratorBridge.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "453df9f6f910f538102d49178b01bcc3dffec2944146220cc65b0604f7cb915a",
+      "vendored_bytes": 1740
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/GeneratorCost.lean",
+      "pristine_sha256": "2e2cccb8ea08403c1adc7a14ad9c8b581ff7bfea212db74ce47cd3d085e26264",
+      "actual_sha256": "2e2cccb8ea08403c1adc7a14ad9c8b581ff7bfea212db74ce47cd3d085e26264",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Program",
+        "OAI.Algebra.FormulaHitting.ProgramCost"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Program",
+        "OAI.Algebra.FormulaHitting.ProgramCost"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.GeneratorCost",
+      "path": "OAI/Algebra/FormulaHitting/GeneratorCost.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "2e2cccb8ea08403c1adc7a14ad9c8b581ff7bfea212db74ce47cd3d085e26264",
+      "vendored_bytes": 16918
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Hitting.lean",
+      "pristine_sha256": "7d5388765abe1cb35041801422b96f55648805b3dd87da28c29a44b7301dcd30",
+      "actual_sha256": "7d5388765abe1cb35041801422b96f55648805b3dd87da28c29a44b7301dcd30",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Multiplicity",
+        "OAI.Algebra.FormulaHitting.DimensionBound",
+        "OAI.Algebra.FormulaHitting.SystemOutput",
+        "OAI.Algebra.FormulaHitting.SeriesFaithfulness",
+        "OAI.Algebra.FormulaHitting.JetMatrix"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Multiplicity",
+        "OAI.Algebra.FormulaHitting.DimensionBound",
+        "OAI.Algebra.FormulaHitting.SystemOutput",
+        "OAI.Algebra.FormulaHitting.SeriesFaithfulness",
+        "OAI.Algebra.FormulaHitting.JetMatrix"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Hitting",
+      "path": "OAI/Algebra/FormulaHitting/Hitting.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "7d5388765abe1cb35041801422b96f55648805b3dd87da28c29a44b7301dcd30",
+      "vendored_bytes": 3952
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Independence.lean",
+      "pristine_sha256": "06c74d4aea90296e3b98ec5ba02d8e4c3eefddf9e0f1358eb2fe01adfe7c989b",
+      "actual_sha256": "06c74d4aea90296e3b98ec5ba02d8e4c3eefddf9e0f1358eb2fe01adfe7c989b",
+      "actual_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.RingTheory.Polynomial.Wronskian",
+        "Mathlib.RingTheory.PrincipalIdealDomain",
+        "Mathlib.Algebra.Polynomial.FieldDivision",
+        "Mathlib.Tactic.Ring"
+      ],
+      "pristine_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.RingTheory.Polynomial.Wronskian",
+        "Mathlib.RingTheory.PrincipalIdealDomain",
+        "Mathlib.Algebra.Polynomial.FieldDivision",
+        "Mathlib.Tactic.Ring"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Independence",
+      "path": "OAI/Algebra/FormulaHitting/Independence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "06c74d4aea90296e3b98ec5ba02d8e4c3eefddf9e0f1358eb2fe01adfe7c989b",
+      "vendored_bytes": 9931
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/JetMatrix.lean",
+      "pristine_sha256": "3e53382e50e8cc2ba6553b3fd0fa1688aba6674140a7298a5f3a43d99839b4d8",
+      "actual_sha256": "3e53382e50e8cc2ba6553b3fd0fa1688aba6674140a7298a5f3a43d99839b4d8",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Series",
+        "OAI.Algebra.FormulaHitting.RationalTransfer",
+        "OAI.Algebra.FormulaHitting.Generator",
+        "OAI.Algebra.FormulaHitting.Evaluation",
+        "OAI.Algebra.FormulaHitting.FormulaSeries",
+        "Mathlib.Data.Rat.Cast.Lemmas"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Series",
+        "OAI.Algebra.FormulaHitting.RationalTransfer",
+        "OAI.Algebra.FormulaHitting.Generator",
+        "OAI.Algebra.FormulaHitting.Evaluation",
+        "OAI.Algebra.FormulaHitting.FormulaSeries",
+        "Mathlib.Data.Rat.Cast.Lemmas"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.JetMatrix",
+      "path": "OAI/Algebra/FormulaHitting/JetMatrix.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "3e53382e50e8cc2ba6553b3fd0fa1688aba6674140a7298a5f3a43d99839b4d8",
+      "vendored_bytes": 4896
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/MinorFactor.lean",
+      "pristine_sha256": "24a677c55f521550ef3434adfccb96f871580d0b1ad7ca08ed76a444fcedc97d",
+      "actual_sha256": "24a677c55f521550ef3434adfccb96f871580d0b1ad7ca08ed76a444fcedc97d",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Minors",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Minors",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.MinorFactor",
+      "path": "OAI/Algebra/FormulaHitting/MinorFactor.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "24a677c55f521550ef3434adfccb96f871580d0b1ad7ca08ed76a444fcedc97d",
+      "vendored_bytes": 1494
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Minors.lean",
+      "pristine_sha256": "1feecec64ccd1018a72fc730252d91675cb886e648378faed3b5d28c92390954",
+      "actual_sha256": "1feecec64ccd1018a72fc730252d91675cb886e648378faed3b5d28c92390954",
+      "actual_imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Polynomial.BigOperators"
+      ],
+      "pristine_imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Polynomial.BigOperators"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Minors",
+      "path": "OAI/Algebra/FormulaHitting/Minors.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "1feecec64ccd1018a72fc730252d91675cb886e648378faed3b5d28c92390954",
+      "vendored_bytes": 2473
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Model.lean",
+      "pristine_sha256": "8215b911565683ea27302c4ff71114d1a0c028fbfd7683e988c373eaec2b9a1d",
+      "actual_sha256": "8215b911565683ea27302c4ff71114d1a0c028fbfd7683e988c373eaec2b9a1d",
+      "actual_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Defs"
+      ],
+      "pristine_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Defs"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Model",
+      "path": "OAI/Algebra/FormulaHitting/Model.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "8215b911565683ea27302c4ff71114d1a0c028fbfd7683e988c373eaec2b9a1d",
+      "vendored_bytes": 1750
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Multiplicity.lean",
+      "pristine_sha256": "57c8f5e284ddcee478f85416884d822dc6eb38a896359d46ae6817cc6e5dd60f",
+      "actual_sha256": "57c8f5e284ddcee478f85416884d822dc6eb38a896359d46ae6817cc6e5dd60f",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.ScaledDerivatives",
+        "OAI.Algebra.FormulaHitting.WronskianBound",
+        "OAI.Algebra.FormulaHitting.MinorFactor",
+        "Mathlib.RingTheory.PowerSeries.NoZeroDivisors",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.ScaledDerivatives",
+        "OAI.Algebra.FormulaHitting.WronskianBound",
+        "OAI.Algebra.FormulaHitting.MinorFactor",
+        "Mathlib.RingTheory.PowerSeries.NoZeroDivisors",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Multiplicity",
+      "path": "OAI/Algebra/FormulaHitting/Multiplicity.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "57c8f5e284ddcee478f85416884d822dc6eb38a896359d46ae6817cc6e5dd60f",
+      "vendored_bytes": 6945
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/NumeratorRows.lean",
+      "pristine_sha256": "d3c7d74aca9f1ffd07c45bc9717ec109f4a7683aa9732a174984b506d57cf78e",
+      "actual_sha256": "d3c7d74aca9f1ffd07c45bc9717ec109f4a7683aa9732a174984b506d57cf78e",
+      "actual_imports": [
+        "Mathlib.Algebra.Polynomial.Derivative",
+        "Mathlib.Algebra.Polynomial.BigOperators",
+        "Mathlib.Data.Matrix.Basic",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.Algebra.Polynomial.Derivative",
+        "Mathlib.Algebra.Polynomial.BigOperators",
+        "Mathlib.Data.Matrix.Basic",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.NumeratorRows",
+      "path": "OAI/Algebra/FormulaHitting/NumeratorRows.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "d3c7d74aca9f1ffd07c45bc9717ec109f4a7683aa9732a174984b506d57cf78e",
+      "vendored_bytes": 2562
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/OrderBasis.lean",
+      "pristine_sha256": "890d766dce1e7b83e93173823fe9de55e7d344faa4a00d9401ce6a2fb01d70e9",
+      "actual_sha256": "890d766dce1e7b83e93173823fe9de55e7d344faa4a00d9401ce6a2fb01d70e9",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Wronskian",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Wronskian",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.OrderBasis",
+      "path": "OAI/Algebra/FormulaHitting/OrderBasis.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "890d766dce1e7b83e93173823fe9de55e7d344faa4a00d9401ce6a2fb01d70e9",
+      "vendored_bytes": 5850
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/OutputBounds.lean",
+      "pristine_sha256": "c4b641c46cc0827965b924268b794ed569d3a98a7874540981b8eb00088b4f8b",
+      "actual_sha256": "c4b641c46cc0827965b924268b794ed569d3a98a7874540981b8eb00088b4f8b",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Program"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Program"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.OutputBounds",
+      "path": "OAI/Algebra/FormulaHitting/OutputBounds.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "c4b641c46cc0827965b924268b794ed569d3a98a7874540981b8eb00088b4f8b",
+      "vendored_bytes": 6288
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Program.lean",
+      "pristine_sha256": "355d9935e308ab9e5f58296e0cddbaa4501ae11e27a8b44f3b17c43738f611f2",
+      "actual_sha256": "355d9935e308ab9e5f58296e0cddbaa4501ae11e27a8b44f3b17c43738f611f2",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Generator",
+        "OAI.Algebra.FormulaHitting.BitModel"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Generator",
+        "OAI.Algebra.FormulaHitting.BitModel"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Program",
+      "path": "OAI/Algebra/FormulaHitting/Program.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "355d9935e308ab9e5f58296e0cddbaa4501ae11e27a8b44f3b17c43738f611f2",
+      "vendored_bytes": 3803
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/ProgramCost.lean",
+      "pristine_sha256": "1c5b27cf34fc050d535a51223a614af1c5d170e1ae1021dbd9bb8638d55f020f",
+      "actual_sha256": "1c5b27cf34fc050d535a51223a614af1c5d170e1ae1021dbd9bb8638d55f020f",
+      "actual_imports": [
+        "Mathlib.Data.Nat.Size",
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.Data.Nat.Size",
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.ProgramCost",
+      "path": "OAI/Algebra/FormulaHitting/ProgramCost.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "1c5b27cf34fc050d535a51223a614af1c5d170e1ae1021dbd9bb8638d55f020f",
+      "vendored_bytes": 13916
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/RationalTransfer.lean",
+      "pristine_sha256": "1557ba4e1bfb27c3487748a9c86236e6400c70a46f0cbff2b311dc6f2333b7f0",
+      "actual_sha256": "1557ba4e1bfb27c3487748a9c86236e6400c70a46f0cbff2b311dc6f2333b7f0",
+      "actual_imports": [
+        "Mathlib.RingTheory.PowerSeries.Basic",
+        "Mathlib.Algebra.Algebra.Rat",
+        "Mathlib.LinearAlgebra.LinearIndependent.BaseChange",
+        "Mathlib.RingTheory.Artinian.Module",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.RingTheory.PowerSeries.Basic",
+        "Mathlib.Algebra.Algebra.Rat",
+        "Mathlib.LinearAlgebra.LinearIndependent.BaseChange",
+        "Mathlib.RingTheory.Artinian.Module",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.RationalTransfer",
+      "path": "OAI/Algebra/FormulaHitting/RationalTransfer.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "1557ba4e1bfb27c3487748a9c86236e6400c70a46f0cbff2b311dc6f2333b7f0",
+      "vendored_bytes": 4247
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Representation.lean",
+      "pristine_sha256": "7f224426bc280cc7b73b00982e150f991ae37bf84eb0c069f36bd05afc5f9a6d",
+      "actual_sha256": "7f224426bc280cc7b73b00982e150f991ae37bf84eb0c069f36bd05afc5f9a6d",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Formula",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Formula",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Representation",
+      "path": "OAI/Algebra/FormulaHitting/Representation.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "7f224426bc280cc7b73b00982e150f991ae37bf84eb0c069f36bd05afc5f9a6d",
+      "vendored_bytes": 13386
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/ScaledDerivatives.lean",
+      "pristine_sha256": "1cfa381d13c151f53eaf75731bdcbd6ee72ad28eabd5270b502c852ea6ae726d",
+      "actual_sha256": "1cfa381d13c151f53eaf75731bdcbd6ee72ad28eabd5270b502c852ea6ae726d",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Wronskian",
+        "OAI.Algebra.FormulaHitting.NumeratorRows"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Wronskian",
+        "OAI.Algebra.FormulaHitting.NumeratorRows"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.ScaledDerivatives",
+      "path": "OAI/Algebra/FormulaHitting/ScaledDerivatives.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "1cfa381d13c151f53eaf75731bdcbd6ee72ad28eabd5270b502c852ea6ae726d",
+      "vendored_bytes": 3776
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Series.lean",
+      "pristine_sha256": "3f265f1aacd04159966d0ab6643793af6e0ba8b2b2c9639634202fe577a56682",
+      "actual_sha256": "3f265f1aacd04159966d0ab6643793af6e0ba8b2b2c9639634202fe577a56682",
+      "actual_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Series",
+      "path": "OAI/Algebra/FormulaHitting/Series.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "3f265f1aacd04159966d0ab6643793af6e0ba8b2b2c9639634202fe577a56682",
+      "vendored_bytes": 7325
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/SeriesFaithfulness.lean",
+      "pristine_sha256": "3f19f93b028ccb97feb96136728011df1c77584dfa94dbeb862b077794097c05",
+      "actual_sha256": "3f19f93b028ccb97feb96136728011df1c77584dfa94dbeb862b077794097c05",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.FormulaSeries",
+        "OAI.Algebra.FormulaHitting.WordIndependence"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.FormulaSeries",
+        "OAI.Algebra.FormulaHitting.WordIndependence"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.SeriesFaithfulness",
+      "path": "OAI/Algebra/FormulaHitting/SeriesFaithfulness.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "3f19f93b028ccb97feb96136728011df1c77584dfa94dbeb862b077794097c05",
+      "vendored_bytes": 977
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Specification.lean",
+      "pristine_sha256": "33a88d90204192fa96e80614727be4bda9cf69c2725aa2eba8e3da088ffb62cd",
+      "actual_sha256": "33a88d90204192fa96e80614727be4bda9cf69c2725aa2eba8e3da088ffb62cd",
+      "actual_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "OAI.Algebra.FormulaHitting.BitRefinement"
+      ],
+      "pristine_imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "OAI.Algebra.FormulaHitting.BitModel",
+        "OAI.Algebra.FormulaHitting.BitRefinement"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Specification",
+      "path": "OAI/Algebra/FormulaHitting/Specification.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "33a88d90204192fa96e80614727be4bda9cf69c2725aa2eba8e3da088ffb62cd",
+      "vendored_bytes": 5092
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/System.lean",
+      "pristine_sha256": "afbdf17242882367ee081e897f6b85bbb7adc89ff8e3fcb2f84e6a3ff612705d",
+      "actual_sha256": "afbdf17242882367ee081e897f6b85bbb7adc89ff8e3fcb2f84e6a3ff612705d",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Representation",
+        "OAI.Algebra.FormulaHitting.Series",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Algebra.Polynomial.BigOperators",
+        "Mathlib.RingTheory.PowerSeries.Inverse"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Representation",
+        "OAI.Algebra.FormulaHitting.Series",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Algebra.Polynomial.BigOperators",
+        "Mathlib.RingTheory.PowerSeries.Inverse"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.System",
+      "path": "OAI/Algebra/FormulaHitting/System.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "afbdf17242882367ee081e897f6b85bbb7adc89ff8e3fcb2f84e6a3ff612705d",
+      "vendored_bytes": 11871
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/SystemOutput.lean",
+      "pristine_sha256": "b88cfeb8980e05f6c7d29211aba75f77e3e8c262c6157b0a92d4c9a53475e2e5",
+      "actual_sha256": "b88cfeb8980e05f6c7d29211aba75f77e3e8c262c6157b0a92d4c9a53475e2e5",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.System",
+        "OAI.Algebra.FormulaHitting.FormulaSeries"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.System",
+        "OAI.Algebra.FormulaHitting.FormulaSeries"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.SystemOutput",
+      "path": "OAI/Algebra/FormulaHitting/SystemOutput.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "b88cfeb8980e05f6c7d29211aba75f77e3e8c262c6157b0a92d4c9a53475e2e5",
+      "vendored_bytes": 477
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/WordIndependence.lean",
+      "pristine_sha256": "fc19517814c04e37d8d5f15652b3dc9af0be596b281fd35f7b4adbee216cb1fa",
+      "actual_sha256": "fc19517814c04e37d8d5f15652b3dc9af0be596b281fd35f7b4adbee216cb1fa",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.Series",
+        "OAI.Algebra.FormulaHitting.Independence",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.Series",
+        "OAI.Algebra.FormulaHitting.Independence",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.WordIndependence",
+      "path": "OAI/Algebra/FormulaHitting/WordIndependence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "fc19517814c04e37d8d5f15652b3dc9af0be596b281fd35f7b4adbee216cb1fa",
+      "vendored_bytes": 13345
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/Wronskian.lean",
+      "pristine_sha256": "4acf6a200a1ca5714ba06d3332f9775bb23edb45d614d0afb19830fcb821a67f",
+      "actual_sha256": "4acf6a200a1ca5714ba06d3332f9775bb23edb45d614d0afb19830fcb821a67f",
+      "actual_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "pristine_imports": [
+        "Mathlib.RingTheory.PowerSeries.Derivative",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.Wronskian",
+      "path": "OAI/Algebra/FormulaHitting/Wronskian.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "4acf6a200a1ca5714ba06d3332f9775bb23edb45d614d0afb19830fcb821a67f",
+      "vendored_bytes": 8406
+    },
+    {
+      "problem": [
+        "116-zero-characteristic"
+      ],
+      "upstream_repository_path": "lean/OAI/Algebra/FormulaHitting/WronskianBound.lean",
+      "pristine_sha256": "bf8441f7d8d1dfb40709fd161589e354c74d5285815d2cf3c66f75f7af218375",
+      "actual_sha256": "bf8441f7d8d1dfb40709fd161589e354c74d5285815d2cf3c66f75f7af218375",
+      "actual_imports": [
+        "OAI.Algebra.FormulaHitting.OrderBasis",
+        "OAI.Algebra.FormulaHitting.Minors"
+      ],
+      "pristine_imports": [
+        "OAI.Algebra.FormulaHitting.OrderBasis",
+        "OAI.Algebra.FormulaHitting.Minors"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "actual_source_bytes_verified_equal_pinned_upstream",
+      "old_compiled_artifact_sha256": null,
+      "module": "OAI.Algebra.FormulaHitting.WronskianBound",
+      "path": "OAI/Algebra/FormulaHitting/WronskianBound.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "bf8441f7d8d1dfb40709fd161589e354c74d5285815d2cf3c66f75f7af218375",
+      "vendored_bytes": 2681
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/ProgressionColoring/GenericAsymptotics.lean",
+      "upstream_git_blob": "6c800adc29b5c91506ad9643848a982b9c15a728",
+      "pristine_sha256": "0ec0ce217410e3a4d91ce8aa4722a7a2cdc47b6dbfb9d1f655a6376fbe0e8f4c",
+      "actual_sha256": "0ec0ce217410e3a4d91ce8aa4722a7a2cdc47b6dbfb9d1f655a6376fbe0e8f4c",
+      "actual_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Order.Filter.AtTopBot.Archimedean",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "pristine_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Order.Filter.AtTopBot.Archimedean",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "580a5d06b74b041c2468b1a7619eaacf7919e28c7ace882ee25346a5468ee6ad",
+      "module": "OAI.Combinatorics.ProgressionColoring.GenericAsymptotics",
+      "path": "OAI/Combinatorics/ProgressionColoring/GenericAsymptotics.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "0ec0ce217410e3a4d91ce8aa4722a7a2cdc47b6dbfb9d1f655a6376fbe0e8f4c",
+      "vendored_bytes": 6054
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockAverage.lean",
+      "upstream_git_blob": "15133328b8d7b63ecd6feab80d85fd104d53366f",
+      "pristine_sha256": "f67301d373f989729aa44f915b16ec14c6807eb619a905f76bf228eb399458d8",
+      "actual_sha256": "7b1c8845e5b05fd1f17a47de1d9fea0487cc2bb4c63373c6985bb7bc2d08b031",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "c69b9dd6079ea1f61c9818e288b2491515aa1cb4c9974e445f0018b67e0d2287",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockAverage",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockAverage.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "dc6ad9ae99deeb777b6d95d9001eff233e1686b3d0d64c4d2daba4256c14eda9",
+      "vendored_bytes": 8692
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockCapture.lean",
+      "upstream_git_blob": "8cd8b5ebd1de7c2d6f8e145e5cdb1e64465d2b87",
+      "pristine_sha256": "fb9da935a5f5312f10a7d8c3bc81585f1c46789f05dd48b446f8edf50651d5d5",
+      "actual_sha256": "8944685315d2bca9c76e2c7ac09b8da7132307a1b2771a6173d2e5a58fe87e98",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "2ed5b6fe1fcb06c38d329c956068449c896f98a15ee1cdf150a5053815859ced",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockCapture",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockCapture.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "8bbb33e522069f48fa67bf541070820e1859d1890b5e16138af7e4b71c85742e",
+      "vendored_bytes": 4225
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockCounting.lean",
+      "upstream_git_blob": "b898c5e33b12ed5da0e9c6e89ea56102fd10ffd1",
+      "pristine_sha256": "c94e246de97e27d8bc02ee0be8d06996a957198c7fcf1329dd39fa99f2a78968",
+      "actual_sha256": "783f6984b6cc2f457a6b73f338215ea9eb92dc1e5a40aed022ff3aa59b96d3ca",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "979229e0f68d8a5eae2cf0dd031d053f9da5413dfc8468b1417829714e0a088b",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockCounting",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockCounting.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "5d4d2d02b65c3386a146eea9bd460f65244fa8b975e53f70c736e07752a9e4ce",
+      "vendored_bytes": 12244
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockIncidence.lean",
+      "upstream_git_blob": "534e7cd2b70468c53a6db60eccc24df046e08d75",
+      "pristine_sha256": "a85761ff87e5c59261a0bc51c10714178cc30170b000496817067aef8ea6e5fc",
+      "actual_sha256": "a85761ff87e5c59261a0bc51c10714178cc30170b000496817067aef8ea6e5fc",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "ef01a2ca00ecd6693a4ef1a4bdcef8eab5398f6f3ce1cf3f457777b24ebccfd0",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockIncidence",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockIncidence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "a85761ff87e5c59261a0bc51c10714178cc30170b000496817067aef8ea6e5fc",
+      "vendored_bytes": 4090
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockInfluence.lean",
+      "upstream_git_blob": "da386fd0e54b447c6df7a2af9059e051ff1b69c7",
+      "pristine_sha256": "efce1ec284c324a868e46759f6017db44b548469471a64a0033a41c9b88b1fc0",
+      "actual_sha256": "efce1ec284c324a868e46759f6017db44b548469471a64a0033a41c9b88b1fc0",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry",
+        "OAI.Combinatorics.SharpThreshold.Permutation",
+        "OAI.Combinatorics.SharpThreshold.BlockOrbitSubtype"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry",
+        "OAI.Combinatorics.SharpThreshold.Permutation",
+        "OAI.Combinatorics.SharpThreshold.BlockOrbitSubtype"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "37b55920fab26a9462fa887a370f4838e0d43771f66c60ee375283ab719febdd",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockInfluence",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockInfluence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "efce1ec284c324a868e46759f6017db44b548469471a64a0033a41c9b88b1fc0",
+      "vendored_bytes": 4525
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockLowDegree.lean",
+      "upstream_git_blob": "fe297a0de998ea1e3f5b5b1b773cc004a6d259d6",
+      "pristine_sha256": "87776d3cb4fea8e7bfdd38b716f6b227837cc0db5f0dfcf6c6c9cb9ed8ac21aa",
+      "actual_sha256": "87776d3cb4fea8e7bfdd38b716f6b227837cc0db5f0dfcf6c6c9cb9ed8ac21aa",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.RestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.BlockInfluence",
+        "OAI.Combinatorics.SharpThreshold.GraphRestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.RestrictionMassSubtype",
+        "OAI.Combinatorics.SharpThreshold.LowDegree"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.RestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.BlockInfluence",
+        "OAI.Combinatorics.SharpThreshold.GraphRestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.RestrictionMassSubtype",
+        "OAI.Combinatorics.SharpThreshold.LowDegree"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "c4439ca1bfd92b7a68a5fecb6bab6ed9a081fcb5edd72465e5f17dafb6c08fcc",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockLowDegree",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockLowDegree.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "87776d3cb4fea8e7bfdd38b716f6b227837cc0db5f0dfcf6c6c9cb9ed8ac21aa",
+      "vendored_bytes": 9497
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockOrbitSubtype.lean",
+      "upstream_git_blob": "e60dd5238505e2fe08e3384915b475e3a7f02808",
+      "pristine_sha256": "3203e0c7677fc1093379d845848e1c98934b09cb93cbf66f5cceab8bd32b5610",
+      "actual_sha256": "3203e0c7677fc1093379d845848e1c98934b09cb93cbf66f5cceab8bd32b5610",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockOrbits",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockOrbits",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "ac2438cbf2c33b1a2f710c7baaa2f43835950cba484a0b09315af4d787ec2812",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockOrbitSubtype",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockOrbitSubtype.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "3203e0c7677fc1093379d845848e1c98934b09cb93cbf66f5cceab8bd32b5610",
+      "vendored_bytes": 1666
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockOrbits.lean",
+      "upstream_git_blob": "f1dd10241efc47e4e26b1c451a8674f5d2bbf7f5",
+      "pristine_sha256": "98c24b642dc1c7984779e236f039a332264a49f9d9b0bc0915477b21cf51c8b8",
+      "actual_sha256": "98c24b642dc1c7984779e236f039a332264a49f9d9b0bc0915477b21cf51c8b8",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "704e0e63818a1a87458e5fad6fb31cac109b0f81d87485a6e29291297b1e5f37",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockOrbits",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockOrbits.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "98c24b642dc1c7984779e236f039a332264a49f9d9b0bc0915477b21cf51c8b8",
+      "vendored_bytes": 7278
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockParameters.lean",
+      "upstream_git_blob": "0d8f3d76d95e5b4b5310dabe64b4568a8b448a93",
+      "pristine_sha256": "0315add7d8aee813c1cf8f2602c9561e03f3332c020bde3b6d165228faf79004",
+      "actual_sha256": "0315add7d8aee813c1cf8f2602c9561e03f3332c020bde3b6d165228faf79004",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockSize",
+        "OAI.Combinatorics.SharpThreshold.VarianceConstants"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.BlockSize",
+        "OAI.Combinatorics.SharpThreshold.VarianceConstants"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "5026e94f54be1c118dba3887088944148dfdb6e8cc85d46b4740e7205d377b63",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockParameters",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockParameters.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "0315add7d8aee813c1cf8f2602c9561e03f3332c020bde3b6d165228faf79004",
+      "vendored_bytes": 6568
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockRestrictionSymmetry.lean",
+      "upstream_git_blob": "43a65a6581b9537393368c5a61be81a639e8eb88",
+      "pristine_sha256": "0a1513e004459c37e71c6d863b22857abfa8fe127c289b18e2933225d63f05f9",
+      "actual_sha256": "0a1513e004459c37e71c6d863b22857abfa8fe127c289b18e2933225d63f05f9",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "c467ff8426214d0f6e17eca92217113cb3ef4b3d2919e7d3877e7782248c497c",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockRestrictionSymmetry.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "0a1513e004459c37e71c6d863b22857abfa8fe127c289b18e2933225d63f05f9",
+      "vendored_bytes": 3804
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockSize.lean",
+      "upstream_git_blob": "705adc699a8a68883a1559a4b3a775ba6faf44fb",
+      "pristine_sha256": "bec950832b2b2689b8881f5aa96145b163df898deb70a2e986b1f94ca81e1487",
+      "actual_sha256": "ab1d9126938a4c901028467478481b2b66b34d5faf4fb8aedadcd1f6613ad49f",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "76b967d29167212829d1364d9a1559b8cc918cc7f2986787484c263a68ba03ad",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockSize",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockSize.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "2bd5952965f82b97a7cb6f5c9b023e1647c0fca31a2490e5522f44f5b677ee62",
+      "vendored_bytes": 5972
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean",
+      "upstream_git_blob": "b780805fb5e4145304ff848b6333fa2d2fc25604",
+      "pristine_sha256": "c596b770b97d1418c508124b4aa77284c241f420a0f5090f3026d67bcd5d6fe8",
+      "actual_sha256": "0cb6c01c99779fe969e021c2eab26ffed0807be034a9ec777ccdf387ff31bd26",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "2db93c793399873c0d0a67cfce51cf90e4690c16c03e15095bbb50391a1c85e1",
+      "module": "OAI.Combinatorics.SharpThreshold.BlockSymmetry",
+      "path": "OAI/Combinatorics/SharpThreshold/BlockSymmetry.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "0117bec6630535d41ec9a3357c6a78898517f99672a03af19de814d7b1555bf5",
+      "vendored_bytes": 3500
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BooleanDerivative.lean",
+      "upstream_git_blob": "fece2e2998f7f28c2f8aef4e2435c72b325616fa",
+      "pristine_sha256": "9b54d1d0891afd784a12820a99cf0c4226109375dd3b2914357f58ab9ea87d41",
+      "actual_sha256": "9b54d1d0891afd784a12820a99cf0c4226109375dd3b2914357f58ab9ea87d41",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Probability",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Probability",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "855d324b3a893855bfb38ce46f2ae94fea9f26e9474e8c535c4391e2377941ca",
+      "module": "OAI.Combinatorics.SharpThreshold.BooleanDerivative",
+      "path": "OAI/Combinatorics/SharpThreshold/BooleanDerivative.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "9b54d1d0891afd784a12820a99cf0c4226109375dd3b2914357f58ab9ea87d41",
+      "vendored_bytes": 2270
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/BooleanProjection.lean",
+      "upstream_git_blob": "2185c04907a23007ea7bd5b820898284c1730411",
+      "pristine_sha256": "52623fc645d484ace892424bfe8b8e95f87bed8aad218a2aeb651a93f04b58d7",
+      "actual_sha256": "52623fc645d484ace892424bfe8b8e95f87bed8aad218a2aeb651a93f04b58d7",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierProjection",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierProjection",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "ea039060c5439c7eb7454c4df79245e5351ba3c67268f096431defd53149e275",
+      "module": "OAI.Combinatorics.SharpThreshold.BooleanProjection",
+      "path": "OAI/Combinatorics/SharpThreshold/BooleanProjection.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "52623fc645d484ace892424bfe8b8e95f87bed8aad218a2aeb651a93f04b58d7",
+      "vendored_bytes": 2765
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean",
+      "upstream_git_blob": "503048c85da8983eaee91591d06cbb74621d363e",
+      "pristine_sha256": "3003b77b7faa1560b5eb60740453e475ee167e6e9d856dd1409e015d64061d9f",
+      "actual_sha256": "b76c51fd5e91a2a0bae1126886da77e8827584c0e611b43d3bc292e38e351789",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "e4d26b171405e909a44eb922f8bb1e0d8326e6042a1941dfa976666c5af02fe8",
+      "module": "OAI.Combinatorics.SharpThreshold.DirichletEnergy",
+      "path": "OAI/Combinatorics/SharpThreshold/DirichletEnergy.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "64208ca557a9ecd4fd69eefeaa6c25568c8a5faba56c039ec5e73bf8d9de74be",
+      "vendored_bytes": 3047
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean",
+      "upstream_git_blob": "9588f35304b658332827537bcb27799eca379339",
+      "pristine_sha256": "5e42c05e4c93469eaff26c1081fffdbb69ba4f770f5fcfa52fb53827f638594e",
+      "actual_sha256": "96c92be61482397e9fb21b51e31c9864e3f058c87c8ba4a1126b14c3c04c379b",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "8bc833f3f2a814f721407c031937365a4d6f10353c65815e112f8875c3ae6700",
+      "module": "OAI.Combinatorics.SharpThreshold.ExpQuadratic",
+      "path": "OAI/Combinatorics/SharpThreshold/ExpQuadratic.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "87ff42fed36580729582c20f4acccef9220fac1b40ab9c954de6e3f396977152",
+      "vendored_bytes": 3631
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierBasis.lean",
+      "upstream_git_blob": "fe00373b079ab5e488e901342d81fb8b58f28b5c",
+      "pristine_sha256": "aeceae8f3086db576592717ad941a9001720d2cd03ec0f65a46389ba48289b00",
+      "actual_sha256": "d12b2cd6e4f33003f3c086b1ddd1982238fc8d4552915753353158f0eb2c61b2",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "fb284eef74577d2b71988de6f3822c15c91ce54d8e3ad94a965e8f572c896a1f",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierBasis",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierBasis.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "fbe3debae7626e6488aa4901dbc12b67da233e06281d9a03eeb5a590939516a0",
+      "vendored_bytes": 6510
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierDerivative.lean",
+      "upstream_git_blob": "8c26f223117a79d8a088d9534940b4dcfbc476f3",
+      "pristine_sha256": "2ffcc2ce46d9a8bb64193da60c0c3c0bb62491f96775ed837b97e88312a970f8",
+      "actual_sha256": "2ffcc2ce46d9a8bb64193da60c0c3c0bb62491f96775ed837b97e88312a970f8",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.RussoReindex"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.RussoReindex"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "dc6350de9863c7d2857c3d831a81cd9b9e80a567a206797e6767b694668b9f37",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierDerivative",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierDerivative.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "2ffcc2ce46d9a8bb64193da60c0c3c0bb62491f96775ed837b97e88312a970f8",
+      "vendored_bytes": 6404
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierDirichlet.lean",
+      "upstream_git_blob": "47f1930eb57baac52a31d54bf2457801b8c45c8a",
+      "pristine_sha256": "089ca5057c559dacc7fdc61ecb211d2ea68786835e4efc0380aaa968d82650b7",
+      "actual_sha256": "089ca5057c559dacc7fdc61ecb211d2ea68786835e4efc0380aaa968d82650b7",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierDerivative",
+        "OAI.Combinatorics.SharpThreshold.BooleanDerivative",
+        "OAI.Combinatorics.SharpThreshold.DirichletEnergy"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierDerivative",
+        "OAI.Combinatorics.SharpThreshold.BooleanDerivative",
+        "OAI.Combinatorics.SharpThreshold.DirichletEnergy"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "5a62fcbd3c0680d0165bad6d66db1962999de86a4584d5eebd7c9a9981cd0509",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierDirichlet",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierDirichlet.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "089ca5057c559dacc7fdc61ecb211d2ea68786835e4efc0380aaa968d82650b7",
+      "vendored_bytes": 4209
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierHypercontractive.lean",
+      "upstream_git_blob": "9dcdfce3fae1b4b54bc0a1a6a5085947855852ba",
+      "pristine_sha256": "974865815128a2b8f768051aed92883b0d7bca6af3f5c5b8661bca7e507a5044",
+      "actual_sha256": "974865815128a2b8f768051aed92883b0d7bca6af3f5c5b8661bca7e507a5044",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierOption",
+        "OAI.Combinatorics.SharpThreshold.FourierOptionExpectation",
+        "OAI.Combinatorics.SharpThreshold.FourierReindex",
+        "OAI.Combinatorics.SharpThreshold.TwoPoint",
+        "OAI.Combinatorics.SharpThreshold.HypercontractiveTensor"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierOption",
+        "OAI.Combinatorics.SharpThreshold.FourierOptionExpectation",
+        "OAI.Combinatorics.SharpThreshold.FourierReindex",
+        "OAI.Combinatorics.SharpThreshold.TwoPoint",
+        "OAI.Combinatorics.SharpThreshold.HypercontractiveTensor"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "26701d635dca4205dc7bc39d698ea0188f0770d799b00b79e085d5eb624c1c22",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierHypercontractive",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierHypercontractive.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "974865815128a2b8f768051aed92883b0d7bca6af3f5c5b8661bca7e507a5044",
+      "vendored_bytes": 5629
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierOption.lean",
+      "upstream_git_blob": "f5ffa0e9b7aa29242aac8a0a82b53818317d1d94",
+      "pristine_sha256": "7033482007762b137dbb1c2e51bd39810bb03a11d18d9d02891b2e8fddd44e75",
+      "actual_sha256": "7033482007762b137dbb1c2e51bd39810bb03a11d18d9d02891b2e8fddd44e75",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "5399263f2331874e6f4d1dbc1d9cda5b51b5336c777809c936d884eaa7ded247",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierOption",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierOption.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "7033482007762b137dbb1c2e51bd39810bb03a11d18d9d02891b2e8fddd44e75",
+      "vendored_bytes": 2513
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierOptionExpectation.lean",
+      "upstream_git_blob": "59d20321ab187de592c4e889f63f22e82bb8cfc8",
+      "pristine_sha256": "62f8b7ae15dc0d0f03510f97d7732b0094a4459e22fe8c896d551d9e5a47361d",
+      "actual_sha256": "62f8b7ae15dc0d0f03510f97d7732b0094a4459e22fe8c896d551d9e5a47361d",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "d8ffbf9dbc839632b4a798f5404a6a62488af39c59cbe71c04454e741368449f",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierOptionExpectation",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierOptionExpectation.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "62f8b7ae15dc0d0f03510f97d7732b0094a4459e22fe8c896d551d9e5a47361d",
+      "vendored_bytes": 1577
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierOrthogonality.lean",
+      "upstream_git_blob": "d9653aa4297b0f589d88085d9aa352ecdf156690",
+      "pristine_sha256": "203af7fedd887c6abc461e37d94bddfa2270f32753f78ae9aec7d57b7b550652",
+      "actual_sha256": "203af7fedd887c6abc461e37d94bddfa2270f32753f78ae9aec7d57b7b550652",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "1b8f7c6cc248784eafc34543098982e99e2feedfb7f50a7e18cef3e98f78c381",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierOrthogonality",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierOrthogonality.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "203af7fedd887c6abc461e37d94bddfa2270f32753f78ae9aec7d57b7b550652",
+      "vendored_bytes": 3099
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierProjection.lean",
+      "upstream_git_blob": "977309ab2b9f11f1773952021f4acaff9fcd5582",
+      "pristine_sha256": "b9656ea35c8921ca8a88c20c8c9a40ec2e30139a5bfb20cf7c93a2fb10d03aaf",
+      "actual_sha256": "b9656ea35c8921ca8a88c20c8c9a40ec2e30139a5bfb20cf7c93a2fb10d03aaf",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierOrthogonality",
+        "OAI.Combinatorics.SharpThreshold.ProjectionIdentities",
+        "OAI.Combinatorics.SharpThreshold.LowDegreeL4",
+        "OAI.Combinatorics.SharpThreshold.ProjectionNorm"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierOrthogonality",
+        "OAI.Combinatorics.SharpThreshold.ProjectionIdentities",
+        "OAI.Combinatorics.SharpThreshold.LowDegreeL4",
+        "OAI.Combinatorics.SharpThreshold.ProjectionNorm"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "bad235ffcc041c81ee1f6ad90f5415b76cae182ebf2a49c5485228d6fd24c948",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierProjection",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierProjection.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "b9656ea35c8921ca8a88c20c8c9a40ec2e30139a5bfb20cf7c93a2fb10d03aaf",
+      "vendored_bytes": 5019
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierReindex.lean",
+      "upstream_git_blob": "626fba4b998ac6ede4ad6cffcf786b256c848f9c",
+      "pristine_sha256": "50c4cd45e8fe7d4de93803155dca0d2b3a25e93e1ef223d39cf192872c408a46",
+      "actual_sha256": "50c4cd45e8fe7d4de93803155dca0d2b3a25e93e1ef223d39cf192872c408a46",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "d698162bbcb9af5e9568b6954f426fba73fd197103b4c7046ab6d906d8a74a62",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierReindex",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierReindex.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "50c4cd45e8fe7d4de93803155dca0d2b3a25e93e1ef223d39cf192872c408a46",
+      "vendored_bytes": 6610
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierRestriction.lean",
+      "upstream_git_blob": "2db591b61c6d9e61b3d2de488d508f672398d4c3",
+      "pristine_sha256": "c5e8f45739d0d538657725451052a7386da70552222aab74b49b9a325a0680f1",
+      "actual_sha256": "c5e8f45739d0d538657725451052a7386da70552222aab74b49b9a325a0680f1",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "f07e213d019a47d4b04ecab7fc4afed59ede502a8eff44a26fff1dcf348f533b",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierRestriction",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierRestriction.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "c5e8f45739d0d538657725451052a7386da70552222aab74b49b9a325a0680f1",
+      "vendored_bytes": 3214
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/FourierVariance.lean",
+      "upstream_git_blob": "0cedaeb7c60c1ef2313f418cb556f05e3bf27788",
+      "pristine_sha256": "b06310a79abaa899cb68a405b874e960fb73d419b383a3eee5f54345de1f5e5d",
+      "actual_sha256": "b06310a79abaa899cb68a405b874e960fb73d419b383a3eee5f54345de1f5e5d",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.Probability"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierBasis",
+        "OAI.Combinatorics.SharpThreshold.Probability"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "48ebf0f52cf6696e43415f07974498068ad633769a9d0d7b0e87916a0316df45",
+      "module": "OAI.Combinatorics.SharpThreshold.FourierVariance",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierVariance.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "b06310a79abaa899cb68a405b874e960fb73d419b383a3eee5f54345de1f5e5d",
+      "vendored_bytes": 6689
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/GraphBlockCapture.lean",
+      "upstream_git_blob": "8d0d301326d5d3c801e1dcd2b9814fbd820955f4",
+      "pristine_sha256": "5560c290e33ceeb7c013638b89ae4636c32c34b1eaca68bdba5b4eae42bbc2e2",
+      "actual_sha256": "5560c290e33ceeb7c013638b89ae4636c32c34b1eaca68bdba5b4eae42bbc2e2",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.SupportDegreeGraph",
+        "OAI.Combinatorics.SharpThreshold.BlockIncidence",
+        "OAI.Combinatorics.SharpThreshold.BlockCapture",
+        "OAI.Combinatorics.SharpThreshold.BlockSize",
+        "OAI.Combinatorics.SharpThreshold.BlockCounting"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.SupportDegreeGraph",
+        "OAI.Combinatorics.SharpThreshold.BlockIncidence",
+        "OAI.Combinatorics.SharpThreshold.BlockCapture",
+        "OAI.Combinatorics.SharpThreshold.BlockSize",
+        "OAI.Combinatorics.SharpThreshold.BlockCounting"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "cb1c802da602b01c4a7d872275e88ee39d60198c8485b4764d533a0eec28d063",
+      "module": "OAI.Combinatorics.SharpThreshold.GraphBlockCapture",
+      "path": "OAI/Combinatorics/SharpThreshold/GraphBlockCapture.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "5560c290e33ceeb7c013638b89ae4636c32c34b1eaca68bdba5b4eae42bbc2e2",
+      "vendored_bytes": 10171
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/GraphRestrictionInfluence.lean",
+      "upstream_git_blob": "2a65ece56a30202b397c6f10cefd48fead5b0f30",
+      "pristine_sha256": "7c27f95a693967bb4ae1e89e1dd8a282dcebc9587f971445e6581b61a498e3ca",
+      "actual_sha256": "7c27f95a693967bb4ae1e89e1dd8a282dcebc9587f971445e6581b61a498e3ca",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.RestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry",
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.RestrictionInfluence",
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry",
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "8979ea30cd4cbd402ce644a35dc35de8e87457d23129c1c9205f255d5306e37b",
+      "module": "OAI.Combinatorics.SharpThreshold.GraphRestrictionInfluence",
+      "path": "OAI/Combinatorics/SharpThreshold/GraphRestrictionInfluence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "7c27f95a693967bb4ae1e89e1dd8a282dcebc9587f971445e6581b61a498e3ca",
+      "vendored_bytes": 3879
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean",
+      "upstream_git_blob": "601e95b74c109a61a390a5d827292f2d2c8bd57f",
+      "pristine_sha256": "5588f4bdde133db99d29f8914beb0c3045ee90eace84e578bb712edb8a94846e",
+      "actual_sha256": "a838272ce53c2bcbfc4001d7dd5a120f138e4cbb4b87490f753650403dab6f1b",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "04cad0301c9b784296ca39a11d9b9ebbe4c9fb41957c9a46d2061650a349197d",
+      "module": "OAI.Combinatorics.SharpThreshold.HypercontractiveTensor",
+      "path": "OAI/Combinatorics/SharpThreshold/HypercontractiveTensor.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "34f713f3057a34524621c6f7c72b158dd542b03325a380d134eb0b48d5cfc49f",
+      "vendored_bytes": 6379
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean",
+      "upstream_git_blob": "a50869fcb0b7c780a7258a44023dcfa4ce6fcf80",
+      "pristine_sha256": "d54971b5a9967e57a703865f88b7acb79c818a773320fb7ae9fe06689921424c",
+      "actual_sha256": "89a60b5d5e3fd7cb37b23a0dfa1e0eac92362bc11c8f425557439ee1d36ab0df",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "f0fc0c74b7e56ff6327b6e0c5feae6ac3b0e600929fd1bf84272ba59fb6f1e89",
+      "module": "OAI.Combinatorics.SharpThreshold.InfluenceReindex",
+      "path": "OAI/Combinatorics/SharpThreshold/InfluenceReindex.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "2b7ba473a4f775707828872c0d627aea0e62eb65a6076586bfba6df2f44781d5",
+      "vendored_bytes": 4594
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/LowDegree.lean",
+      "upstream_git_blob": "918e21fe472d4151f35b99276bd0ab1188ae1d19",
+      "pristine_sha256": "0bc502e9f66b7e8356794c49d57163b2da7a70b75413ee99dc92b02305d5d933",
+      "actual_sha256": "0bc502e9f66b7e8356794c49d57163b2da7a70b75413ee99dc92b02305d5d933",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.LowDegreeBounds",
+        "OAI.Combinatorics.SharpThreshold.FourierDerivative",
+        "OAI.Combinatorics.SharpThreshold.FourierVariance",
+        "OAI.Combinatorics.SharpThreshold.BooleanProjection",
+        "OAI.Combinatorics.SharpThreshold.FourierHypercontractive"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.LowDegreeBounds",
+        "OAI.Combinatorics.SharpThreshold.FourierDerivative",
+        "OAI.Combinatorics.SharpThreshold.FourierVariance",
+        "OAI.Combinatorics.SharpThreshold.BooleanProjection",
+        "OAI.Combinatorics.SharpThreshold.FourierHypercontractive"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "1d247abd9dc30ea2935eb434f6352bb8bd4fd20912cf5c86a5e993ece3a58cf8",
+      "module": "OAI.Combinatorics.SharpThreshold.LowDegree",
+      "path": "OAI/Combinatorics/SharpThreshold/LowDegree.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "0bc502e9f66b7e8356794c49d57163b2da7a70b75413ee99dc92b02305d5d933",
+      "vendored_bytes": 4940
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/LowDegreeBounds.lean",
+      "upstream_git_blob": "11a041d932dd5a75639a2335f7c9e555d67c59c9",
+      "pristine_sha256": "4a8f0a75a47eb04ce5f53517847156c0e466187026ff2141ff39d9e1e1a7ac68",
+      "actual_sha256": "4a8f0a75a47eb04ce5f53517847156c0e466187026ff2141ff39d9e1e1a7ac68",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.LowDegreeConstants",
+        "OAI.Combinatorics.SharpThreshold.LowDegreeInfluence"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.LowDegreeConstants",
+        "OAI.Combinatorics.SharpThreshold.LowDegreeInfluence"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "77d24294a8341341df92c2762773f623ce6caf89b6728620ee5ccde700ce0772",
+      "module": "OAI.Combinatorics.SharpThreshold.LowDegreeBounds",
+      "path": "OAI/Combinatorics/SharpThreshold/LowDegreeBounds.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "4a8f0a75a47eb04ce5f53517847156c0e466187026ff2141ff39d9e1e1a7ac68",
+      "vendored_bytes": 7132
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean",
+      "upstream_git_blob": "359abfa96155aad7f7d68d90fa5dcb58478479b1",
+      "pristine_sha256": "b06629c42094e915ecb007798c5a7af725cdf7cf0a8640538000ae1d0a46bf6e",
+      "actual_sha256": "801019ced6ff30e6cba37050f0f5295a1440c132dfad67b0828eb718a9956665",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "36124a822c601c77f4407e1c990cae1eb173e94d0bd1a2b56f0de3f2253d0214",
+      "module": "OAI.Combinatorics.SharpThreshold.LowDegreeConstants",
+      "path": "OAI/Combinatorics/SharpThreshold/LowDegreeConstants.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "d84832d17a96a0a571178414a780558e536888a629399066e6de2e5c76453548",
+      "vendored_bytes": 5361
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean",
+      "upstream_git_blob": "0054900f49eb764c3c651adfe137e3719e26b6f3",
+      "pristine_sha256": "582e539f39f60f3d39b957d13a0427356f7415795b12f856827b09e3b361bc8d",
+      "actual_sha256": "d608312252286084a86216c3f3abaef49564c14567c62f752e6c314c1bd0390a",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "05fe2207db6b8950b6e9558c661f2ec43ff1967f13deafae904435900e4dc9b6",
+      "module": "OAI.Combinatorics.SharpThreshold.LowDegreeInfluence",
+      "path": "OAI/Combinatorics/SharpThreshold/LowDegreeInfluence.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "48b2ec46ff5519781e09236751c85b8efd47c6aec70ddc6257eecba23b01b9db",
+      "vendored_bytes": 5732
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean",
+      "upstream_git_blob": "f9c31e754347652dd9dd1ded4076dec27345bfb2",
+      "pristine_sha256": "8ba317bab53aa0c378b2a1ceaa7c22e852adcfa7a0374a8572977999e954dec8",
+      "actual_sha256": "60bc4d0244f089611d1a914178667d40a155e610258c145cf5106d4a5efaf65e",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "242a6c0704904a2cd8e6208d60f908cb9bb274b087b2386b2e060820df8acee7",
+      "module": "OAI.Combinatorics.SharpThreshold.LowDegreeL4",
+      "path": "OAI/Combinatorics/SharpThreshold/LowDegreeL4.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "a0b7c7a372806d0d2dd04c370332554262135665e3155de0d3ef6bbc5f2f3d53",
+      "vendored_bytes": 3665
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/Model.lean",
+      "upstream_git_blob": "635b528dce20b4a43e6ed5c83644c90464717208",
+      "pristine_sha256": "356b3bd7227c834e46f41357b749fc87918a142cb0dd7ec0041ec411075ef73d",
+      "actual_sha256": "3b1e6bfa023f5ebdf5cf26fd70b74ef1526ef973f51fd22a6385f65665fc7c57",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "private_source_tree_no_matching_overlay_record",
+      "old_compiled_artifact_sha256": "de7e8b7e901d68866e5ac709450b7c836ab1b9bbdc0d65b21be861cb889ba579",
+      "module": "OAI.Combinatorics.SharpThreshold.Model",
+      "path": "OAI/Combinatorics/SharpThreshold/Model.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "594290f8afed0b647bec5f05bf01185c84d3efdcb48b6b039f3bbd37c072bad0",
+      "vendored_bytes": 2774
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/Permutation.lean",
+      "upstream_git_blob": "b6fd310799705e78af8395d6967a58f505a6351e",
+      "pristine_sha256": "969cb61a99e1fb2e22c67f627c718e78942c7e89051be29dcb81901eb33690f7",
+      "actual_sha256": "969cb61a99e1fb2e22c67f627c718e78942c7e89051be29dcb81901eb33690f7",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "6b025fea9fb8aca1da29343c34a1850e13fb7e6fd3ddb67a0acca1c83a53bd9d",
+      "module": "OAI.Combinatorics.SharpThreshold.Permutation",
+      "path": "OAI/Combinatorics/SharpThreshold/Permutation.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "969cb61a99e1fb2e22c67f627c718e78942c7e89051be29dcb81901eb33690f7",
+      "vendored_bytes": 4044
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/Probability.lean",
+      "upstream_git_blob": "0e4aab4e9b516d2070092b029360b29ad3a6e7be",
+      "pristine_sha256": "da3308eae8ec118a60b108814ba883dcec26793ca0c01be6f8c76a2c0509e885",
+      "actual_sha256": "da3308eae8ec118a60b108814ba883dcec26793ca0c01be6f8c76a2c0509e885",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "faa51290a50381a01ede7b7e1ff556d738ad100517dbc5630b8ba47e9a0e756c",
+      "module": "OAI.Combinatorics.SharpThreshold.Probability",
+      "path": "OAI/Combinatorics/SharpThreshold/Probability.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "da3308eae8ec118a60b108814ba883dcec26793ca0c01be6f8c76a2c0509e885",
+      "vendored_bytes": 5141
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/ProductReindex.lean",
+      "upstream_git_blob": "0d56e7a1e525dfa6e709b19b5fe1104c10b54584",
+      "pristine_sha256": "60a13baf0b6f0e5c74b96f5341648bce2a027ebc131e688beb7749772f630405",
+      "actual_sha256": "60a13baf0b6f0e5c74b96f5341648bce2a027ebc131e688beb7749772f630405",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.InfluenceReindex"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "e19ce55ff93bd4c14830b636794518ddae362a6ea213d6d39c0decc75efd11fb",
+      "module": "OAI.Combinatorics.SharpThreshold.ProductReindex",
+      "path": "OAI/Combinatorics/SharpThreshold/ProductReindex.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "60a13baf0b6f0e5c74b96f5341648bce2a027ebc131e688beb7749772f630405",
+      "vendored_bytes": 2301
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean",
+      "upstream_git_blob": "14a727f427b1a6396eb2693afd7f9682da77674a",
+      "pristine_sha256": "666b73aa488de05d390a63ed2becee16045d64863ab3d1f0180e92fe28eed4e5",
+      "actual_sha256": "0cdf0208838601547ac32fce12e1d7a42ae2724f1c2520d9d64bc3dbc71b5547",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "3bd55bae2d48804b20d051f68e2bdcc934e7883d2df68b60b2fd9f987cb20515",
+      "module": "OAI.Combinatorics.SharpThreshold.ProjectionIdentities",
+      "path": "OAI/Combinatorics/SharpThreshold/ProjectionIdentities.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "cc0732f3507d8e6c6bd012a1f8e6ec0f2df2b1e7055542642419c725090cebb0",
+      "vendored_bytes": 3839
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean",
+      "upstream_git_blob": "4c1b3b79315d9c18d89eb00f5cb7547e7420fb2a",
+      "pristine_sha256": "1152335228224f263d816d477ae9a358499fecbbfbd0dd93a7d903f97fba4f93",
+      "actual_sha256": "2a805f1a430b88f4467c6f793ec3325ce6e22b3e32b1b3c2c85cce814ec63906",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "3c32068857f061bc03d50ebfb9806d0a39ecdd4a96cf9b6f60e539344d6eccc1",
+      "module": "OAI.Combinatorics.SharpThreshold.ProjectionNorm",
+      "path": "OAI/Combinatorics/SharpThreshold/ProjectionNorm.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "1f64dbf23e269c824f17d1def3fd6deb2a92e6e77fb7544a93ddd33ecd092e70",
+      "vendored_bytes": 7506
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean",
+      "upstream_git_blob": "a0f1fab38ff29be14d584f65b7c132b2c8b0647b",
+      "pristine_sha256": "045422fa557e15485d93055d97803bd82b3817dbe89401d1e46cc545442edff7",
+      "actual_sha256": "cf1d7182aea797818b3a63faded4f3a9520c37035b9dc5260eef869ded3400bc",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "bf1e4200ec1bd79e6dcb3c7f9e85ff16dd4ada62d010fbea5c3a9c0d0acf9ba9",
+      "module": "OAI.Combinatorics.SharpThreshold.RestrictionInfluence",
+      "path": "OAI/Combinatorics/SharpThreshold/RestrictionInfluence.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "050c1d9e48b34f18602cf236f276655d59afa7e928f9de9939b6a47118b32108",
+      "vendored_bytes": 5059
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/RestrictionMassSubtype.lean",
+      "upstream_git_blob": "f2dc8ca4c19fe3f404aa40b5866b922e3fd065fe",
+      "pristine_sha256": "656571e364f3917f1b4819250a19c0d2897aa11701c6e0bae1d29466423b54da",
+      "actual_sha256": "656571e364f3917f1b4819250a19c0d2897aa11701c6e0bae1d29466423b54da",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierRestriction",
+        "OAI.Combinatorics.SharpThreshold.FourierReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierRestriction",
+        "OAI.Combinatorics.SharpThreshold.FourierReindex",
+        "OAI.Combinatorics.SharpThreshold.BlockSymmetry"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "1791bb64e88b6049f37e60190e6e69c9117d5a22792daa53d46ba6ae476e9538",
+      "module": "OAI.Combinatorics.SharpThreshold.RestrictionMassSubtype",
+      "path": "OAI/Combinatorics/SharpThreshold/RestrictionMassSubtype.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "656571e364f3917f1b4819250a19c0d2897aa11701c6e0bae1d29466423b54da",
+      "vendored_bytes": 6722
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/RussoReindex.lean",
+      "upstream_git_blob": "ee5fc36f80a0d3272024e56e9daf4ebd3f450f91",
+      "pristine_sha256": "c9d6645fd197d4e09d45733d2c3176985a99e89d2eca0c9009688b16c98a714f",
+      "actual_sha256": "55a5390858254fdc2874f44500d2d896699a418115229647936b302348f9ffc4",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "fdeaf30f982230317e8bce3334ddc9ecf3feb5fb7e7fe755aab909328505e1fe",
+      "module": "OAI.Combinatorics.SharpThreshold.RussoReindex",
+      "path": "OAI/Combinatorics/SharpThreshold/RussoReindex.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "e4d719f9431e8a2280e54cfe8e62dd7bc55b0ec6170a4dc8786ad81e8d3c0b83",
+      "vendored_bytes": 5845
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/SpectralBounds.lean",
+      "upstream_git_blob": "8a761bb0170267609df754a05ef33ee2af395ee3",
+      "pristine_sha256": "5c2c4590923430b80d9e4b481a68d5d8072e7208887abec648a8ff937e0894cd",
+      "actual_sha256": "fcfa23402c84472074d7aa2703374a2d481edde40f70fb30a728a95eebbc3858",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "89267e4e1b7dd3dc0200b433bbcf3274a3e2f1a1a92034f32f993f6b4a1444df",
+      "module": "OAI.Combinatorics.SharpThreshold.SpectralBounds",
+      "path": "OAI/Combinatorics/SharpThreshold/SpectralBounds.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "16df1fe3784ca94f8e6a15aceb4af1dd281c58a69d21de34773851e043b0b1c9",
+      "vendored_bytes": 9253
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/SupportDegree.lean",
+      "upstream_git_blob": "1e58e91c9372052b0f0b7707c25db8d96658b2db",
+      "pristine_sha256": "a42f39e43aa555d3ec9c888957f3b8854e8c1d19dc921c03e7911a5477c158eb",
+      "actual_sha256": "fa4b7236685c5887a2f49212d264eb12127106ca9506f03b9ba7d707b2c1537b",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "a47038db3c00712585e90f0487d88c132aaa2f2e766ed2cd04a1a2a12b9bde64",
+      "module": "OAI.Combinatorics.SharpThreshold.SupportDegree",
+      "path": "OAI/Combinatorics/SharpThreshold/SupportDegree.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "c853d6866a864fe8b2110ffad69812b34bb4787afb9c3e52c62875aa47b94507",
+      "vendored_bytes": 4995
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/SupportDegreeGraph.lean",
+      "upstream_git_blob": "0f099d756cb7ac9fec52e927bf8921283989c479",
+      "pristine_sha256": "5a850f904969fe86a751580d48866c3cfd41757bceff78d181da3661b6af1bd0",
+      "actual_sha256": "5a850f904969fe86a751580d48866c3cfd41757bceff78d181da3661b6af1bd0",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.SupportDegree"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.SupportDegree"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "143af04d1b6408e74f6f3f815f3a4634187e667edf485ff8d9b8310860754b4e",
+      "module": "OAI.Combinatorics.SharpThreshold.SupportDegreeGraph",
+      "path": "OAI/Combinatorics/SharpThreshold/SupportDegreeGraph.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "5a850f904969fe86a751580d48866c3cfd41757bceff78d181da3661b6af1bd0",
+      "vendored_bytes": 2304
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/SupportIncidence.lean",
+      "upstream_git_blob": "da060b18185c8fd235caf3a8c71389f0317ac155",
+      "pristine_sha256": "1c095aa8848ee4adc1aa9b9e8f737f7d4f149b9f0c39935027a2525fce3711a1",
+      "actual_sha256": "1c095aa8848ee4adc1aa9b9e8f737f7d4f149b9f0c39935027a2525fce3711a1",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.SupportDegree"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.Model",
+        "OAI.Combinatorics.SharpThreshold.SupportDegree"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "d46604587c2bb1d10d8772bc049287f611cd5841903592f0c678dedaa4b20a0e",
+      "module": "OAI.Combinatorics.SharpThreshold.SupportIncidence",
+      "path": "OAI/Combinatorics/SharpThreshold/SupportIncidence.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "1c095aa8848ee4adc1aa9b9e8f737f7d4f149b9f0c39935027a2525fce3711a1",
+      "vendored_bytes": 2937
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/TwoPoint.lean",
+      "upstream_git_blob": "8da2d4b7f33ea35ef9ebd545f913480f0926d961",
+      "pristine_sha256": "bd6149be25c3c9cacd32dd2d9ffe85123ad758f58a7efd429aad778aee61299a",
+      "actual_sha256": "fa3cf7a97d622dd68666c362a7f54414bfb086669467d997154e0c4372974df6",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "ad0c9cb9f90485e56e0bdae5cdf3372469db250f90d9b4897db7be66ce3dff4b",
+      "module": "OAI.Combinatorics.SharpThreshold.TwoPoint",
+      "path": "OAI/Combinatorics/SharpThreshold/TwoPoint.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "0538156411b73eedd492ef0a47994f6d06c376bf6932ed4d6eaca75389fa9804",
+      "vendored_bytes": 4534
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/VarianceConstants.lean",
+      "upstream_git_blob": "2af2263c34154f506b129ba6f08c6e3f806e0703",
+      "pristine_sha256": "2bf2149129917888c48b588ff31e56582dbd7bc16ac94fded25e680fb8d55501",
+      "actual_sha256": "486a7380713e360ba47a0f8c889b7b2546886782355e57fdc330dd5d672a7f4a",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "40af1c16487e882e674596f8ba78d6c72d24d024cebda08bf888ed336a06964f",
+      "module": "OAI.Combinatorics.SharpThreshold.VarianceConstants",
+      "path": "OAI/Combinatorics/SharpThreshold/VarianceConstants.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "6147dd19d8df3d42bc447e9562861f22f21d8beb3bf66c2883d009420e4acbf6",
+      "vendored_bytes": 3262
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Combinatorics/SharpThreshold/VarianceReduction.lean",
+      "upstream_git_blob": "3b52b607561cf0cd6564788579c95066507999bf",
+      "pristine_sha256": "39d22910a45da35789e796d9a74a6988a69d70a755e3bb15110060d936b175b3",
+      "actual_sha256": "39d22910a45da35789e796d9a74a6988a69d70a755e3bb15110060d936b175b3",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.SpectralBounds",
+        "OAI.Combinatorics.SharpThreshold.ExpQuadratic"
+      ],
+      "pristine_imports": [
+        "OAI.Combinatorics.SharpThreshold.SpectralBounds",
+        "OAI.Combinatorics.SharpThreshold.ExpQuadratic"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "730e9e06a51d7ba12527d2ba172d05e1c9513cba80917ee85613daa7542dcea8",
+      "module": "OAI.Combinatorics.SharpThreshold.VarianceReduction",
+      "path": "OAI/Combinatorics/SharpThreshold/VarianceReduction.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "39d22910a45da35789e796d9a74a6988a69d70a755e3bb15110060d936b175b3",
+      "vendored_bytes": 3147
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Probability/RandomSAT/Clauses.lean",
+      "upstream_git_blob": "67348622866b06dc6b12f9fdfe8b45365bbb99e7",
+      "pristine_sha256": "652d8169ffe1897c32f1b158b40075fce3efd2a56243275e0324a3dd3b49057d",
+      "actual_sha256": "652d8169ffe1897c32f1b158b40075fce3efd2a56243275e0324a3dd3b49057d",
+      "actual_imports": [
+        "OAI.Probability.RandomSAT.Model"
+      ],
+      "pristine_imports": [
+        "OAI.Probability.RandomSAT.Model"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "55ba40e1fb37bfbc3c377386f245847df61a01f45f6ab1727133888169ad1261",
+      "module": "OAI.Probability.RandomSAT.Clauses",
+      "path": "OAI/Probability/RandomSAT/Clauses.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "652d8169ffe1897c32f1b158b40075fce3efd2a56243275e0324a3dd3b49057d",
+      "vendored_bytes": 11117
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Probability/RandomSAT/Model.lean",
+      "upstream_git_blob": "2bcac89162b8772cf4bbe68a9adad7d7f264638f",
+      "pristine_sha256": "b40f7cbd50cf2d301fda3b19ecafe8a9c571667ae5a4c855766afc1217ae35f5",
+      "actual_sha256": "0fa6ad27677515a64105e0636e1e2218169c1e34cae93ef7180b67ea555eaa6a",
+      "actual_imports": [
+        "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "pristine_imports": [
+        "Mathlib"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "56ad1500557c908e7a8061c2192a7763a1bf5fd3fa708fea0ded4f2ab51810cd",
+      "module": "OAI.Probability.RandomSAT.Model",
+      "path": "OAI/Probability/RandomSAT/Model.lean",
+      "local_import_header_changed": true,
+      "vendored_sha256": "ac4a8b65dd4101a6efc0cfe791c7b92d4b3def815826b75ce62a3255669beac7",
+      "vendored_bytes": 2613
+    },
+    {
+      "problem": [
+        "186-01"
+      ],
+      "upstream_repository_path": "lean/OAI/Probability/RandomSAT/Replacement.lean",
+      "upstream_git_blob": "92d8bdb8b0332c1180f851a7bb584be49f6b947f",
+      "pristine_sha256": "44083f6eab65e14feaad44a1752cc46136e302c1afa42302ce71f3f05d57acc2",
+      "actual_sha256": "44083f6eab65e14feaad44a1752cc46136e302c1afa42302ce71f3f05d57acc2",
+      "actual_imports": [
+        "OAI.Probability.RandomSAT.Clauses"
+      ],
+      "pristine_imports": [
+        "OAI.Probability.RandomSAT.Clauses"
+      ],
+      "declaration_bodies_unchanged": true,
+      "actual_header_provenance": "successful_header_overlay_with_matching_compiled_artifact",
+      "old_compiled_artifact_sha256": "270716da8ac189820fe521c027f2daca633eec34936c0c0667621132ef2f869b",
+      "module": "OAI.Probability.RandomSAT.Replacement",
+      "path": "OAI/Probability/RandomSAT/Replacement.lean",
+      "local_import_header_changed": false,
+      "vendored_sha256": "44083f6eab65e14feaad44a1752cc46136e302c1afa42302ce71f3f05d57acc2",
+      "vendored_bytes": 17133
+    }
+  ]
+}
