@@ -55,16 +55,20 @@ turing-agent-formalizations/
 
 ### 1. Conditional Subexponential Algorithm for General Binary QCSD (`problems/qcsd-subexponential`)
 Complete end-to-end formalization (**~59,900 lines** of Lean `v4.35.0`) of `QCSD_main`: under the explicit exact Boolean tensor-network contraction hypothesis `QCSD_TC10`, all three variants of binary two-block Quasi-Cyclic Syndrome Decoding over $R_n = \mathbb{F}_2[X]/(X^n - 1)$ — **Exact total weight** (`QCSD_Correct`), **Separated per-block weights** (`QCSD_CorrectSep`), and **Upper-bound weight** (`QCSD_CorrectLe`) — are solved deterministically on single-tape Turing machines in subexponential time $2^{O(n/\sqrt{\log n})}$ and polynomial space $\mathrm{poly}(n)$, outputting both the exact solution count and a valid error-pair witness whenever a solution exists.
-- Covers two-layer radix-$3$ DFT orthogonality and inversion over $\mathbb{F}_2[Y]/(Y^{2J} + Y^J + 1)$, carryless block convolution, unified 19-block / 14-edge Boolean tensor networks with linear edge bounds $2n \le S \le 420n$ and sublinear degree $\Delta \le 63 S^{3/4}$, a 6-primitive register-machine encoder compiled uniformly to single-tape Turing machines (`QCSD_DetTM`), and $2n$-bit prefix-pinning witness recovery.
+- Covers two-layer radix-3 DFT orthogonality and inversion over $\mathbb{F}_2[Y]/(Y^{2J} + Y^J + 1)$, carryless block convolution, unified 19-block / 14-edge Boolean tensor networks with linear edge bounds $2n \le S \le 420n$ and sublinear degree $\Delta \le 63 S^{3/4}$, a 6-primitive register-machine encoder compiled uniformly to single-tape Turing machines (`QCSD_DetTM`), and $2n$-bit prefix-pinning witness recovery.
 - Full module map and modeling details: [`problems/qcsd-subexponential/README.md`](problems/qcsd-subexponential/README.md).
 
 ### 2. Uniform Influence Bound for Hypergraph Properties (`problems/186-01`)
 Formalization of OpenAI Math `186-01` (`ProofTarget_186`): for every integer $r \ge 3$, there exists a constant $C_r > 0$ depending only on $r$ such that for all $n \ge r$, $0 < p < 1$, and vertex-permutation-invariant Boolean $r$-uniform hypergraph properties $f$,
-$$\operatorname{Var}_p(f) \le \frac{C_r}{(\log n)^{r/(r-1)}}\, I_p(f),$$
+
+$$
+\mathrm{Var}_p(f) \le \frac{C_r}{(\log n)^{r/(r-1)}} \, I_p(f),
+$$
+
 without assuming monotonicity. Extends the upstream graph-case Fourier library via hypergraph variance identities, block-restriction orbit bounds, and a general finite-index high-degree tail inequality.
 
 ### 3. Linear Variance of the Random 3-SAT Hitting Time (`problems/235-random-3sat`)
-Formalization of OpenAI Math `235-02` (`Random3Sat.variance_upper_bound`): establishes clause-counting, survival-probability, exponential-tail, and summability properties together with the linear variance upper bound $\operatorname{Var}(H_n) \le C n$ for all $n \ge 3$ on the random 3-SAT unsatisfiability hitting time $H_n$, proved across 108 verified auxiliary lemmas using potential-function drift, collision case splits, and truncation removal.
+Formalization of OpenAI Math `235-02` (`Random3Sat.variance_upper_bound`): establishes clause-counting, survival-probability, exponential-tail, and summability properties together with the linear variance upper bound $\mathrm{Var}(H_n) \le C n$ for all $n \ge 3$ on the random 3-SAT unsatisfiability hitting time $H_n$, proved across 108 verified auxiliary lemmas using potential-function drift, collision case splits, and truncation removal.
 
 ### 4. Algorithmic Rational Matrix Hitting in Characteristic Zero (`problems/116-zero-characteristic`)
 Formalization of OpenAI Math `116-01` (`ProofTarget_116`): bridges OpenAI Math's explicit rational matrix generator and `universal_hitting` theorem into the full `OAI.NCHittingSpecification.CompleteTheorem` target across all characteristic-zero coefficient fields, division-free noncommutative formulas, dimension/bit-size bounds, and bit-operation cost guarantees.
