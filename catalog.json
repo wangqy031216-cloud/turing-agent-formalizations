@@ -4,6 +4,7 @@
   "status": "actively-maintained",
   "description": "Living archive of kernel-verified Lean 4 mathematical and theoretical computer science formalizations produced with Turing Agent.",
   "portal_url": "https://wangqy031216-cloud.github.io/turing-agent/",
+  "paper_url": "https://arxiv.org/pdf/2611.21299",
   "allowed_standard_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -38,7 +39,9 @@
       "lean_files": 17,
       "lines": 59862,
       "provenance_manifest": "provenance/qcsd-sources.json",
+      "source_url": "https://github.com/AI45Lab/Cryptography",
       "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#qcsd-subexponential",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#qcsd-subexponential",
       "standalone_archive": "https://github.com/wangqy031216-cloud/qcsd-subexponential-lean"
     },
     {
@@ -63,8 +66,9 @@
       "lean_files": 4,
       "lines": 1951,
       "provenance_manifest": "provenance/proof-sources.json",
+      "source_url": "https://github.com/openai/math/tree/main/preprints/A-uniform-influence-bound-for-hypergraph-properties-October-5-2026",
       "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-186-ds",
-      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#hypergraph-influence",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#hypergraph-influence",
       "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
     },
     {
@@ -89,8 +93,9 @@
       "lean_files": 4,
       "lines": 3106,
       "provenance_manifest": "provenance/235-sources.json",
+      "source_url": "https://github.com/openai/math/tree/main/preprints/Linear-Variance-of-the-Random-3-SAT-Hitting-Time-October-5-2026",
       "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-235",
-      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#random-3sat",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#random-3sat",
       "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
     },
     {
@@ -114,8 +119,9 @@
       "lean_files": 3,
       "lines": 53,
       "provenance_manifest": "provenance/proof-sources.json",
+      "source_url": "https://github.com/openai/math/tree/main/preprints/Uniform-Matrix-Hitting-Points-in-Every-Positive-Characteristic-October-4-2026",
       "demo_url": "https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-116",
-      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/results.html#matrix-hitting",
+      "problem_url": "https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#matrix-hitting",
       "standalone_archive": "https://github.com/wangqy031216-cloud/openai-math-lean-proofs"
     }
   ]
