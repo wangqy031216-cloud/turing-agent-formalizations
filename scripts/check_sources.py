@@ -126,7 +126,9 @@ def check_sources() -> dict:
     # 3. Verify vendored OpenAI Math closure & reverse upstream patch
     upstream = json.loads((VENDOR / "PROVENANCE.json").read_text(encoding="utf-8"))
     sat = json.loads((VENDOR / "SATVariance-PROVENANCE.json").read_text(encoding="utf-8"))
-    records = upstream["files"] + sat["files"]
+    extra_hg_path = VENDOR / "HypergraphExtra-PROVENANCE.json"
+    extra_hg = json.loads(extra_hg_path.read_text(encoding="utf-8")) if extra_hg_path.is_file() else {"files": []}
+    records = upstream["files"] + sat["files"] + extra_hg["files"]
     expected = {row["path"] for row in records}
     actual = {str(p.relative_to(VENDOR)) for p in (VENDOR / "OAI").rglob("*.lean")}
     if actual != expected:

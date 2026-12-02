@@ -1,0 +1,44 @@
+{
+  "format_version": 1,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "model": "deepseek-v4.1-flash-1017",
+  "proof_files": [
+    {
+      "project": "186-01",
+      "path": "problems/186-01/PaperContext.lean",
+      "sha256": "3c7b2f162557018c1a7018c355490915f92d0de3f64a9e8cefc12cdce14385cb",
+      "bytes": 1628,
+      "lines": 42,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "186-01",
+      "path": "problems/186-01/ProofSteps.lean",
+      "sha256": "1e8674305ebf121d2e3d811730202574180a4ee5a90e3a2adb2c5c27f4df3e04",
+      "bytes": 162798,
+      "lines": 1728,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "186-01",
+      "path": "problems/186-01/FinalProof.lean",
+      "sha256": "672dc914b3978aeb57e2ba00e02b74834234cbe774d701fe1373d96a2bc06f9c",
+      "bytes": 9962,
+      "lines": 125,
+      "unchanged_original_artifact": true
+    },
+    {
+      "project": "186-01",
+      "path": "problems/186-01/Verification.lean",
+      "sha256": "9becbdc42a31ddce5305fe7b6c1d99183b030f9e157067d9d09f62bbde3a1606",
+      "bytes": 510,
+      "lines": 13,
+      "unchanged_original_artifact": true
+    }
+  ],
+  "openai_sources_manifest": "vendor/openai-math/PROVENANCE.json",
+  "openai_extra_sources_manifest": "vendor/openai-math/HypergraphExtra-PROVENANCE.json",
+  "scope": {
+    "186-01": "Main variance-influence inequality for r-uniform hypergraph properties (41-node pure DeepSeek-V4.1-Flash formalization)"
+  }
+}

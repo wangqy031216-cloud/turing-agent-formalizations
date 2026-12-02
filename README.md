@@ -18,7 +18,7 @@ Every entry in this archive is isolated in its own Lake package under [`problems
 | Entry (`problems/<id>`) | Domain / Source | Verified Target | Toolchain | Proof Scale | Interactive Replay |
 |---|---|---|---|---:|---|
 | [`qcsd-subexponential`](problems/qcsd-subexponential) | Coding Theory & Fine-Grained Complexity · Research Paper | `QCSD_main` | Lean `v4.35.0` (Mathlib + Cslib) | 17 files · 59,862 lines | [DAG Demo →](https://wangqy031216-cloud.github.io/turing-agent/demos.html#qcsd-subexponential) |
-| [`186-01`](problems/186-01) | Probabilistic Combinatorics · OpenAI Math 186-01 | `ProofTarget_186` | Lean `v4.34.1` (Mathlib + OAI) | 4 files · 1,951 lines | [DAG Demo →](https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-186-ds) |
+| [`186-01`](problems/186-01) | Probabilistic Combinatorics · OpenAI Math 186-01 | `ProofTarget_186` | Lean `v4.35.0` (Mathlib + OAI) | 4 files · 1,908 lines | [DAG Demo →](https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-186-ds) |
 | [`235-random-3sat`](problems/235-random-3sat) | Random Constraint Satisfaction · OpenAI Math 235-02 | `Random3Sat.variance_upper_bound` | Lean `v4.34.1` (Mathlib + OAI) | 4 files · 3,106 lines | [DAG Demo →](https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-235) |
 | [`116-zero-characteristic`](problems/116-zero-characteristic) | Algebraic Complexity · OpenAI Math 116-01 (Char 0) | `ProofTarget_116` | Lean `v4.34.1` (Mathlib + OAI) | 3 files · 53 lines | [DAG Demo →](https://wangqy031216-cloud.github.io/turing-agent/demos.html#openai-math-116) |
 
@@ -66,7 +66,7 @@ $$
 \mathrm{Var}_p(f) \le \frac{C_r}{(\log n)^{r/(r-1)}} \, I_p(f),
 $$
 
-without assuming monotonicity. Extends the upstream graph-case Fourier library via hypergraph variance identities, block-restriction orbit bounds, and a general finite-index high-degree tail inequality.
+without assuming monotonicity. Proved across 41 verified auxiliary lemmas on Lean `v4.35.0` extending the upstream graph-case Fourier library via hypergraph variance identities, high-degree Markov tail bounds, random block-support capture, hypercontractive restricted-mass averaging, and vertex-permutation orbit symmetry.
 
 ### 3. Linear Variance of the Random 3-SAT Hitting Time (`problems/235-random-3sat`)
 Formalization of OpenAI Math `235-02` (`Random3Sat.variance_upper_bound`): establishes clause-counting, survival-probability, exponential-tail, and summability properties together with the linear variance upper bound $\mathrm{Var}(H_n) \le C n$ for all $n \ge 3$ on the random 3-SAT unsatisfiability hitting time $H_n$, proved across 108 verified auxiliary lemmas using potential-function drift, collision case splits, and truncation removal.
@@ -95,7 +95,7 @@ Use `--only <id>` to fetch precompiled Mathlib caches and run a clean kernel + s
 ./scripts/setup.sh --only qcsd-subexponential
 ./scripts/build.sh --only qcsd-subexponential
 
-# Verify one OpenAI Math entry (e.g. 186-01, Lean v4.34.1)
+# Verify one OpenAI Math entry (e.g. 186-01, Lean v4.35.0)
 ./scripts/setup.sh --only 186-01
 ./scripts/build.sh --only 186-01
 ```
@@ -114,7 +114,7 @@ Fetches pinned caches and builds + `--trust=0` axiom-audits every formalization 
 
 - **Turing Agent Technical Report (arXiv PDF)**: [https://arxiv.org/pdf/2611.21299](https://arxiv.org/pdf/2611.21299)
 - **Turing Agent Portal & Interactive DAG Replays**: [https://wangqy031216-cloud.github.io/turing-agent/](https://wangqy031216-cloud.github.io/turing-agent/)
-- **Standalone Release Snapshots** (preserved frozen at their original publication commits):
+- **Standalone Topic Repositories**:
   - [`qcsd-subexponential-lean`](https://github.com/wangqy031216-cloud/qcsd-subexponential-lean)
   - [`openai-math-lean-proofs`](https://github.com/wangqy031216-cloud/openai-math-lean-proofs)
 

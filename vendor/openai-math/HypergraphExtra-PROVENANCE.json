@@ -1,0 +1,30 @@
+{
+  "source": "186-01 pure DeepSeek-V4.1-Flash proof package (upstream openai/math)",
+  "files": [
+    {
+      "module": "OAI.Combinatorics.SharpThreshold.FourierRestrictionMass",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierRestrictionMass.lean",
+      "vendored_sha256": "05b4064b1e0653528754f876722cc638f2a4b7e89ef161b42b84b0470f13545b",
+      "actual_imports": [
+        "OAI.Combinatorics.SharpThreshold.FourierRestriction",
+        "OAI.Combinatorics.SharpThreshold.FourierSupportSplit"
+      ]
+    },
+    {
+      "module": "OAI.Combinatorics.SharpThreshold.FourierSupportSplit",
+      "path": "OAI/Combinatorics/SharpThreshold/FourierSupportSplit.lean",
+      "vendored_sha256": "44fd06bc623eaef64c07c16fbcf708723ca93b5b3358eba36ff19f8f0657dc42",
+      "actual_imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "OAI.Combinatorics.SharpThreshold.OrbitInfluence",
+      "path": "OAI/Combinatorics/SharpThreshold/OrbitInfluence.lean",
+      "vendored_sha256": "562cf61a34f55fa8452130247def6538a7f64173737fa81df2e51fbcb337354d",
+      "actual_imports": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

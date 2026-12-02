@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "project": "186-01",
+  "theorem": "ProofTarget_186",
+  "model": "deepseek-v4.1-flash-1017",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream_openai_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "proved_dag_nodes": 41,
+  "lean_files": 4,
+  "lines": 1908,
+  "passed": true,
+  "zero_sorry_or_admit": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axioms_exactly_standard_three": true,
+  "main_proof_trust_level": 0
+}

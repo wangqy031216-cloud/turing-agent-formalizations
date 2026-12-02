@@ -1,1516 +1,1728 @@
 import PaperContext
+import OAI.Combinatorics.SharpThreshold.VarianceReduction
+import OAI.Combinatorics.SharpThreshold.SpectralBounds
 import OAI.Combinatorics.SharpThreshold.FourierBasis
 import OAI.Combinatorics.SharpThreshold.FourierDirichlet
 import OAI.Combinatorics.SharpThreshold.FourierVariance
-import OAI.Combinatorics.SharpThreshold.VarianceReduction
-import OAI.Combinatorics.SharpThreshold.ProductReindex
-import OAI.Combinatorics.SharpThreshold.LowDegree
-import OAI.Combinatorics.SharpThreshold.GraphBlockCapture
-import OAI.Combinatorics.SharpThreshold.BlockCapture
-import OAI.Combinatorics.SharpThreshold.BlockAverage
-import OAI.Combinatorics.SharpThreshold.SupportIncidence
-import OAI.Combinatorics.SharpThreshold.BlockIncidence
-import OAI.Combinatorics.SharpThreshold.BlockParameters
-import OAI.Combinatorics.SharpThreshold.BlockSize
-import OAI.Combinatorics.SharpThreshold.SupportDegree
-import OAI.Combinatorics.ProgressionColoring.GenericAsymptotics
-import OAI.Combinatorics.SharpThreshold.BlockLowDegree
-import OAI.Combinatorics.SharpThreshold.GraphRestrictionInfluence
-import OAI.Combinatorics.SharpThreshold.BlockInfluence
+import OAI.Combinatorics.SharpThreshold.FourierRestriction
 import OAI.Combinatorics.SharpThreshold.RestrictionMassSubtype
+import OAI.Combinatorics.SharpThreshold.LowDegree
+import OAI.Combinatorics.SharpThreshold.BlockLowDegree
+import OAI.Combinatorics.SharpThreshold.BlockAverage
 import OAI.Combinatorics.SharpThreshold.RestrictionInfluence
-import OAI.Combinatorics.SharpThreshold.BlockOrbitSubtype
-import OAI.Combinatorics.SharpThreshold.BlockOrbits
-import OAI.Combinatorics.SharpThreshold.BlockRestrictionSymmetry
-import OAI.Probability.RandomSAT.Replacement
 import OAI.Combinatorics.SharpThreshold.BlockCounting
+import OAI.Combinatorics.SharpThreshold.BlockSymmetry
+import OAI.Combinatorics.SharpThreshold.InfluenceReindex
+import OAI.Combinatorics.SharpThreshold.BooleanDerivative
+import Mathlib.Order.Filter.AtTopBot.Basic
+import OAI.Combinatorics.SharpThreshold.BlockIncidence
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import OAI.Combinatorics.SharpThreshold.FourierRestrictionMass
+import OAI.Combinatorics.SharpThreshold.FourierHypercontractive
+import OAI.Combinatorics.SharpThreshold.OrbitInfluence
 
-lemma ProofSteps.completion_high_degree_div {T I L σ2 : ℝ}
-    (hL : 0 < L) (h : L * T ≤ σ2 * I) :
-    T ≤ (σ2 / L) * I
- := by
-  rw [div_mul_eq_mul_div]
-  rw [le_div_iff₀ hL]
-  nlinarith [h]
+def oai186Block (n : Nat) : Type := {B : Finset (Fin n) // B.card = Nat.sqrt n}
 
-lemma ProofSteps.completion_low_degree_factor {n r m : ℕ}
-    (hr : 3 ≤ r)
-    (hm_ge : r + 1 ≤ m)
-    (hm_le : m ≤ n)
-    (hfourth : ((m : ℝ) ^ (-1 / 4 : ℝ)) *
-      (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1) :
-    (2 * (r : ℝ) * (m : ℝ) ^ (-1 / 4 : ℝ)) ≤
-      (2 * (r : ℝ)) /
-        (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))
- := by
-    have h4_le_r1 : 4 ≤ r + 1 := Nat.succ_le_succ hr
-    have h4_le_n : 4 ≤ n := le_trans h4_le_r1 (le_trans hm_ge hm_le)
-    have hn_nat : 1 < n := lt_of_lt_of_le (by norm_num : 1 < 4) h4_le_n
-    have hn_real : 1 < (n : ℝ) := by exact_mod_cast hn_nat
-    have hlogpos : 0 < Real.log (n : ℝ) := Real.log_pos hn_real
-    have hdenpos : 0 < (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) :=
-      Real.rpow_pos_of_pos hlogpos _
-    have hnonneg : 0 ≤ 2 * (r : ℝ) :=
-      mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (by exact_mod_cast (Nat.zero_le r))
-    have hmain := mul_le_mul_of_nonneg_left hfourth hnonneg
-    rw [le_div_iff₀ hdenpos]
-    calc
-      (2 * (r : ℝ) * ((m : ℝ) ^ (-1 / 4 : ℝ))) *
-          (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) =
-          (2 * (r : ℝ)) *
-            (((m : ℝ) ^ (-1 / 4 : ℝ)) *
-              (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))) := by ring
-      _ ≤ (2 * (r : ℝ)) * 1 := hmain
-      _ = 2 * (r : ℝ) := by ring
-
-lemma ProofSteps.mean_eq_coeff_empty {n r : ℕ} {p : ℝ}
-    (f : OpenAIMath186Extension.Config n r → Bool) :
-    OpenAIMath186Extension.mean p f =
-      OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) ∅
- := by
-  unfold OpenAIMath186Extension.mean OAI.Problem313.BiasedFourier.coeff OAI.Problem313.BiasedFourier.char
-  simp [OpenAIMath186Extension.weight, OAI.Problem313.BiasedFourier.weight, OAI.Problem313.BiasedFourier.scalarWeight]
-  congr 1 with x
-  simp
-
-lemma ProofSteps.sum_erase_eq_filter_nonempty {α : Type} [Fintype α] [DecidableEq α]
-    (g : Finset α → ℝ) :
-    (∑ S ∈ (Finset.univ : Finset (Finset α)).erase ∅, g S) =
-      ∑ S : Finset α with S ≠ ∅, g S
- := by
-  rw [← Finset.filter_ne Finset.univ ∅]
-  simpa [ne_comm]
-
-lemma ProofSteps.hypergraph_variance_eq_nonempty_bridge {n r : ℕ} {p : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (g : (OpenAIMath186Extension.Edge n r → Bool) → ℝ) :
-    (∑ x : OpenAIMath186Extension.Edge n r → Bool,
-      OAI.Problem313.BiasedFourier.weight p x *
-        (g x - OAI.Problem313.BiasedFourier.coeff p g ∅)^2) =
-      ∑ S : Finset (OpenAIMath186Extension.Edge n r) with S.Nonempty,
-        (OAI.Problem313.BiasedFourier.coeff p g S)^2
- := by
+noncomputable def oai186FreePart (n r : Nat) (B : oai186Block n) (S : Finset (OpenAIMath186Extension.Edge n r)) : Finset (OpenAIMath186Extension.Edge n r) := by
   classical
-    have hv := OAI.Problem313.BiasedFourier.variance_eq_nonempty (ι := OpenAIMath186Extension.Edge n r) hp hp1 g
-    convert hv using 1
-  congr
-  funext a b
-  exact Subsingleton.elim _ _
-  have hsum := ProofSteps.sum_erase_eq_filter_nonempty (α := OpenAIMath186Extension.Edge n r) (fun S => (OAI.Problem313.BiasedFourier.coeff p g S) ^ (2 : ℕ))
-  simp only [Finset.nonempty_iff_ne_empty]
-  convert hsum.symm using 1
-  congr
-  funext a b
-  exact Subsingleton.elim _ _
+  exact S.filter (fun e => (e.1 ∩ (B.1)).Nonempty)
 
-lemma ProofSteps.variance_eq_coeff {n r : ℕ} {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool) :
-    OpenAIMath186Extension.variance p f =
-      ∑ S : Finset (OpenAIMath186Extension.Edge n r) with S.Nonempty,
-        (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2
- := by
-  classical
-  unfold OpenAIMath186Extension.variance
-  rw [ProofSteps.mean_eq_coeff_empty f]
-  exact ProofSteps.hypergraph_variance_eq_nonempty_bridge hp hp1 (fun x => OAI.Problem313.boolReal (f x))
+noncomputable def oai186CaptureP (r n : Nat) (p : Real) (B : oai186Block n) (S : Finset (OpenAIMath186Extension.Edge n r)) : Prop :=
+  1 ≤ (oai186FreePart n r B S).card ∧ ((oai186FreePart n r B S).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))
 
-lemma ProofSteps.weight_reindex_eq {n r : ℕ} {p : ℝ} (x : OpenAIMath186Extension.Config n r) :
-    OAI.Problem313.Reindex.weight p x = OpenAIMath186Extension.weight p x
- := by
-  rfl
+def oai186Touches (n r : Nat) (B : oai186Block n) (e : OpenAIMath186Extension.Edge n r) : Prop :=
+  (e.1 ∩ (B.1)).Nonempty
 
-lemma ProofSteps.influence_eq_edgeInfluence {n r : ℕ} {p : ℝ}
-    (f : OpenAIMath186Extension.Config n r → Bool) (e : OpenAIMath186Extension.Edge n r) :
-    OAI.Problem313.Reindex.influence p f e = OpenAIMath186Extension.edgeInfluence p f e
- := by
-  classical
-    simp [OAI.Problem313.Reindex.influence, OpenAIMath186Extension.edgeInfluence, ProofSteps.weight_reindex_eq]
-  apply Finset.sum_congr <;> try simp <;> intro x hx <;> simp [Function.update_apply]
-  ext x <;> simp
-  intro x hx
-  have h_true_eq :
-      f (@Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool)
-          (fun a b => Classical.propDecidable (a = b)) x e true) =
-        f (Function.update x e true) := by
-    apply congrArg f
-    funext y
-    by_cases hy : y = e <;> simp [Function.update_apply, hy]
-  rw [h_true_eq]
-  have h_false_eq :
-      f (@Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool)
-          (fun a b => Classical.propDecidable (a = b)) x e false) =
-        f (Function.update x e false) := by
-    apply congrArg f
-    funext y
-    by_cases hy : y = e <;> simp [Function.update_apply, hy]
-  rw [h_false_eq]
+noncomputable def oai186LowSet (r n : Nat) (p : Real) : Finset (Finset (OpenAIMath186Extension.Edge n r)) :=
+  (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)))
 
-lemma ProofSteps.capture_support_probability {n r : ℕ} {L k : ℝ}
-    (S : Finset (OpenAIMath186Extension.Edge n r))
-    (hr : 2 ≤ r)
-    (hS0 : 1 ≤ S.card) (hSL : (S.card : ℝ) ≤ L)
-    (hL : L = Real.rpow (k / (r : ℝ)) ((r : ℝ) / ((r : ℝ) - 1))) (hk : 0 ≤ k) :
-    ∃ u ∈ Finset.biUnion S (fun e => e.1),
-      1 ≤ (S.filter (fun e => u ∈ e.1)).card ∧
-      ((S.filter (fun e => u ∈ e.1)).card : ℝ) ≤ k
- := by
-  classical
-  let V := S.biUnion (fun e => e.1)
-  let d := fun u : Fin n => (S.filter (fun e => u ∈ e.1)).card
-  change ∃ u, u ∈ V ∧ 1 ≤ d u ∧ (d u : ℝ) ≤ k
-  have hS_ne : S.Nonempty := Finset.card_pos.mp (Nat.lt_of_lt_of_le Nat.zero_lt_one hS0)
-  have hV_ne : V.Nonempty := by
-    dsimp [V]
-    rcases hS_ne with ⟨e, heS⟩
-    have he_pos : 0 < e.1.card := by
-      have hcard : e.1.card = r := e.property
-      rw [hcard]
-      exact Nat.lt_of_lt_of_le (by norm_num) hr
-    have he_ne : e.1.Nonempty := Finset.card_pos.mp he_pos
-    rcases he_ne with ⟨u, hu⟩
-    exact ⟨u, Finset.mem_biUnion.mpr ⟨e, heS, hu⟩⟩
-  have hd (u : Fin n) : (d u : ℝ) = ∑ e ∈ S, (if u ∈ e.1 then (1 : ℝ) else 0) := by
-    dsimp [d]
-    rw [Finset.card_eq_sum_ones]
-    push_cast
-    rw [Finset.sum_filter]
-  have hsum : (∑ u ∈ V, ((d u : ℕ) : ℝ)) = (r : ℝ) * (S.card : ℝ) := by
-    calc
-      (∑ u ∈ V, ((d u : ℕ) : ℝ))
-          = ∑ u ∈ V, ∑ e ∈ S, (if u ∈ e.1 then (1 : ℝ) else 0) := by
-              apply Finset.sum_congr rfl
-              intro u hu
-              exact hd u
-      _ = ∑ e ∈ S, ∑ u ∈ V, (if u ∈ e.1 then (1 : ℝ) else 0) := by
-              rw [Finset.sum_comm]
-      _ = ∑ e ∈ S, (e.1.card : ℝ) := by
-              apply Finset.sum_congr rfl
-              intro e he
-              have hsub : e.1 ⊆ V := by
-                dsimp [V]
-                exact Finset.subset_biUnion_of_mem (fun e => e.1) he
-              rw [Finset.sum_boole]
-              rw [Nat.cast_inj]
-              congr 1
-              apply Finset.ext
-              intro u
-              constructor
-              · intro hu
-                exact (Finset.mem_filter.mp hu).2
-              · intro heu
-                exact Finset.mem_filter.mpr ⟨hsub heu, heu⟩
-      _ = (r : ℝ) * (S.card : ℝ) := by
-        calc
-          (∑ e ∈ S, (e.1.card : ℝ)) = ∑ e ∈ S, (r : ℝ) := by
-            apply Finset.sum_congr rfl
-            intro e he
-            exact_mod_cast e.property
-          _ = (r : ℝ) * (S.card : ℝ) := by
-            rw [Finset.sum_const]
-            rw [nsmul_eq_mul]
-            ring
-  have hVpos : (0 : ℝ) < (V.card : ℝ) := by
-    exact_mod_cast (Finset.card_pos.mpr hV_ne)
-  have hne : (V.card : ℝ) ≠ 0 := ne_of_gt hVpos
-  have havg_le : (∑ u ∈ V, ((d u : ℕ) : ℝ)) ≤ ∑ u ∈ V, ((r : ℝ) * (S.card : ℝ) / (V.card : ℝ)) := by
-    rw [hsum]
-    rw [Finset.sum_const]
-    rw [nsmul_eq_mul]
-    field_simp [hne]
-    nlinarith [hVpos]
-  have hdeg := Finset.exists_le_of_sum_le (f := fun u => ((d u : ℕ) : ℝ))
-      (g := fun _ => (r : ℝ) * (S.card : ℝ) / (V.card : ℝ)) hV_ne havg_le
-  rcases hdeg with ⟨u, huV, hdu_avg⟩
-  have huV' : u ∈ S.biUnion (fun e => e.1) := by
-    simpa [V] using huV
-  rcases Finset.mem_biUnion.mp huV' with ⟨e, heS, hue⟩
-  have hdu_one : (1 : ℕ) ≤ d u := by
-    dsimp [d]
-    exact Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨heS, hue⟩⟩
-  skip
-  have hpow : Nat.choose V.card r ≤ V.card ^ r := Nat.choose_le_pow V.card r
-  have hS_le_powerset : S.card ≤ (V.powersetCard r).card := by
-    refine Finset.card_le_card_of_injOn (fun e : OpenAIMath186Extension.Edge n r => e.1) ?_ ?_
-    · intro e he
-      change e.1 ∈ V.powersetCard r
-      rw [Finset.mem_powersetCard]
-      exact ⟨by
-        dsimp [V]
-        exact Finset.subset_biUnion_of_mem (fun e => e.1) he, e.property⟩
-    · intro a ha b hb hab
-      exact Subtype.ext hab
-  have hS_le_choose : S.card ≤ V.card.choose r := by
-    simpa [Finset.card_powersetCard] using hS_le_powerset
-  have hS_le_pow : S.card ≤ V.card ^ r := le_trans hS_le_choose hpow
-  have hS_powR : (S.card : ℝ) ≤ (V.card : ℝ) ^ r := by
-    exact_mod_cast hS_le_pow
-  have hroot_nonneg : 0 ≤ (S.card : ℝ) := by exact_mod_cast Nat.zero_le S.card
-  have hr_pos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le (by norm_num) hr)
-  have hS_powR' : (S.card : ℝ) ≤ (V.card : ℝ) ^ (r : ℝ) := by
-    simpa only [← Real.rpow_natCast] using hS_powR
-  have hVnonneg : 0 ≤ (V.card : ℝ) := by exact_mod_cast Nat.zero_le V.card
-  have hinv_nonneg : 0 ≤ (1 : ℝ) / (r : ℝ) := by positivity
-  have hpow_inv := Real.rpow_le_rpow hroot_nonneg hS_powR' hinv_nonneg
-  have hS_root : (S.card : ℝ) ^ ((1 : ℝ) / (r : ℝ)) ≤ (V.card : ℝ) := by
-    calc
-      (S.card : ℝ) ^ ((1 : ℝ) / (r : ℝ)) ≤ ((V.card : ℝ) ^ (r : ℝ)) ^ ((1 : ℝ) / (r : ℝ)) := hpow_inv
-      _ = (V.card : ℝ) ^ ((r : ℝ) * ((1 : ℝ) / (r : ℝ))) := by
-        rw [← Real.rpow_mul hVnonneg]
-      _ = (V.card : ℝ) := by
-        have hrmul : (r : ℝ) * ((1 : ℝ) / (r : ℝ)) = 1 := by field_simp [ne_of_gt hr_pos]
-        rw [hrmul, Real.rpow_one]
-  have hSpos : 0 < (S.card : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hS0)
-  have hSbeta_nonneg : 0 ≤ (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) := by
-    exact Real.rpow_nonneg hroot_nonneg (((r : ℝ) - 1) / (r : ℝ))
-  have hsum_exp : (1 : ℝ) / (r : ℝ) + ((r : ℝ) - 1) / (r : ℝ) = 1 := by
-    field_simp [ne_of_gt hr_pos]
-    ring
-  have hpow_prod : (S.card : ℝ) ^ ((1 : ℝ) / (r : ℝ)) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) = (S.card : ℝ) := by
-    rw [← Real.rpow_add hSpos]
-    rw [hsum_exp, Real.rpow_one]
-  have hprod_le : (S.card : ℝ) ≤ (V.card : ℝ) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) := by
-    calc
-      (S.card : ℝ)
-          = (S.card : ℝ) ^ ((1 : ℝ) / (r : ℝ)) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) := hpow_prod.symm
-      _ ≤ (V.card : ℝ) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) :=
-          mul_le_mul_of_nonneg_right hS_root hSbeta_nonneg
-  have hfrac : (r : ℝ) * (S.card : ℝ) / (V.card : ℝ) ≤ (r : ℝ) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) := by
-    have hmul := mul_le_mul_of_nonneg_left hprod_le (le_of_lt hr_pos)
-    rw [div_le_iff₀ hVpos]
-    nlinarith
-  have hS_le_cut : (S.card : ℝ) ≤ Real.rpow (k / (r : ℝ)) ((r : ℝ) / ((r : ℝ) - 1)) := by
-    simpa [hL] using hSL
-  have hkdiv_nonneg : 0 ≤ k / (r : ℝ) := by
-    exact div_nonneg hk (le_of_lt hr_pos)
-  have hr_gt_one : (1 : ℕ) < r := by omega
-  have hr_gt_one_real : (1 : ℝ) < (r : ℝ) := by exact_mod_cast hr_gt_one
-  have hr1pos : 0 < (r : ℝ) - 1 := by linarith
-  have hr1_nonneg : 0 ≤ (r : ℝ) - 1 := le_of_lt hr1pos
-  have hbeta_nonneg : 0 ≤ ((r : ℝ) - 1) / (r : ℝ) := by
-    exact div_nonneg hr1_nonneg (le_of_lt hr_pos)
-  have hmulexp :
-    ((r : ℝ) / ((r : ℝ) - 1)) * (((r : ℝ) - 1) / (r : ℝ)) = 1 := by
-    field_simp [ne_of_gt hr1pos, ne_of_gt hr_pos]
-  have hS_beta_le :
-    (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) ≤
-      ((k / (r : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))).rpow (((r : ℝ) - 1) / (r : ℝ)) := by
-    exact Real.rpow_le_rpow hroot_nonneg hS_le_cut hbeta_nonneg
-  have hcancel :
-      ((k / (r : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))).rpow (((r : ℝ) - 1) / (r : ℝ)) =
-        k / (r : ℝ) := by
-    calc
-      ((k / (r : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))).rpow (((r : ℝ) - 1) / (r : ℝ))
-          = (k / (r : ℝ)).rpow (((r : ℝ) / ((r : ℝ) - 1)) * (((r : ℝ) - 1) / (r : ℝ))) := by
-            exact (Real.rpow_mul hkdiv_nonneg
-              ((r : ℝ) / ((r : ℝ) - 1))
-              (((r : ℝ) - 1) / (r : ℝ))).symm
-      _ = (k / (r : ℝ)).rpow 1 := by rw [hmulexp]
-      _ = k / (r : ℝ) := by simpa using (Real.rpow_one (k / (r : ℝ)))
-  
-  have hS_beta_bound :
-      (r : ℝ) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ)) ≤ k := by
-    calc
-      (r : ℝ) * (S.card : ℝ) ^ (((r : ℝ) - 1) / (r : ℝ))
-          ≤ (r : ℝ) * (((k / (r : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))).rpow (((r : ℝ) - 1) / (r : ℝ))) := by
-            exact mul_le_mul_of_nonneg_left hS_beta_le (le_of_lt hr_pos)
-      _ = k := by
-            rw [hcancel]
-            field_simp [ne_of_gt hr_pos]
-  
-  exact ⟨u, huV, hdu_one, le_trans hdu_avg (le_trans hfrac hS_beta_bound)⟩
-
-lemma ProofSteps.large_n_choice (r : ℕ) (hr : 3 ≤ r) :
-    ∃ N : ℕ, r < N ∧
-      ∀ n : ℕ, N ≤ n →
-        let m : ℕ := Nat.floor (Real.sqrt (n : ℝ))
-        r + 1 ≤ m ∧
-          Real.log (n : ℝ) / 3 ≤ Real.log (m : ℝ) ∧
-          (r : ℝ) * (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) / Real.sqrt (n : ℝ) ≤ 1 / 2 ∧
-          ((m : ℝ) ^ (-1 / 4 : ℝ)) * (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1
- := by
-  classical
-  let P : ℕ → Prop := fun n =>
-    2 ≤ n ∧ 16 ≤ Real.log (n : ℝ) ∧
-      (r : ℝ) + 1 ≤ Real.sqrt (n : ℝ) / 2 ∧
-      (r : ℝ) * (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤ (1 / 2 : ℝ) * Real.sqrt (n : ℝ) ∧
-      (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤ (Real.sqrt (n : ℝ) / 2) ^ (1 / 4 : ℝ)
-  let α : ℝ := (r : ℝ) / ((r : ℝ) - 1)
-  have hαpos : 0 < α := by
-    have hr3 : (3 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
-    have hnum : 0 < (r : ℝ) := by nlinarith
-    have hden : 0 < (r : ℝ) - 1 := by nlinarith
-    exact div_pos hnum hden
-  have h2 : ∀ᶠ n : ℕ in Filter.atTop, 2 ≤ n := by
-    exact Filter.eventually_atTop.2 ⟨2, fun b hb => hb⟩
-  have hlog : ∀ᶠ n : ℕ in Filter.atTop, (16 : ℝ) ≤ Real.log (n : ℝ) := by
-    exact (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 16
-  have hsqrt : ∀ᶠ n : ℕ in Filter.atTop, (r : ℝ) + 1 ≤ Real.sqrt (n : ℝ) / 2 := by
-    filter_upwards [(Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (2 * ((r : ℝ) + 1))] with n hn
-    have hn' : (2 : ℝ) * ((r : ℝ) + 1) ≤ Real.sqrt (n : ℝ) := by
-      simpa using hn
-    nlinarith
-  have hab3 : (0 : ℝ) < (1 / 2 : ℝ) / α := div_pos (by norm_num) hαpos
-  have he3 : 0 < (1 : ℝ) / (2 * (r : ℝ)) := by positivity
-  have hthird_ev : ∀ᶠ n : ℕ in Filter.atTop, (1 : ℝ) * (n : ℝ) ^ (0 : ℝ) * Real.log (n : ℝ) ≤ ((1 : ℝ) / (2 * (r : ℝ))) * (n : ℝ) ^ ((1 / 2 : ℝ) / α) := by
-    exact OAI.QuantitativeVanDerWaerden.Scaling.eventually_rpow_log_le (a := 0) (b := ((1 / 2 : ℝ) / α)) (C := (1 : ℝ)) (eps := (1 : ℝ) / (2 * (r : ℝ))) hab3 (by norm_num) he3
-  have hthird_le : ∀ᶠ n : ℕ in Filter.atTop, Real.log (n : ℝ) ≤ (1 : ℝ) / (2 * (r : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) / α) := by
-    filter_upwards [hthird_ev] with n hn
-    simpa [one_mul] using hn
-  have hlog_nonneg : ∀ᶠ n : ℕ in Filter.atTop, 0 ≤ Real.log (n : ℝ) := by
-    filter_upwards [hlog] with n hn
-    nlinarith
-  have hαge1 : 1 ≤ α := by
-    change (1 : ℝ) ≤ (r : ℝ) / ((r : ℝ) - 1)
-    have hden : 0 < (r : ℝ) - 1 := by
-      have hr3 : (3 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
-      nlinarith
-    rw [le_div_iff₀ hden]
-    have hr3 : (3 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
-    nlinarith
-  have hthird3 : ∀ᶠ n : ℕ in Filter.atTop, (r : ℝ) * (Real.log (n : ℝ)).rpow α ≤ (1 / 2 : ℝ) * Real.sqrt (n : ℝ) := by
-    filter_upwards [hthird_le, hlog_nonneg] with n hn hnonneg
-    have hn_nonneg_nat : 0 ≤ (n : ℝ) := by positivity
-    have hnpow_nonneg : 0 ≤ (n : ℝ) ^ ((1 / 2 : ℝ) / α) := by
-      exact Real.rpow_nonneg hn_nonneg_nat _
-    have hcoef_pos : 0 < (1 : ℝ) / (2 * (r : ℝ)) := by positivity
-    have hcoef_nonneg : 0 ≤ (1 : ℝ) / (2 * (r : ℝ)) := le_of_lt hcoef_pos
-    have hr_nonneg : 0 ≤ (r : ℝ) := by positivity
-    have hpow_le : (Real.log (n : ℝ)).rpow α ≤
-        ((1 : ℝ) / (2 * (r : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α := by
-      exact Real.rpow_le_rpow hnonneg hn (le_of_lt hαpos)
-    calc
-      (r : ℝ) * (Real.log (n : ℝ)).rpow α ≤
-          (r : ℝ) * (((1 : ℝ) / (2 * (r : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α) := by
-            exact mul_le_mul_of_nonneg_left hpow_le hr_nonneg
-      _ = (r : ℝ) * (((1 : ℝ) / (2 * (r : ℝ))).rpow α * ((n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α) := by
-            have hprod : ((1 : ℝ) / (2 * (r : ℝ)) * (n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α =
-                ((1 : ℝ) / (2 * (r : ℝ))).rpow α * ((n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α := by
-              exact Real.mul_rpow hcoef_nonneg hnpow_nonneg
-            rw [hprod]
-      _ = (r : ℝ) * (((1 : ℝ) / (2 * (r : ℝ))).rpow α * Real.sqrt (n : ℝ)) := by
-            have hpow2 : ((n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α = Real.sqrt (n : ℝ) := by
-              calc
-                ((n : ℝ) ^ ((1 / 2 : ℝ) / α)).rpow α = (n : ℝ) ^ (((1 / 2 : ℝ) / α) * α) := by
-                  exact (Real.rpow_mul hn_nonneg_nat ((1 / 2 : ℝ) / α) α).symm
-                _ = Real.sqrt (n : ℝ) := by
-                  have hmul : ((1 / 2 : ℝ) / α) * α = 1 / 2 := by
-                    field_simp [ne_of_gt hαpos]
-                  rw [hmul]
-                  exact (Real.sqrt_eq_rpow (n : ℝ)).symm
-            rw [hpow2]
-      _ = ((r : ℝ) * ((1 : ℝ) / (2 * (r : ℝ))).rpow α) * Real.sqrt (n : ℝ) := by ring
-      _ ≤ (1 / 2 : ℝ) * Real.sqrt (n : ℝ) := by
-            apply mul_le_mul_of_nonneg_right
-            · have hr3 : (3 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
-              have hrpos : 0 < (r : ℝ) := by nlinarith
-              have hcoef_le_one : (1 : ℝ) / (2 * (r : ℝ)) ≤ 1 := by
-                have hdenpos : 0 < (2 : ℝ) * (r : ℝ) := by nlinarith
-                have hle : (1 : ℝ) ≤ (2 : ℝ) * (r : ℝ) := by nlinarith
-                exact (div_le_one hdenpos).2 hle
-              have hcoef_le : ((1 : ℝ) / (2 * (r : ℝ))).rpow α ≤ (1 : ℝ) / (2 * (r : ℝ)) := by
-                simpa using (Real.rpow_le_rpow_of_exponent_ge hcoef_pos hcoef_le_one hαge1)
-              have hrmul : (r : ℝ) * ((1 : ℝ) / (2 * (r : ℝ))).rpow α ≤
-                  (r : ℝ) * ((1 : ℝ) / (2 * (r : ℝ))) := by
-                exact mul_le_mul_of_nonneg_left hcoef_le (le_of_lt hrpos)
-              have hval : (r : ℝ) * ((1 : ℝ) / (2 * (r : ℝ))) = 1 / 2 := by
-                field_simp [ne_of_gt hrpos]
-              nlinarith
-            · exact Real.sqrt_nonneg (n : ℝ)
-  have hb4 : 0 < (1 / 8 : ℝ) / α := by
-    have h18 : 0 < (1 / 8 : ℝ) := by norm_num
-    exact div_pos h18 hαpos
-  have heps4 : 0 < (1 / 2 : ℝ) ^ (1 / (4 * α)) := by
-    exact Real.rpow_pos_of_pos (by norm_num) _
-  have hfourth_ev : ∀ᶠ n : ℕ in Filter.atTop, (1 : ℝ) * (n : ℝ) ^ (0 : ℝ) * Real.log (n : ℝ) ≤ (1 / 2 : ℝ) ^ (1 / (4 * α)) * (n : ℝ) ^ ((1 / 8 : ℝ) / α) := by
-    exact OAI.QuantitativeVanDerWaerden.Scaling.eventually_rpow_log_le (a := 0) (b := ((1 / 8 : ℝ) / α)) (C := (1 : ℝ)) (eps := (1 / 2 : ℝ) ^ (1 / (4 * α))) hb4 (by norm_num) heps4
-  have hfourth : ∀ᶠ n : ℕ in Filter.atTop,
-      (Real.log (n : ℝ)).rpow α ≤ (Real.sqrt (n : ℝ) / 2) ^ (1 / 4 : ℝ) := by
-    filter_upwards [hfourth_ev, hlog_nonneg, h2] with n hn hnonneg hn2
-    have hle : Real.log (n : ℝ) ≤ (1 / 2 : ℝ) ^ (1 / (4 * α)) * (n : ℝ) ^ ((1 / 8 : ℝ) / α) := by
-      simpa [one_mul] using hn
-    have hn_nonneg_nat : 0 ≤ (n : ℝ) := by positivity
-    have hnpow_nonneg : 0 ≤ (n : ℝ) ^ ((1 / 8 : ℝ) / α) := by
-      exact Real.rpow_nonneg hn_nonneg_nat _
-    have heps_nonneg : 0 ≤ (1 / 2 : ℝ) ^ (1 / (4 * α)) := le_of_lt heps4
-    have hpow_le : (Real.log (n : ℝ)).rpow α ≤
-        ((1 / 2 : ℝ) ^ (1 / (4 * α)) * (n : ℝ) ^ ((1 / 8 : ℝ) / α)).rpow α := by
-      exact Real.rpow_le_rpow hnonneg hle (le_of_lt hαpos)
-    calc
-      (Real.log (n : ℝ)).rpow α ≤
-          ((1 / 2 : ℝ) ^ (1 / (4 * α)) * (n : ℝ) ^ ((1 / 8 : ℝ) / α)).rpow α := hpow_le
-      _ = ((1 / 2 : ℝ) ^ (1 / (4 * α))).rpow α * ((n : ℝ) ^ ((1 / 8 : ℝ) / α)).rpow α := by
-          exact Real.mul_rpow heps_nonneg hnpow_nonneg
-      _ = (1 / 2 : ℝ) ^ (1 / 4 : ℝ) * (n : ℝ) ^ (1 / 8 : ℝ) := by
-          have hepseq : ((1 / 2 : ℝ) ^ (1 / (4 * α))).rpow α = (1 / 2 : ℝ) ^ (1 / 4 : ℝ) := by
-            calc
-              ((1 / 2 : ℝ) ^ (1 / (4 * α))).rpow α = (1 / 2 : ℝ) ^ ((1 / (4 * α)) * α) := by
-                exact (Real.rpow_mul (by norm_num : 0 ≤ (1 / 2 : ℝ)) (1 / (4 * α)) α).symm
-              _ = (1 / 2 : ℝ) ^ (1 / 4 : ℝ) := by
-                congr 1
-                field_simp [ne_of_gt hαpos]
-          have hnpow8 : ((n : ℝ) ^ ((1 / 8 : ℝ) / α)).rpow α = (n : ℝ) ^ (1 / 8 : ℝ) := by
-            calc
-              ((n : ℝ) ^ ((1 / 8 : ℝ) / α)).rpow α = (n : ℝ) ^ (((1 / 8 : ℝ) / α) * α) := by
-                exact (Real.rpow_mul hn_nonneg_nat ((1 / 8 : ℝ) / α) α).symm
-              _ = (n : ℝ) ^ (1 / 8 : ℝ) := by
-                congr 1
-                field_simp [ne_of_gt hαpos]
-          rw [hepseq, hnpow8]
-      _ = (1 / 2 : ℝ) ^ (1 / 4 : ℝ) * (Real.sqrt (n : ℝ)) ^ (1 / 4 : ℝ) := by
-          have hNsqrt : (Real.sqrt (n : ℝ)) ^ (1 / 4 : ℝ) = (n : ℝ) ^ (1 / 8 : ℝ) := by
-            calc
-              (Real.sqrt (n : ℝ)) ^ (1 / 4 : ℝ) = (n : ℝ) ^ ((1 / 2 : ℝ) * (1 / 4 : ℝ)) := by
-                rw [Real.sqrt_eq_rpow (n : ℝ)]
-                exact (Real.rpow_mul hn_nonneg_nat (1 / 2 : ℝ) (1 / 4 : ℝ)).symm
-              _ = (n : ℝ) ^ (1 / 8 : ℝ) := by
-                congr 1
-                norm_num
-          rw [← hNsqrt]
-      _ = (Real.sqrt (n : ℝ) / 2) ^ (1 / 4 : ℝ) := by
-          rw [mul_comm]
-          have hprod : (Real.sqrt (n : ℝ)) ^ (1 / 4 : ℝ) * (1 / 2 : ℝ) ^ (1 / 4 : ℝ) =
-              (Real.sqrt (n : ℝ) / 2 : ℝ) ^ (1 / 4 : ℝ) := by
-            have hdiv : Real.sqrt (n : ℝ) / 2 = Real.sqrt (n : ℝ) * (1 / 2 : ℝ) := by ring
-            rw [hdiv]
-            exact (Real.mul_rpow (Real.sqrt_nonneg (n : ℝ)) (by norm_num : 0 ≤ (1 / 2 : ℝ))).symm
-          rw [hprod]
-  have hP : ∀ᶠ n : ℕ in Filter.atTop, P n := by
-    filter_upwards [h2, hlog, hsqrt, hthird3, hfourth] with n h2n hlogn hsqrtn hthirdn hfourthn
-    exact ⟨h2n, hlogn, hsqrtn, hthirdn, hfourthn⟩
-  rcases (Filter.eventually_atTop.1 hP) with ⟨N0, hN0⟩
-  let N : ℕ := Nat.succ (Nat.max r N0)
-  refine ⟨N, ?_, ?_⟩
-  exact Nat.lt_succ_of_le (Nat.le_max_left r N0)
-  intro n hnN
-  have hNn : (Nat.max r N0).succ ≤ n := by
-    simpa [N] using hnN
-  have hN0n : N0 ≤ n := le_trans (Nat.le_max_right r N0) (le_trans (Nat.le_succ (Nat.max r N0)) hNn)
-  have hPn : P n := hN0 n hN0n
-  rcases hPn with ⟨hn2, hlogn, hsqrtn, hthirdn, hfourthn⟩
-  refine ⟨?_, ?_, ?_, ?_⟩
-  have hfloor : (r : ℝ) + 1 ≤ (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) := le_trans hsqrtn (OAI.Problem313.sqrt_block_size_bounds n hn2 hlogn).2.2
-  exact_mod_cast hfloor
-  exact OAI.Problem313.log_sqrt_block_lower n hn2 hlogn
-  have hsqrt_pos : 0 < Real.sqrt (n : ℝ) := by
-    exact Real.sqrt_pos.2 (by exact_mod_cast (lt_of_lt_of_le (by norm_num) hn2))
-  exact (div_le_iff₀ hsqrt_pos).2 hthirdn
-  have hx_pos : 0 < Real.sqrt (n : ℝ) / 2 := by
-    have hn2R : (0 : ℝ) < (n : ℝ) := by
-      exact_mod_cast (lt_of_lt_of_le (by norm_num) hn2)
-    have hs : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.2 hn2R
-    exact div_pos hs (by norm_num)
-  have hfloor_low : Real.sqrt (n : ℝ) / 2 ≤ (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) :=
-    (OAI.Problem313.sqrt_block_size_bounds n hn2 hlogn).2.2
-  have hm_pos : 0 < (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) := lt_of_lt_of_le hx_pos hfloor_low
-  have hm_nonneg : 0 ≤ (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) := le_of_lt hm_pos
-  have hx_nonneg : 0 ≤ Real.sqrt (n : ℝ) / 2 := le_of_lt hx_pos
-  have hpow_le : (Real.sqrt (n : ℝ) / 2) ^ (1 / 4 : ℝ) ≤
-      (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ) := by
-    exact Real.rpow_le_rpow hx_nonneg hfloor_low (by norm_num)
-  have hA_le : (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤
-      (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ) := le_trans hfourthn hpow_le
-  have hm_pow_pos : 0 < (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ) :=
-    Real.rpow_pos_of_pos hm_pos _
-  have hmM_nonneg : 0 ≤ (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (-1 / 4 : ℝ) :=
-    Real.rpow_nonneg hm_nonneg _
-  have hprod : (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (-1 / 4 : ℝ) *
-      (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ) = 1 := by
-    calc
-      (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (-1 / 4 : ℝ) *
-          (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ)
-          = (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ ((-1 / 4 : ℝ) + (1 / 4 : ℝ)) := by
-            exact (Real.rpow_add hm_pos (-1 / 4 : ℝ) (1 / 4 : ℝ)).symm
-      _ = (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (0 : ℝ) := by
-            rw [show (-1 / 4 : ℝ) + (1 / 4 : ℝ) = (0 : ℝ) by norm_num]
-      _ = 1 := Real.rpow_zero _
-  have hmul : (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (-1 / 4 : ℝ) *
-        (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤
-      (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (-1 / 4 : ℝ) *
-        (Nat.floor (Real.sqrt (n : ℝ)) : ℝ) ^ (1 / 4 : ℝ) := by
-    exact mul_le_mul_of_nonneg_left hA_le hmM_nonneg
+lemma ProofSteps.p16fc7101_r1 (r : Nat) (hr : 3 ≤ r) : ∀ᶠ n : ℕ in Filter.atTop, r + 1 ≤ Nat.sqrt n := by
+  refine Filter.eventually_atTop.mpr ⟨(r+1)*(r+1), fun n hn => ?_⟩
+  rw [Nat.le_sqrt]
   nlinarith
 
-lemma ProofSteps.weighted_parseval_influence {n r : ℕ} {p : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool) :
-    (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : ℝ) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2) = (p * (1 - p)) * OpenAIMath186Extension.totalInfluence p f
- := by
-  rw [OAI.Problem313.BiasedFourier.boolean_dirichlet (ι := OpenAIMath186Extension.Edge n r) hp hp1 f]
-  rw [OpenAIMath186Extension.totalInfluence]
-  apply congrArg (fun t => p * (1 - p) * t)
-  apply Finset.sum_congr rfl
-  intro x hx; exact ProofSteps.influence_eq_edgeInfluence f x
+lemma ProofSteps.p16fc7101_log (r : Nat) (hr : 3 ≤ r) : ∀ᶠ n : ℕ in Filter.atTop, Real.log (n : ℝ) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : ℝ) := by
+  refine Filter.eventually_atTop.mpr ⟨64, fun n hn => ?_⟩
+  have hnpos : (0:ℝ) < (n:ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hlt : (n:ℝ) < (((Nat.sqrt n : ℕ):ℝ) + 1)^2 := by
+    have hnat := Nat.lt_succ_sqrt n
+    have hcast : (n:ℝ) < ((Nat.sqrt n).succ : ℕ) * ((Nat.sqrt n).succ : ℕ) := by exact_mod_cast hnat
+    have hsucc : (((Nat.sqrt n).succ : ℕ) : ℝ) = ((Nat.sqrt n : ℕ):ℝ) + 1 := by
+      rw [Nat.succ_eq_add_one]
+      push_cast
+      ring
+    rw [hsucc] at hcast
+    simpa [pow_two] using hcast
+  have hsqrt_lt : Real.sqrt (n:ℝ) < ((Nat.sqrt n : ℕ):ℝ) + 1 := by
+    have h := Real.sqrt_lt_sqrt hnpos.le hlt
+    rwa [Real.sqrt_sq (by positivity)] at h
+  have h2 : (2:ℝ) ≤ Real.sqrt (n:ℝ) := by
+    have hnn : (4:ℝ) ≤ (n:ℝ) := by exact_mod_cast (by omega : 4 ≤ n)
+    calc (2:ℝ) = Real.sqrt 4 := by rw [show (4:ℝ) = 2^2 by norm_num, Real.sqrt_sq (by norm_num)]
+      _ ≤ Real.sqrt (n:ℝ) := Real.sqrt_le_sqrt hnn
+  have hm_gt : Real.sqrt (n:ℝ)/2 < ((Nat.sqrt n : ℕ):ℝ) := by linarith
+  have hpos1 : (0:ℝ) < Real.sqrt (n:ℝ)/2 := by linarith
+  have step1 : Real.log (Real.sqrt (n:ℝ)/2) ≤ Real.log ((Nat.sqrt n : ℕ):ℝ) := Real.log_le_log hpos1 hm_gt.le
+  have step2 : Real.log (Real.sqrt (n:ℝ)/2) = Real.log (Real.sqrt (n:ℝ)) - Real.log 2 := Real.log_div (ne_of_gt (Real.sqrt_pos.mpr hnpos)) (by norm_num)
+  have step3 : Real.log (Real.sqrt (n:ℝ)) = Real.log (n:ℝ)/2 := Real.log_sqrt hnpos.le
+  have step4 : 6 * Real.log 2 ≤ Real.log (n:ℝ) := by
+    have h64 : Real.log 64 ≤ Real.log (n:ℝ) := Real.log_le_log (by norm_num) (by exact_mod_cast hn)
+    have hlog64 : Real.log 64 = 6 * Real.log 2 := by
+      rw [show (64:ℝ) = 2^6 by norm_num, Real.log_pow]
+      norm_num
+    linarith
+  linarith [step1, step2, step3, step4]
 
-lemma ProofSteps.low_degree_fourier_bound {n r : ℕ} {p m : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool)
-    (hm : 1 ≤ m)
-    (horbit : ∀ e : OpenAIMath186Extension.Edge n r,
-      OAI.Problem313.Reindex.influence p f e ≤
-        (∑ j : OpenAIMath186Extension.Edge n r, OAI.Problem313.Reindex.influence p f j) / m) :
-    (∑ S : Finset (OpenAIMath186Extension.Edge n r) with
-      1 ≤ S.card ∧ (S.card : ℝ) ≤ Real.sqrt (p * (1 - p)) * Real.log m / 64,
-      (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-    ≤ m ^ (-1 / 4 : ℝ) * OpenAIMath186Extension.totalInfluence p f
- := by
-  have hld := OAI.Problem313.BiasedFourier.low_degree_estimate_filter (ι := OpenAIMath186Extension.Edge n r) hp hp1 f m hm horbit
-  convert hld using 1
-  rw [OpenAIMath186Extension.totalInfluence]
-  apply congrArg (fun t => m ^ (-1 / 4 : ℝ) * t)
-  apply Finset.sum_congr rfl
-  intro x hx
-  exact (ProofSteps.influence_eq_edgeInfluence f x).symm
+lemma ProofSteps.p16fc7101_poly1 (r : Nat) (hr : 3 ≤ r) : ∀ᶠ n : ℕ in Filter.atTop, (r : ℝ) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) * (n : ℝ) ^ (-(1/2 : ℝ)) ≤ 1/2 := by
+  have hr1 : (1:ℝ) < (r:ℝ) := by exact_mod_cast (by omega : 1 < r)
+  have hα : (0:ℝ) < (r:ℝ)/((r:ℝ)-1) := by
+    apply div_pos
+    · linarith
+    · linarith
+  have hlo : Asymptotics.IsLittleO Filter.atTop
+      (fun x:ℝ => Real.log x ^ ((r:ℝ)/((r:ℝ)-1))) (fun x:ℝ => x ^ (1/2:ℝ)) :=
+    isLittleO_log_rpow_rpow_atTop ((r:ℝ)/((r:ℝ)-1)) (by norm_num : (0:ℝ) < (1/2:ℝ))
+  have hlo_nat : Asymptotics.IsLittleO Filter.atTop
+      (fun n:ℕ => Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)))
+      (fun n:ℕ => (n:ℝ) ^ (1/2:ℝ)) :=
+    hlo.comp_tendsto (tendsto_natCast_atTop_atTop (R := ℝ))
+  have hlo_r : Asymptotics.IsLittleO Filter.atTop
+      (fun n:ℕ => (r:ℝ) * (Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1))))
+      (fun n:ℕ => (n:ℝ) ^ (1/2:ℝ)) :=
+    hlo_nat.const_mul_left (r:ℝ)
+  have htend : Filter.Tendsto
+      (fun n:ℕ => ((r:ℝ) * (Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)))) / ((n:ℝ) ^ (1/2:ℝ)))
+      Filter.atTop (nhds 0) := hlo_r.tendsto_div_nhds_zero
+  have hev : ∀ᶠ n:ℕ in Filter.atTop,
+      ((r:ℝ) * (Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)))) / ((n:ℝ) ^ (1/2:ℝ)) ≤ 1/2 :=
+    htend.eventually (Iic_mem_nhds (a := (1/2:ℝ)) (b := 0) (by norm_num))
+  filter_upwards [hev] with n hn
+  rw [Real.rpow_neg (show (0:ℝ) ≤ (n:ℝ) by positivity), ← div_eq_mul_inv]
+  exact hn
 
-lemma ProofSteps.free_edge_orbit_card {n r m : ℕ}
-    (hr : r + 1 ≤ m) (B : Finset (Fin n)) (hB : B.card = m)
-    (i : {e : OpenAIMath186Extension.Edge n r // (↑e ∩ B).Nonempty}) :
-    (m : ℝ) ≤ (({e : OpenAIMath186Extension.Edge n r |
-        (e : Finset (Fin n)) \ B = ((i.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B} : Finset (OpenAIMath186Extension.Edge n r)).card : ℝ)
- := by
-  classical
-  unfold OpenAIMath186Extension.Edge
-  simp only [Nat.cast_le]
-  let iF : Finset (Fin n) := i.val.1
-  let t : ℕ := (iF ∩ B).card
-  have ht_nonempty : (iF ∩ B).Nonempty := i.property
-  have ht_ge_one : 1 ≤ t := Finset.card_pos.mpr ht_nonempty
-  have hcard : iF.card = r := i.val.2
-  have ht_le_card : (iF ∩ B).card ≤ iF.card := Finset.card_le_card Finset.inter_subset_left
-  have ht_le_r : t ≤ r := by
-    change (iF ∩ B).card ≤ r
-    rw [← hcard]
-    exact ht_le_card
-  let O : Finset (Fin n) := iF \ B
-  have hpow_card : (B.powersetCard t).card = Nat.choose m t := by
-    rw [Finset.card_powersetCard, hB]
-  have hchoose1 : Nat.choose m 1 = m := Nat.choose_one_right m
-  have htm : t ≤ m := le_trans ht_le_r (le_trans (Nat.le_succ r) hr)
-  have hlt : t < m := by omega
-  have hO_card : O.card + t = r := by
-    change (iF \ B).card + (iF ∩ B).card = r
-    rw [← hcard]
-    exact Finset.card_sdiff_add_card_inter iF B
-  have hchoose_ge : m ≤ Nat.choose m t :=
-    OAI.FixedClauseThreshold.nat_le_internal_choose ht_ge_one hlt
-  let image : Finset (OpenAIMath186Extension.Edge n r) :=
-      (B.powersetCard t).attach.image (fun C =>
-        ⟨O ∪ C.1, by
-          have hCsub : C.1 ⊆ B := (Finset.mem_powersetCard.mp C.2).1
-          have hCcard : C.1.card = t := (Finset.mem_powersetCard.mp C.2).2
-          have hdisj : Disjoint O C.1 := by
-            rw [Finset.disjoint_left]
-            intro x hxO hxC
-            exact (Finset.mem_sdiff.mp hxO).2 (Finset.mem_of_subset hCsub hxC)
-          have hcard_union : (O ∪ C.1).card = r := by
-            rw [Finset.card_union_of_disjoint hdisj, hCcard, hO_card]
-          exact hcard_union⟩)
-  have hsubset : image ⊆ Finset.univ.filter (fun e : OpenAIMath186Extension.Edge n r => (e : Finset (Fin n)) \ B = O) := by
-    intro e he
-    rcases Finset.mem_image.mp he with ⟨C, hC, rfl⟩
-    simp only [Finset.mem_univ, Finset.mem_filter, true_and]
-    ext x
-    constructor
-    · intro hx
-      rw [Finset.mem_sdiff] at hx
-      rcases Finset.mem_union.mp hx.1 with hxO | hxC
-      · exact hxO
-      · have hCsub : C.1 ⊆ B := (Finset.mem_powersetCard.mp C.2).1
-        exact (hx.2 (Finset.mem_of_subset hCsub hxC)).elim
-    · intro hxO
-      rw [Finset.mem_sdiff]
-      exact ⟨Finset.mem_union_left C.1 hxO, (Finset.mem_sdiff.mp hxO).2⟩
-  have himage_ge : m ≤ image.card := by
-    have hcard_image : image.card = (B.powersetCard t).attach.card := by
-      apply Finset.card_image_of_injective
-      intro C D hCD
-      apply Subtype.ext
-      apply Finset.ext
-      intro x
-      constructor
-      · intro hxC
-        have hCsub : C.1 ⊆ B := (Finset.mem_powersetCard.mp C.2).1
-        have hval : O ∪ C.1 = O ∪ D.1 := congrArg Subtype.val hCD
-        have hxUnionD : x ∈ O ∪ D.1 := by
-          rw [← hval]
-          exact Finset.mem_union_right O hxC
-        rcases Finset.mem_union.mp hxUnionD with hxO | hxD
-        · exfalso
-          exact (Finset.mem_sdiff.mp hxO).2 (Finset.mem_of_subset hCsub hxC)
-        · exact hxD
-      · intro hxD
-        have hDsub : D.1 ⊆ B := (Finset.mem_powersetCard.mp D.2).1
-        have hval : O ∪ C.1 = O ∪ D.1 := congrArg Subtype.val hCD
-        have hxUnionC : x ∈ O ∪ C.1 := by
-          rw [hval]
-          exact Finset.mem_union_right O hxD
-        rcases Finset.mem_union.mp hxUnionC with hxO | hxC
-        · exfalso
-          exact (Finset.mem_sdiff.mp hxO).2 (Finset.mem_of_subset hDsub hxD)
-        · exact hxC
-    rw [hcard_image, Finset.card_attach, hpow_card]
-    exact hchoose_ge
-  refine le_trans himage_ge ?_
-  simpa [O, iF] using (Finset.card_le_card hsubset)
+lemma ProofSteps.p16fc7101_poly2 (r : Nat) (hr : 3 ≤ r) : ∀ᶠ n : ℕ in Filter.atTop, ((Nat.sqrt n : Nat) : ℝ) ^ (-(1/4 : ℝ)) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1 := by
+  have hlo : (fun x : ℝ => Real.log x ^ ((r:ℝ)/((r:ℝ)-1))) =o[Filter.atTop] (fun x : ℝ => x ^ (1/8:ℝ)) := isLittleO_log_rpow_rpow_atTop ((r:ℝ)/((r:ℝ)-1)) (by norm_num)
+  have hlo_nat : (fun n : ℕ => Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1))) =o[Filter.atTop] (fun n : ℕ => (n:ℝ) ^ (1/8:ℝ)) := hlo.comp_tendsto tendsto_natCast_atTop_atTop
+  have hlo_c : (fun n : ℕ => (2:ℝ)^(1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1))) =o[Filter.atTop] (fun n : ℕ => (n:ℝ) ^ (1/8:ℝ)) := hlo_nat.const_mul_left ((2:ℝ)^(1/4:ℝ))
+  have htend : Filter.Tendsto (fun n : ℕ => (2:ℝ)^(1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) / (n:ℝ)^(1/8:ℝ)) Filter.atTop (nhds 0) := hlo_c.tendsto_div_nhds_zero
+  have hB : ∀ᶠ n : ℕ in Filter.atTop, (2:ℝ)^(1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) / (n:ℝ)^(1/8:ℝ) ≤ 1 := htend.eventually (Iic_mem_nhds (by norm_num : (0:ℝ) < 1))
+  have hA : ∀ᶠ n : ℕ in Filter.atTop, ((Nat.sqrt n : ℕ):ℝ)^(-(1/4:ℝ)) ≤ (2:ℝ)^(1/4:ℝ) * (n:ℝ)^(-(1/8:ℝ)) := by
+    refine Filter.eventually_atTop.mpr ⟨64, fun n hn => ?_⟩
+    have hnpos : (0:ℝ) < (n:ℝ) := by exact_mod_cast (by omega : 0 < n)
+    have hlt : (n:ℝ) < (((Nat.sqrt n : ℕ):ℝ) + 1)^2 := by
+      have h : (n:ℝ) < ((Nat.sqrt n + 1 : ℕ):ℝ) * ((Nat.sqrt n + 1 : ℕ):ℝ) := by
+        exact_mod_cast (Nat.lt_succ_sqrt n)
+      push_cast at h
+      nlinarith [h]
+    have hsqrt_lt : Real.sqrt (n:ℝ) < ((Nat.sqrt n : ℕ):ℝ) + 1 := by
+      have h := Real.sqrt_lt_sqrt hnpos.le hlt
+      rwa [Real.sqrt_sq (by positivity)] at h
+    have h2 : (2:ℝ) ≤ Real.sqrt (n:ℝ) := by
+      have hnn : (4:ℝ) ≤ (n:ℝ) := by exact_mod_cast (by omega : 4 ≤ n)
+      calc (2:ℝ) = Real.sqrt 4 := by rw [show (4:ℝ)=2^2 by norm_num, Real.sqrt_sq (by norm_num)]
+        _ ≤ Real.sqrt (n:ℝ) := Real.sqrt_le_sqrt hnn
+    have hm_gt : Real.sqrt (n:ℝ)/2 < ((Nat.sqrt n : ℕ):ℝ) := by linarith
+    have hpos1 : (0:ℝ) < Real.sqrt (n:ℝ)/2 := by linarith
+    have hle : Real.sqrt (n:ℝ)/2 ≤ ((Nat.sqrt n : ℕ):ℝ) := le_of_lt hm_gt
+    have key1 : ((Nat.sqrt n : ℕ):ℝ)^(-(1/4:ℝ)) ≤ (Real.sqrt (n:ℝ)/2)^(-(1/4:ℝ)) :=
+      Real.rpow_le_rpow_of_nonpos hpos1 hle (by norm_num : (-(1/4:ℝ)) ≤ 0)
+    have key2 : (Real.sqrt (n:ℝ)/2)^(-(1/4:ℝ)) = (2:ℝ)^(1/4:ℝ) * (n:ℝ)^(-(1/8:ℝ)) := by
+      rw [Real.div_rpow (Real.sqrt_nonneg n) (by norm_num : (0:ℝ) ≤ 2)]
+      have hsqrtpow : (Real.sqrt (n:ℝ))^(-(1/4:ℝ)) = (n:ℝ)^(-(1/8:ℝ)) := by
+        rw [Real.sqrt_eq_rpow]
+        rw [← Real.rpow_mul (by positivity : (0:ℝ) ≤ (n:ℝ))]
+        rw [show (1:ℝ)/2 * (-(1/4)) = -(1/8) by norm_num]
+      have h2pow : (2:ℝ)^(-(1/4:ℝ)) = ((2:ℝ)^(1/4:ℝ))⁻¹ := by
+        rw [Real.rpow_neg (by norm_num : (0:ℝ) ≤ 2)]
+      rw [hsqrtpow, h2pow, div_inv_eq_mul]
+      ring
+    rw [key2] at key1
+    exact key1
+  filter_upwards [hA, hB] with n hAn hBn
+  have hlog_nonneg : (0:ℝ) ≤ Real.log (n:ℝ) := Real.log_natCast_nonneg n
+  have hpow_nonneg : (0:ℝ) ≤ Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) := Real.rpow_nonneg hlog_nonneg _
+  have hkey : (2:ℝ)^(1/4:ℝ) * (n:ℝ)^(-(1/8:ℝ)) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) = (2:ℝ)^(1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) / (n:ℝ)^(1/8:ℝ) := by
+    rw [Real.rpow_neg (by positivity : (0:ℝ) ≤ (n:ℝ)), div_eq_mul_inv]
+    ring
+  calc ((Nat.sqrt n : ℕ):ℝ)^(-(1/4:ℝ)) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1))
+      ≤ ((2:ℝ)^(1/4:ℝ) * (n:ℝ)^(-(1/8:ℝ))) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) := by
+          apply mul_le_mul_of_nonneg_right hAn hpow_nonneg
+    _ = (2:ℝ)^(1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) / (n:ℝ)^(1/8:ℝ) := hkey
+    _ ≤ 1 := hBn
 
-lemma ProofSteps.free_edge_influence_orbit_eq {n r : ℕ} {p : ℝ}
-    (B : Finset (Fin n))
-    (i j : {e : OpenAIMath186Extension.Edge n r // (↑e ∩ B).Nonempty})
-    (hij : ((j : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B =
-           ((i : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B)
-    {f : OpenAIMath186Extension.Config n r → Bool}
-    (hf : OpenAIMath186Extension.VertexInvariant f) :
-    ∀ y : {e : OpenAIMath186Extension.Edge n r // ¬ (↑e ∩ B).Nonempty} → Bool,
-      OAI.Problem313.Reindex.influence p
-        (OAI.Problem313.restrictCube (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) f y) j
-        =
-      OAI.Problem313.Reindex.influence p
-        (OAI.Problem313.restrictCube (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) f y) i
- := by
-  skip
-  intro y
-  symm
-  classical
-  symm
-  have hblock :=
-    OAI.Problem313.exists_block_perm_map (α := Fin n)
-      B ((i : OpenAIMath186Extension.Edge n r) ∩ B)
-      ((j : OpenAIMath186Extension.Edge n r) ∩ B)
-      ?hs ?ht ?hc
-  pick_goal 2; exact Finset.inter_subset_right
-  pick_goal 2; exact Finset.inter_subset_right
-  pick_goal 2; have hi := Finset.card_sdiff_add_card_inter (s := ((i : OpenAIMath186Extension.Edge n r) : Finset (Fin n))) (t := B); have hj := Finset.card_sdiff_add_card_inter (s := ((j : OpenAIMath186Extension.Edge n r) : Finset (Fin n))) (t := B); have hsd : (((j : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B).card = (((i : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B).card := congrArg Finset.card hij; have hcard_i : ((i : OpenAIMath186Extension.Edge n r) : Finset (Fin n)).card = r := (i : OpenAIMath186Extension.Edge n r).property; have hcard_j : ((j : OpenAIMath186Extension.Edge n r) : Finset (Fin n)).card = r := (j : OpenAIMath186Extension.Edge n r).property; omega
-  rcases hblock with ⟨π, hfixB, hmap⟩
-  let πe : OpenAIMath186Extension.Edge n r → OpenAIMath186Extension.Edge n r := OpenAIMath186Extension.permEdge π
-  let πperm : Equiv.Perm (OpenAIMath186Extension.Edge n r) :=
-    { toFun := πe,
-      invFun := OpenAIMath186Extension.permEdge π.symm,
-      left_inv := by
-        intro e
-        apply Subtype.ext
-        simp [πe, OpenAIMath186Extension.permEdge, Finset.map_map, Equiv.trans_toEmbedding,
-          Equiv.self_trans_symm],
-      right_inv := by
-        intro e
-        apply Subtype.ext
-        simp [πe, OpenAIMath186Extension.permEdge, Finset.map_map, Equiv.trans_toEmbedding,
-          Equiv.symm_trans_self] }
-  have hπ_B : ∀ u : Fin n, π u ∈ B ↔ u ∈ B := by
-    intro u
-    constructor
-    · intro hπu
-      by_contra huB
-      exact huB (by simpa [hfixB u huB] using hπu)
-    · intro huB
-      by_contra hπuB
-      have hππ := hfixB (π u) hπuB
-      have hswap : π u = u := by
-        simpa using (congrArg (⇑π.symm) hππ)
-      exact hπuB (by simpa [hswap] using huB)
-  have hP : ∀ e : OpenAIMath186Extension.Edge n r, (↑e ∩ B).Nonempty ↔ (Finset.map (Equiv.toEmbedding π) ↑e ∩ B).Nonempty := by
-    intro e
-    constructor
-    · intro he
-      have he' : ∃ u : Fin n, u ∈ ↑e ∩ B := by simpa [Finset.Nonempty] using he
-      rcases he' with ⟨u, hu⟩
-      rw [Finset.mem_inter] at hu
-      rcases hu with ⟨hue, huB⟩
-      change ∃ v : Fin n, v ∈ Finset.map (Equiv.toEmbedding π) ↑e ∩ B
-      refine' ⟨π u, ?_⟩
-      rw [Finset.mem_inter]
-      constructor
-      · rw [Finset.mem_map]
-        exact ⟨u, hue, rfl⟩
-      · exact (hπ_B u).2 huB
-    · intro he
-      have he' : ∃ v : Fin n, v ∈ Finset.map (Equiv.toEmbedding π) ↑e ∩ B := by simpa [Finset.Nonempty] using he
-      rcases he' with ⟨v, hv⟩
-      rw [Finset.mem_inter] at hv
-      rcases hv with ⟨hve, hvB⟩
-      rw [Finset.mem_map] at hve
-      rcases hve with ⟨u, hue, hvu⟩
-      change ∃ w : Fin n, w ∈ ↑e ∩ B
-      refine' ⟨u, ?_⟩
-      rw [Finset.mem_inter]
-      exact ⟨hue, (hπ_B u).1 (by simpa [← hvu] using hvB)⟩
-  have hP_perm : ∀ e : OpenAIMath186Extension.Edge n r,
-      (↑e ∩ B).Nonempty ↔ ((↑(πperm e : OpenAIMath186Extension.Edge n r)) ∩ B).Nonempty := by
-    intro e
-    simpa [πperm, πe, OpenAIMath186Extension.permEdge] using hP e
-  have hfix_perm : ∀ e : OpenAIMath186Extension.Edge n r,
-      ¬ (↑e ∩ B).Nonempty → πperm e = e := by
-    intro e he
-    apply Subtype.ext
-    change Finset.map (Equiv.toEmbedding π) (↑e : Finset (Fin n)) = (↑e : Finset (Fin n))
+lemma ProofSteps.threshold_exists (r : Nat) (hr : 3 ≤ r) : ∃ N : Nat, 3 ≤ N ∧ r < N ∧ ∀ n : Nat, N ≤ n → (r + 1 ≤ Nat.sqrt n) ∧ (Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) ∧ ((r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) ∧ (((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r), ∃ N : Nat, 3 ≤ N ∧ r < N ∧ ∀ n : Nat, N ≤ n → (r + 1 ≤ Nat.sqrt n) ∧ (Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) ∧ ((r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) ∧ (((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r), ∃ N : Nat, 3 ≤ N ∧ r < N ∧ ∀ n : Nat, N ≤ n → (r + 1 ≤ Nat.sqrt n) ∧ (Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) ∧ ((r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) ∧ (((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r), ∀ᶠ n : ℕ in Filter.atTop, r + 1 ≤ Nat.sqrt n);
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r), ∀ᶠ n : ℕ in Filter.atTop, Real.log (n : ℝ) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : ℝ));
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r), ∀ᶠ n : ℕ in Filter.atTop, (r : ℝ) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) * (n : ℝ) ^ (-(1/2 : ℝ)) ≤ 1/2);
+    let __assembly_child3 : Prop := (∀ (r : Nat) (hr : 3 ≤ r), ∀ᶠ n : ℕ in Filter.atTop, ((Nat.sqrt n : Nat) : ℝ) ^ (-(1/4 : ℝ)) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1);
+    ∀ (h_p16fc7101_r1 : __assembly_child0),
+    ∀ (h_p16fc7101_log : __assembly_child1),
+    ∀ (h_p16fc7101_poly1 : __assembly_child2),
+    ∀ (h_p16fc7101_poly2 : __assembly_child3),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro __assembly_child3
+      intro h_p16fc7101_r1 h_p16fc7101_log h_p16fc7101_poly1 h_p16fc7101_poly2
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2 __assembly_child3
+      exact (by
+        intro r hr
+        have hcomb : ∀ᶠ n : ℕ in Filter.atTop,
+            (r + 1 ≤ Nat.sqrt n) ∧ (Real.log (n : ℝ) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : ℝ)) ∧
+            ((r : ℝ) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) * (n : ℝ) ^ (-(1/2 : ℝ)) ≤ 1/2) ∧
+            (((Nat.sqrt n : Nat) : ℝ) ^ (-(1/4 : ℝ)) * (Real.log (n : ℝ)) ^ ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1) := by
+          filter_upwards [h_p16fc7101_r1 r hr, h_p16fc7101_log r hr, h_p16fc7101_poly1 r hr, h_p16fc7101_poly2 r hr] with n h1 h2 h3 h4
+          exact ⟨h1, h2, h3, h4⟩
+        rw [Filter.eventually_atTop] at hcomb
+        obtain ⟨a, ha⟩ := hcomb
+        refine ⟨max a (max 3 (r + 1)), ?_, ?_, ?_⟩
+        · exact le_trans (le_max_left 3 (r + 1)) (le_max_right a (max 3 (r + 1)))
+        · have hm : r + 1 ≤ max a (max 3 (r + 1)) := le_trans (le_max_right 3 (r + 1)) (le_max_right a (max 3 (r + 1)))
+          omega
+        · intro n hn
+          exact ha n (le_trans (le_max_left a (max 3 (r + 1))) hn)
+      )) (@ProofSteps.p16fc7101_r1) (@ProofSteps.p16fc7101_log) (@ProofSteps.p16fc7101_poly1) (@ProofSteps.p16fc7101_poly2)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.pce3972e8_parseval_bound (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (hnr : r ≤ n) (hnN : n < N) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) : OpenAIMath186Extension.variance p f ≤ (1/4:Real) * OpenAIMath186Extension.totalInfluence p f := by
+  set g : (OpenAIMath186Extension.Edge n r → Bool) → ℝ := fun x => OAI.Problem313.boolReal (f x) with hg_def
+  have hweight : ∀ x : OpenAIMath186Extension.Edge n r → Bool, OpenAIMath186Extension.weight p x = OAI.Problem313.Reindex.weight p x := by
+    intro x
+    simp [OpenAIMath186Extension.weight, OAI.Problem313.Reindex.weight]
+  have hchar_empty : ∀ x : OpenAIMath186Extension.Edge n r → Bool, OAI.Problem313.BiasedFourier.char p (∅ : Finset (OpenAIMath186Extension.Edge n r)) x = 1 := by
+    intro x
+    simp [OAI.Problem313.BiasedFourier.char]
+  have hweightB : ∀ x : OpenAIMath186Extension.Edge n r → Bool, OpenAIMath186Extension.weight p x = OAI.Problem313.BiasedFourier.weight p x := by
+    intro x
+    simp [OpenAIMath186Extension.weight, OAI.Problem313.BiasedFourier.weight, OAI.Problem313.BiasedFourier.scalarWeight]
+  have hmean : OpenAIMath186Extension.mean p f = OAI.Problem313.BiasedFourier.coeff p g (∅ : Finset (OpenAIMath186Extension.Edge n r)) := by
+    simp only [OpenAIMath186Extension.mean, OAI.Problem313.BiasedFourier.coeff, hg_def]
+    simp only [hweightB, hchar_empty, mul_one]
+    congr 1
     apply Finset.ext
-    intro u
-    constructor
-    · intro hu
-      rw [Finset.mem_map] at hu
-      rcases hu with ⟨v, hve, hvu⟩
-      have hvB : v ∉ B := by
-        intro hvB
-        apply he
-        rw [Finset.Nonempty]
-        refine ⟨v, ?_⟩
-        rw [Finset.mem_inter]
-        exact ⟨hve, hvB⟩
-      have hπv : π v = v := hfixB v hvB
-      have hEqv : (Equiv.toEmbedding π) v = v := by simpa using hπv
-      have hv_eq_u : v = u := hEqv.symm.trans hvu
-      simpa [hv_eq_u] using hve
-    · intro hu
-      rw [Finset.mem_map]
-      have huB : u ∉ B := by
-        intro huB
-        apply he
-        rw [Finset.Nonempty]
-        refine ⟨u, ?_⟩
-        rw [Finset.mem_inter]
-        exact ⟨hu, huB⟩
-      refine ⟨u, hu, ?_⟩
-      have hπu : π u = u := hfixB u huB
-      simpa using hπu
-  have hf_reindex : ∀ z : OpenAIMath186Extension.Edge n r → Bool,
-      f (fun e => z (πperm.symm e)) = f z := by
-    intro z
-    change f (OpenAIMath186Extension.permuteConfig π z) = f z
-    exact hf π z
-  have hinv :=
-    OAI.Problem313.restrictCube_influence_reindex
-      (α := OpenAIMath186Extension.Edge n r)
-      (P := fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty)
-      πperm hP_perm hfix_perm f hf_reindex p y i
-  have h_edge_eq : πperm (i : OpenAIMath186Extension.Edge n r) =
-        (j : OpenAIMath186Extension.Edge n r) := by
-    apply Subtype.ext
-    change Finset.map (Equiv.toEmbedding π)
-        ((i : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) =
-      ((j : OpenAIMath186Extension.Edge n r) : Finset (Fin n))
-    apply Finset.ext
-    intro u
-    by_cases huB : u ∈ B
-    · constructor
-      · intro hu
-        rw [Finset.mem_map] at hu
-        rcases hu with ⟨v, hvi, hvu⟩
-        have hvB : v ∈ B := (hπ_B v).1 (by simpa [← hvu] using huB)
-        have hvm : (Equiv.toEmbedding π) v ∈ Finset.map (Equiv.toEmbedding π) (↑↑i ∩ B) := by
-          rw [Finset.mem_map]
-          exact ⟨v, Finset.mem_inter.mpr ⟨hvi, hvB⟩, rfl⟩
-        rw [hmap] at hvm
-        have huj : u ∈ ↑↑j ∩ B := by simpa [hvu] using hvm
-        rw [Finset.mem_inter] at huj
-        exact huj.1
-      · intro huj
-        have hujB : u ∈ ↑↑j ∩ B := Finset.mem_inter.mpr ⟨huj, huB⟩
-        rw [← hmap] at hujB
-        rw [Finset.mem_map] at hujB
-        rcases hujB with ⟨v, hviB, hvu⟩
-        rw [Finset.mem_map]
-        exact ⟨v, (Finset.mem_inter.mp hviB).1, hvu⟩
-    · constructor
-      · intro hu
-        rw [Finset.mem_map] at hu
-        rcases hu with ⟨v, hvi, hvu⟩
-        have hvB : v ∉ B := by
-          intro hvB
-          exact huB (by simpa [← hvu] using (hπ_B v).2 hvB)
-        have hπv : π v = v := hfixB v hvB
-        have hvu' : v = u := by simpa [hπv] using hvu
-        have hui_sdiff : u ∈ ↑↑i \ B := by
-          exact Finset.mem_sdiff.mpr ⟨by simpa [hvu'] using hvi, huB⟩
-        have huj_sdiff : u ∈ ↑↑j \ B := by
-          rw [← hij] at hui_sdiff
-          exact hui_sdiff
-        exact (Finset.mem_sdiff.mp huj_sdiff).1
-      · intro huj
-        have huj_sdiff : u ∈ ↑↑j \ B := by
-          exact Finset.mem_sdiff.mpr ⟨huj, huB⟩
-        rw [hij] at huj_sdiff
-        rw [Finset.mem_map]
-        exact ⟨u, (Finset.mem_sdiff.mp huj_sdiff).1, by simpa using (hfixB u huB)⟩
-  have h_subtype : (Equiv.subtypeEquiv πperm hP_perm) i = j := by
-    apply Subtype.ext
-    exact h_edge_eq
-  rw [← h_subtype]
-  exact hinv
-
-lemma ProofSteps.completion_small_n {n r : ℕ} {p : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool) :
-    OpenAIMath186Extension.variance p f ≤ OpenAIMath186Extension.totalInfluence p f / 4
- := by
-  rw [ProofSteps.variance_eq_coeff hp hp1]
-  let a : Finset (OpenAIMath186Extension.Edge n r) → ℝ := fun S => OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ (2 : ℕ)
-  have hle1 : (∑ S with S.Nonempty, a S) ≤ (∑ S with S.Nonempty, (S.card : ℝ) * a S) := by
-    refine Finset.sum_le_sum ?_
-    intro S hS
-    have hnonempty : S.Nonempty := by simpa using hS
-    have hcard : (1 : ℝ) ≤ (S.card : ℝ) := by
-      exact_mod_cast (Finset.card_pos.mpr hnonempty : 1 ≤ S.card)
-    have hnonneg : 0 ≤ a S := sq_nonneg _
-    nlinarith
-  have hnonneg_weight : ∀ S : Finset (OpenAIMath186Extension.Edge n r), 0 ≤ (S.card : ℝ) * a S := by
-    intro S
-    exact mul_nonneg (Nat.cast_nonneg S.card) (sq_nonneg _)
-  have hle2 : (∑ S with S.Nonempty, (S.card : ℝ) * a S) ≤ ∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : ℝ) * a S := by
-    simpa [a] using (Finset.sum_le_univ_sum_of_nonneg (s := Finset.univ.filter (fun S : Finset (OpenAIMath186Extension.Edge n r) => S.Nonempty)) hnonneg_weight)
-  change (∑ S with S.Nonempty, a S) ≤ OpenAIMath186Extension.totalInfluence p f / 4
-  calc
-    ∑ S with S.Nonempty, a S
-        ≤ ∑ S with S.Nonempty, (S.card : ℝ) * a S := hle1
-    _ ≤ ∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : ℝ) * a S := hle2
-    _ = (p * (1 - p)) * OpenAIMath186Extension.totalInfluence p f := by
-        simpa [a] using ProofSteps.weighted_parseval_influence hp hp1 f
-    _ ≤ OpenAIMath186Extension.totalInfluence p f / 4 := by
-        have hpq : p * (1 - p) ≤ 1 / 4 := by nlinarith [sq_nonneg (p - 1 / 2)]
-        have hnonneg_total : 0 ≤ OpenAIMath186Extension.totalInfluence p f := by
-          have hweighted_nonneg : 0 ≤ ∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : ℝ) * a S := by
-            exact Finset.sum_nonneg (by intro S hS; exact hnonneg_weight S)
-          have hweight := ProofSteps.weighted_parseval_influence hp hp1 f
-          have hpos : 0 < p * (1 - p) := mul_pos hp (sub_pos.mpr hp1)
-          nlinarith [hweight, hweighted_nonneg, hpos]
-        nlinarith [mul_le_mul_of_nonneg_right hpq hnonneg_total]
-
-lemma ProofSteps.block_incidence_count {n r m : ℕ} {y : OpenAIMath186Extension.Edge n r} :
-    (∑ x : Finset (Fin n) with x.card = m,
-        if ((y : Finset (Fin n)) ∩ x).Nonempty then (1 : ℝ) else 0)
-      ≤ (r * Nat.choose (n - 1) (m - 1) : ℕ)
- := by
-  classical
-    rw [← Finset.sum_filter]
-    norm_num [Finset.sum_const, nsmul_eq_mul]
-  rw [Finset.card_filter]
-  let Y : Finset (Fin n) := (y : Finset (Fin n))
-  norm_num
-  norm_num [Nat.cast_mul]
-  rw [← Nat.cast_mul, Nat.cast_le]
-  by_cases hm : 1 ≤ m
-  let t : Fin n → Finset (Finset (Fin n)) := fun v =>
-    Finset.filter (fun x : Finset (Fin n) => v ∈ x)
-      ((Finset.univ : Finset (Fin n)).powersetCard m)
-  have hycard : Y.card = r := by
-    simpa [Y] using y.property
-  have hsubset :
-      {x ∈ (Finset.univ : Finset (Fin n)).powersetCard m | ((y : Finset (Fin n)) ∩ x).Nonempty} ⊆
-        Y.biUnion t := by
-    intro x hx
-    rw [Finset.mem_filter] at hx
-    rw [Finset.mem_biUnion]
-    let v : Fin n := Classical.choose hx.2
-    have hvx : v ∈ (y : Finset (Fin n)) ∩ x := Classical.choose_spec hx.2
-    refine ⟨v, (Finset.mem_inter.mp hvx).1, ?_⟩
-    rw [Finset.mem_filter]
-    exact ⟨hx.1, (Finset.mem_inter.mp hvx).2⟩
-  have hcard_union :
-      {x ∈ (Finset.univ : Finset (Fin n)).powersetCard m | ((y : Finset (Fin n)) ∩ x).Nonempty}.card ≤
-        ∑ v ∈ Y, (t v).card := by
-    exact le_trans (Finset.card_le_card hsubset)
-      (Finset.card_biUnion_le (t := t))
-  have hsum_bounded :
-      (∑ v ∈ Y, (t v).card) ≤ (∑ v ∈ Y, (n - 1).choose (m - 1)) := by
-    apply Finset.sum_le_sum
-    intro v hv
-    have hvuniv : v ∈ (Finset.univ : Finset (Fin n)) := Finset.mem_univ v
-    have hfiber :
-        (t v).card = ((Finset.univ : Finset (Fin n)).card - 1).choose (m - 1) := by
-      simpa [t] using (OAI.Problem313.blockProbability_mem_count
-        (U := (Finset.univ : Finset (Fin n))) (u := v) (hu := hvuniv) (hm := hm))
-    have hfiber' : (t v).card = (n - 1).choose (m - 1) := by
-      simpa [Fintype.card_fin] using hfiber
-    exact le_of_eq hfiber'
-  calc
-    {x ∈ (Finset.univ : Finset (Fin n)).powersetCard m | ((y : Finset (Fin n)) ∩ x).Nonempty}.card
-        ≤ ∑ v ∈ Y, (t v).card := hcard_union
-    _ ≤ ∑ v ∈ Y, (n - 1).choose (m - 1) := hsum_bounded
-    _ = r * (n - 1).choose (m - 1) := by
-        rw [Finset.sum_const, nsmul_eq_mul, hycard]
-        norm_num
-  have hm0 : m = 0 := by omega
-  subst m
-  simp
-  have hc : {x ∈ ({∅} : Finset (Finset (Fin n))) | ((y : Finset (Fin n)) ∩ x).Nonempty}.card = 0 := by
-    rw [Finset.card_eq_zero]
-    ext x
+    intro x
     simp
-    intro hx
-    rw [hx]
-    simp
-  omega
-
-lemma ProofSteps.block_choice_identity {n m r : ℕ}
-    (hm : 0 < m) (hmn : m ≤ n) :
-    (r : ℝ) * ((n - 1).choose (m - 1) : ℝ) =
-    (n.choose m : ℝ) * ((r : ℝ) * (m : ℝ) / (n : ℝ))
- := by
-  have hn : 0 < n := lt_of_lt_of_le hm hmn
-  have hchoose := Nat.choose_mul (n := n) (k := m) (s := 1) (by omega)
-  have hchoose' : n.choose m * m = n * (n - 1).choose (m - 1) := by
-      simpa [Nat.choose_one_right] using hchoose
-  have hnatR : (n.choose m : ℝ) * (m : ℝ) = (n : ℝ) * ((n - 1).choose (m - 1) : ℝ) := by
-    exact_mod_cast hchoose'
-  have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hn)
-  field_simp [hnR]
-  ring
-  nlinarith [hnatR]
-
-lemma ProofSteps.free_edge_orbit_subtype_card {n r m : ℕ} (B : Finset (Fin n))
-    (i : {e : OpenAIMath186Extension.Edge n r // (↑e ∩ B).Nonempty})
-    (h : m ≤ (Finset.univ.filter (fun e : OpenAIMath186Extension.Edge n r =>
-      ((e : Finset (Fin n)) \ B = ((i.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B))).card) :
-    m ≤ (Finset.univ.filter (fun e : {e : OpenAIMath186Extension.Edge n r // (↑e ∩ B).Nonempty} =>
-      (((e.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B =
-        ((i.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B))).card
- := by
-  classical
-  refine le_trans h ?_
-  refine le_of_eq ?_
-  refine Finset.card_bij (fun e he => ⟨e, ?_⟩) ?_ ?_ ?_
-  rw [Finset.mem_filter] at he
-  rcases he with ⟨_, hout⟩
-  let Ee : Finset (Fin n) := e
-  let Ei : Finset (Fin n) := i.val
-  have hout' : Ee \ B = Ei \ B := by
-    dsimp [Ee, Ei]
-    exact hout
-  have hcard_sdiff : (Ee \ B).card = (Ei \ B).card := congrArg Finset.card hout'
-  have hsum_e : (Ee \ B).card + (Ee ∩ B).card = Ee.card := Finset.card_sdiff_add_card_inter Ee B
-  have hsum_i : (Ei \ B).card + (Ei ∩ B).card = Ei.card := Finset.card_sdiff_add_card_inter Ei B
-  have he_card : Ee.card = r := e.property
-  have hi_card : Ei.card = r := i.val.property
-  have hi_nonempty : (Ei ∩ B).Nonempty := i.property
-  have hi_inter_pos : 0 < (Ei ∩ B).card := Finset.card_pos.mpr hi_nonempty
-  have hcard_inter_eq : (Ee ∩ B).card = (Ei ∩ B).card := by omega
-  have he_inter_pos : 0 < (Ee ∩ B).card := by omega
-  change (Ee ∩ B).Nonempty
-  exact Finset.card_pos.mp he_inter_pos
-  intro a ha
-  rw [Finset.mem_filter] at ha ⊢
-  simpa using ha
-  intro a₁ ha₁ a₂ ha₂ h
-  exact congrArg Subtype.val h
-  intro b hb
-  rw [Finset.mem_filter] at hb
-  exact ⟨b.val, by
-    rw [Finset.mem_filter]
-    exact ⟨Finset.mem_univ _, hb.2⟩, by
-    exact Subtype.ext rfl⟩
-
-lemma ProofSteps.block_restriction_estimate {n r : ℕ} {p : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool)
-    (hf : OpenAIMath186Extension.VertexInvariant f) :
-    ∀ m : ℕ, r + 1 ≤ m → m ≤ n →
-      (∑ B : Finset (Fin n) with B.card = m,
-        ∑ S : Finset (OpenAIMath186Extension.Edge n r),
-          if 1 ≤ ((S.filter (fun e => (e.val ∩ B).Nonempty)).card) ∧
-              (((S.filter (fun e => (e.val ∩ B).Nonempty)).card : ℝ) ≤
-                Real.sqrt (p * (1 - p)) * Real.log (m : ℝ) / 64)
-          then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2
-          else 0)
-      ≤ (Nat.choose n m : ℝ) *
-          ((m : ℝ) ^ (-1 / 4 : ℝ) * (((r : ℝ) * (m : ℝ) / (n : ℝ)) *
-             OpenAIMath186Extension.totalInfluence p f))
- := by
-  classical
-  intro m hm_m hm_le_n
-  trans (∑ B : Finset (Fin n) with B.card = m, (m : ℝ) ^ (-1 / 4 : ℝ) * ∑ e : OpenAIMath186Extension.Edge n r, if (e.val ∩ B).Nonempty then OAI.Problem313.Reindex.influence p (fun x => f x) e else 0)
-  set_option maxHeartbeats 400000 in
-    refine (Finset.sum_le_sum ?_)
-  intro B hB
-  set_option maxHeartbeats 400000 in
-    have hR := OAI.Problem313.BiasedFourier.restriction_low_degree_mass_subtype
-      (fun e => (e.val ∩ B).Nonempty) hp hp1
-      (fun x => OAI.Problem313.boolReal (f x))
-      (Real.sqrt (p * (1 - p)) * Real.log (m : ℝ) / 64)
-  simp only [Nat.succ_le_iff, Finset.card_pos]
-  rw [hR]
-  set_option maxHeartbeats 1000000 in
-    have hAvg := OAI.Problem313.average_conditional_low_degree_bound
-      (fun e => (e.val ∩ B).Nonempty) p
-      (Real.sqrt (p * (1 - p)) * Real.log (m : ℝ) / 64)
-      ((m : ℝ) ^ (-1 / 4 : ℝ))
-      (fun x => f x)
-      (le_of_lt hp) (le_of_lt hp1) ?_
-  have hsum :
-      (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.val ∩ B).Nonempty},
-        OAI.Problem313.RestrictionInfluence.influence p (fun x => f x) i.val)
-      =
-      ∑ e : OpenAIMath186Extension.Edge n r,
-        if (e.val ∩ B).Nonempty then
-          OAI.Problem313.Reindex.influence p (fun x => f x) e
-        else 0 := by
-      classical
-      rw [← Finset.sum_filter]
-      rw [Finset.sum_subtype
-        (p := fun e => (e.val ∩ B).Nonempty)
-        (Finset.univ.filter (fun e => (e.val ∩ B).Nonempty))
-        (by intro e; simp)
-        (fun e => OAI.Problem313.Reindex.influence p (fun x => f x) e)]
+  have hvar1 : OpenAIMath186Extension.variance p f = ∑ x, OpenAIMath186Extension.weight p x * (g x - OAI.Problem313.BiasedFourier.coeff p g (∅ : Finset (OpenAIMath186Extension.Edge n r)))^2 := by
+    simp only [OpenAIMath186Extension.variance, hmean]
+    congr 1
+  have hvv : (∑ x, OAI.Problem313.BiasedFourier.weight p x * (g x - OAI.Problem313.BiasedFourier.coeff p g (∅:Finset (OpenAIMath186Extension.Edge n r)))^2) = (∑ S ∈ Finset.univ.erase (∅:Finset (OpenAIMath186Extension.Edge n r)), OAI.Problem313.BiasedFourier.coeff p g S^2) := by
+    convert OAI.Problem313.BiasedFourier.variance_eq_nonempty (ι := OpenAIMath186Extension.Edge n r) hp hp1 g using 2 <;> (ext x; simp)
+  have hvariance : OpenAIMath186Extension.variance p f = ∑ S with Finset.Nonempty S, OAI.Problem313.BiasedFourier.coeff p g S^2 := by
+    rw [hvar1]
+    rw [show (∑ x, OpenAIMath186Extension.weight p x * (g x - OAI.Problem313.BiasedFourier.coeff p g (∅:Finset (OpenAIMath186Extension.Edge n r)))^2) = (∑ x, OAI.Problem313.BiasedFourier.weight p x * (g x - OAI.Problem313.BiasedFourier.coeff p g (∅:Finset (OpenAIMath186Extension.Edge n r)))^2) from by
       apply Finset.sum_congr rfl
-      intro i hi
-      exact OAI.Problem313.restrictionInfluence_eq_reindexInfluence p (fun x => f x) i.val
-  have hjoin : ∀ y x, OAI.Problem313.restrictCube (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) (fun x => OAI.Problem313.boolReal (f x)) y x = OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) x y)) := by
-    intro y x
-    rfl
-  have hfun : ∀ y, OAI.Problem313.restrictCube (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) (fun x => OAI.Problem313.boolReal (f x)) y = fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (↑e ∩ B).Nonempty) x y)) := by
-    intro y
-    funext x
-    exact hjoin y x
-  simp_rw [hfun]
-  rw [hsum] at hAvg
-  exact hAvg
-  intro y
-  have hlow := OAI.Problem313.BiasedFourier.low_degree_estimate
-      (ι := {e : OpenAIMath186Extension.Edge n r // (e.val ∩ B).Nonempty})
-      hp hp1
-      (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e => (e.val ∩ B).Nonempty) x y))
-      (m : ℝ) ?hm ?horbit
-  simp_rw [OAI.Problem313.restrictionInfluence_eq_reindexInfluence]
-  exact hlow
-  exact_mod_cast (le_trans (Nat.succ_le_of_lt (Nat.zero_lt_succ r)) hm_m)
-  intro i
-  apply OAI.Problem313.Reindex.influence_le_total_div
-    (S := Finset.univ.filter
-      (fun e : {e : OpenAIMath186Extension.Edge n r // (e.val ∩ B).Nonempty} =>
-        ((e.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B =
-          ((i.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B))
-  · exact_mod_cast Nat.lt_of_lt_of_le (Nat.zero_lt_succ r) hm_m
-  change (m : ℝ) ≤ ((Finset.univ.filter (fun e : {e : OpenAIMath186Extension.Edge n r // (↑e ∩ B).Nonempty} => (((e.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B) = (((i.val : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) \ B))).card : ℝ)
-  try simp [Finset.card_subtype]
-  trace_state
-  trace_state
-  try exact le_of_lt hp
-  have hcard := ProofSteps.free_edge_orbit_card (n := n) (r := r) (m := m) (B := B) hm_m
-  have hBcard : B.card = m := by simpa using hB
-  exact ProofSteps.free_edge_orbit_subtype_card B i (by exact_mod_cast (hcard hBcard i))
-  intro j hj
-  exact ProofSteps.free_edge_influence_orbit_eq B i j (by simpa using hj) hf y
-  exact le_of_lt hp
-  exact le_of_lt hp1
-  simp_rw [← Finset.mul_sum]
-  ring_nf
-  skip
-  rw [Finset.sum_comm]
-  simp_rw [show (fun x : OpenAIMath186Extension.Config n r => f x) = f from rfl, ProofSteps.influence_eq_edgeInfluence]
-  trace_state
-  rw [mul_assoc, mul_assoc, mul_assoc, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  trans ((r : ℝ) * ((n - 1).choose (m - 1) : ℝ) * OpenAIMath186Extension.totalInfluence p f)
-  rw [OpenAIMath186Extension.totalInfluence]
-  rw [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro e he
-  have hnonneg : 0 ≤ OpenAIMath186Extension.edgeInfluence p f e := by
-    rw [← ProofSteps.influence_eq_edgeInfluence f e]
-    exact OAI.Problem313.Reindex.influence_nonneg (le_of_lt hp) (le_of_lt hp1) f e
-  have hsum_const :
-      (∑ x : Finset (Fin n) with x.card = m,
-        if (↑e ∩ x).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else (0 : ℝ))
-      = OpenAIMath186Extension.edgeInfluence p f e *
-        (∑ x : Finset (Fin n) with x.card = m,
-          if (↑e ∩ x).Nonempty then (1 : ℝ) else 0) := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro x hx
-    by_cases h : (↑e ∩ x).Nonempty <;> simp [h]
-  calc
-    (∑ x : Finset (Fin n) with x.card = m,
-        if (↑e ∩ x).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else (0 : ℝ))
-    = OpenAIMath186Extension.edgeInfluence p f e *
-        (∑ x : Finset (Fin n) with x.card = m,
-          if (↑e ∩ x).Nonempty then (1 : ℝ) else 0) := hsum_const
-    _ ≤ OpenAIMath186Extension.edgeInfluence p f e *
-        ((r * (n - 1).choose (m - 1) : ℕ) : ℝ) := by
-          apply mul_le_mul_of_nonneg_left
-          · exact_mod_cast (ProofSteps.block_incidence_count (n := n) (r := r) (m := m) (y := e))
-          · exact hnonneg
-    _ = ↑r * ↑((n - 1).choose (m - 1)) * OpenAIMath186Extension.edgeInfluence p f e := by
-          norm_num [Nat.cast_mul, mul_comm, mul_left_comm, mul_assoc]
-  have hm_pos : 0 < m := lt_of_lt_of_le (Nat.succ_pos r) hm_m
-  have hid := ProofSteps.block_choice_identity (n := n) (m := m) (r := r) hm_pos hm_le_n
-  rw [hid]
-  ring_nf
-  rfl
-
-lemma ProofSteps.capture_support_probability_lower {n r m : ℕ} {L k : ℝ}
-    (S : Finset (OpenAIMath186Extension.Edge n r))
-    (hS : 1 ≤ S.card ∧ (S.card : ℝ) ≤ L)
-    (hcap : (r : ℝ) * L * ((m - 1 : ℕ) : ℝ) / ((n - 1 : ℕ) : ℝ) ≤ (1 / 2 : ℝ))
-    (hm2 : 2 ≤ m) (hmn : m ≤ n) (hr : 2 ≤ r)
-    (hL : L = (k / (r : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)))
-    (hk : 0 ≤ k) :
-    (m : ℝ) / (2 * (n : ℝ)) ≤
-      ∑ b : Finset (Fin n),
-        if b.card = m ∧ 1 ≤ {e ∈ S | (↑e ∩ b).Nonempty}.card ∧ (({e ∈ S | (↑e ∩ b).Nonempty}).card : ℝ) ≤ k
-        then (1 : ℝ) / (n.choose m : ℝ) else 0
- := by
-  obtain ⟨u, hu_mem, hu_low, hu_high⟩ := ProofSteps.capture_support_probability S hr hS.1 hS.2 hL hk
-  have hsing := OAI.Problem313.blockProbability_singleton_inter_ge_half
-      (U := (Finset.univ : Finset (Fin n)))
-      (V := S.biUnion (fun e => (e : Finset (Fin n))))
-      (by intro x hx; simp)
-      hu_mem hm2 (by simpa using hmn) ?_
-  trace_state
-  rw [OAI.Problem313.blockProbability] at hsing
-  all_goals trace_state
-  rotate_right
-  have hcard_e : ∀ e : OpenAIMath186Extension.Edge n r, (e : Finset (Fin n)).card = r := by
+      intro x _
+      rw [hweightB]]
+    rw [hvv]
+    congr 1
+    apply Finset.ext
+    intro S
+    simp [Finset.mem_erase, Finset.mem_filter, Finset.nonempty_iff_ne_empty]
+  have hbd : (∑ S, (Finset.card S:ℝ)*OAI.Problem313.BiasedFourier.coeff p g S^2) = p*(1-p)*(∑ i, OAI.Problem313.Reindex.influence p f i) := OAI.Problem313.BiasedFourier.boolean_dirichlet (ι := OpenAIMath186Extension.Edge n r) hp hp1 f
+  have hedge : ∀ e : OpenAIMath186Extension.Edge n r, OpenAIMath186Extension.edgeInfluence p f e = OAI.Problem313.Reindex.influence p f e := by
     intro e
-    exact e.2
-  have hcard_biUnion : (S.biUnion (fun e => (e : Finset (Fin n)))).card ≤ S.card * r := by
-    calc
-      (S.biUnion (fun e => (e : Finset (Fin n)))).card ≤ ∑ e ∈ S, ((e : Finset (Fin n))).card := Finset.card_biUnion_le
-      _ = ∑ e ∈ S, r := by
-          apply Finset.sum_congr rfl
-          intro e he
-          exact hcard_e e
-      _ = S.card * r := by simp
-  have hVnr : ((S.biUnion (fun e => (e : Finset (Fin n)))).card : ℝ) ≤ (S.card : ℝ) * (r : ℝ) := by
-    exact_mod_cast hcard_biUnion
-  have hSL : (S.card : ℝ) * (r : ℝ) ≤ L * (r : ℝ) := by
-    exact mul_le_mul_of_nonneg_right hS.2 (by positivity)
-  have hVrL : ((S.biUnion (fun e => (e : Finset (Fin n)))).card : ℝ) ≤ (r : ℝ) * L := by
-    nlinarith [hVnr, hSL]
-  have hV_ge : (1 : ℝ) ≤ ((S.biUnion (fun e => (e : Finset (Fin n)))).card : ℝ) := by
-    exact_mod_cast (Finset.card_pos.mpr ⟨u, hu_mem⟩)
-  rw [Finset.card_univ, Fintype.card_fin]
-  have hm1 : 1 ≤ m := by omega
-  have hn1 : 1 ≤ n := by omega
-  have hm1_nonneg : 0 ≤ (m : ℝ) - 1 := by
-    have hm_real : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm1
-    linarith
-  have hn1_pos : 0 < (n : ℝ) - 1 := by
-    have hn_real : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (show 1 < n by omega)
-    linarith
-  have hV_le_sub : ((S.biUnion fun e => (e : Finset (Fin n))).card : ℝ) - 1 ≤ (r : ℝ) * L := by
-    linarith [hVrL]
-  have hnum_le : (((S.biUnion fun e => (e : Finset (Fin n))).card : ℝ) - 1) * ((m : ℝ) - 1) ≤ ((r : ℝ) * L) * ((m : ℝ) - 1) := by
-    exact mul_le_mul_of_nonneg_right hV_le_sub hm1_nonneg
-  rw [Nat.cast_sub hm1, Nat.cast_sub hn1] at hcap
-  norm_num at hcap
-  exact le_trans (div_le_div_of_nonneg_right hnum_le (le_of_lt hn1_pos)) hcap
-  rw [Finset.card_powersetCard] at hsing
-  rw [Finset.card_univ, Fintype.card_fin] at hsing
-  refine le_trans hsing ?_
-  have hchoose_pos : (0 : ℝ) < (n.choose m : ℝ) := by
-    exact_mod_cast (Nat.choose_pos hmn)
-  have hrecip_nonneg : 0 ≤ (1 : ℝ) / (n.choose m : ℝ) := by
-    exact le_of_lt (div_pos (by norm_num) hchoose_pos)
-  set V : Finset (Fin n) := S.biUnion (fun e => (e : Finset (Fin n)))
-  set t : Finset (Finset (Fin n)) :=
-      (Finset.powersetCard m Finset.univ).filter (fun B => B ∩ V = {u})
-    with ht
-  rw [Finset.card_eq_sum_ones]
-  rw [Nat.cast_sum]
-  simp only [Nat.cast_one]
-  rw [Finset.sum_div]
-  rw [Finset.sum_filter]
-  refine le_trans (b := ∑ a ∈ Finset.powersetCard m Finset.univ, if a.card = m ∧ (1 : ℕ) ≤ {e ∈ S | (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) ∩ a).Nonempty}.card ∧ (({e ∈ S | (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) ∩ a).Nonempty}).card : ℝ) ≤ k then (1 : ℝ) / (n.choose m : ℝ) else (0 : ℝ)) ?_ ?_
-  apply Finset.sum_le_sum
-  intro a ha
-  by_cases hcap : a ∩ V = {u}
-  have hu_low_full : 1 ≤ {e ∈ S | u ∈ (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)))}.card := by
-    simpa using hu_low
-  have hu_high_full : (({e ∈ S | u ∈ (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)))}).card : ℝ) ≤ k := by
-    simpa using hu_high
-  rw [if_pos hcap]
-  have hacard : a.card = m := (Finset.mem_powersetCard.mp ha).2
-  have hu_a : u ∈ a := by
-    have hua : u ∈ a ∩ V := by
-      rw [hcap]
-      exact Finset.mem_singleton_self u
-    exact (Finset.mem_inter.mp hua).1
-  have hsubset_low :
-      {e ∈ S | u ∈ (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)))} ⊆
-        {e ∈ S | ((((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) ∩ a)).Nonempty} := by
-    intro e he
-    simp only [Finset.mem_filter] at he ⊢
-    exact ⟨he.1, ⟨u, Finset.mem_inter.mpr ⟨he.2, hu_a⟩⟩⟩
-  · have hsubset_high :
-        {e ∈ S | ((((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) ∩ a)).Nonempty} ⊆
-          {e ∈ S | u ∈ (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)))} := by
-      intro e he
-      simp only [Finset.mem_filter] at he ⊢
-      rcases he.2 with ⟨x, hx⟩
-      have hxe := (Finset.mem_inter.mp hx).1
-      have hxa := (Finset.mem_inter.mp hx).2
-      have hxV : x ∈ V := Finset.mem_biUnion.mpr ⟨e, he.1, hxe⟩
-      have hxcap : x ∈ a ∩ V := Finset.mem_inter.mpr ⟨hxa, hxV⟩
-      have hxu : x = u := by
-        rw [hcap] at hxcap
-        simpa using hxcap
-      exact ⟨he.1, by simpa [hxu] using hxe⟩
-    have hcard_le_nat := Finset.card_le_card hsubset_low
-    have hcard_ge_nat := Finset.card_le_card hsubset_high
-    have hA_low := le_trans hu_low_full hcard_le_nat
-    have hcard_ge_real : (({e ∈ S | ((((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)) ∩ a)).Nonempty}).card : ℝ) ≤
-          (({e ∈ S | u ∈ (((e : OpenAIMath186Extension.Edge n r) : Finset (Fin n)))}).card : ℝ) := by
-      exact_mod_cast hcard_ge_nat
-    have hA_high := le_trans hcard_ge_real hu_high_full
-    rw [if_pos ⟨hacard, hA_low, hA_high⟩]
-  · rw [if_neg hcap]
-    split_ifs
-    · exact hrecip_nonneg
-    · norm_num
-  exact Finset.sum_le_sum_of_subset_of_nonneg
-    (Finset.subset_univ (Finset.powersetCard m Finset.univ))
-    (by
-      intro b _ hb
-      split_ifs with hcond
-      · exact hrecip_nonneg
-      · norm_num)
+    simp only [OpenAIMath186Extension.edgeInfluence, OAI.Problem313.Reindex.influence]
+    apply Finset.sum_congr ?_ ?_
+    · ext x; simp
+    · intro x _
+      have key : ∀ (b : Bool) (i : DecidableEq (OpenAIMath186Extension.Edge n r)),
+          f (@Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) i x e b)
+          = f (@Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) (Classical.decEq _) x e b) := by
+        intro b i
+        rw [Subsingleton.elim i (Classical.decEq _)]
+      rw [hweight x]
+      simp only [key]
+  have hTI_sum : (∑ i, OAI.Problem313.Reindex.influence p f i) = OpenAIMath186Extension.totalInfluence p f := by
+    simp only [OpenAIMath186Extension.totalInfluence]
+    apply Finset.sum_congr ?_ ?_
+    · ext x; simp
+    · intro e _
+      exact (hedge e).symm
+  have hdirichlet : (∑ S, (Finset.card S : ℝ) * OAI.Problem313.BiasedFourier.coeff p g S^2) = p*(1-p)*OpenAIMath186Extension.totalInfluence p f := by
+    rw [hbd, hTI_sum]
+  have hweight_nonneg : ∀ x : OpenAIMath186Extension.Config n r, (0:ℝ) ≤ OpenAIMath186Extension.weight p x := by
+    intro x; simp only [OpenAIMath186Extension.weight]; apply Finset.prod_nonneg; intro e _
+    split_ifs with h
+    · exact le_of_lt hp
+    · exact le_of_lt (by linarith [hp1])
+  have hTI : (0:ℝ) ≤ OpenAIMath186Extension.totalInfluence p f := by
+    simp only [OpenAIMath186Extension.totalInfluence]; apply Finset.sum_nonneg; intro e _
+    simp only [OpenAIMath186Extension.edgeInfluence]; apply Finset.sum_nonneg; intro x _
+    split_ifs with h
+    · exact hweight_nonneg x
+    · exact le_refl 0
+  have hσ : p*(1-p) ≤ (1/4:ℝ) := by nlinarith [sq_nonneg (p - 1/2)]
+  have hvd := OAI.Problem313.variance_le_dirichlet_of_fourier (ι := OpenAIMath186Extension.Edge n r)
+    (OAI.Problem313.BiasedFourier.coeff p g) (OpenAIMath186Extension.variance p f)
+    (p*(1-p)*OpenAIMath186Extension.totalInfluence p f) hvariance hdirichlet
+  calc OpenAIMath186Extension.variance p f ≤ p*(1-p)*OpenAIMath186Extension.totalInfluence p f := hvd
+    _ ≤ (1/4:ℝ)*OpenAIMath186Extension.totalInfluence p f := by
+        apply mul_le_mul_of_nonneg_right hσ hTI
 
-lemma ProofSteps.captured_low_degree_mass {n r m : ℕ} {p L k : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool)
-    (hf : OpenAIMath186Extension.VertexInvariant f)
-    (hm_ge : r + 1 ≤ m) (hm_le : m ≤ n)
-    (hr : 2 ≤ r)
-    (hk : k = Real.sqrt (p * (1 - p)) * Real.log (m : ℝ) / 64)
-    (hL : L = Real.rpow (k / (r : ℝ)) ((r : ℝ) / ((r : ℝ) - 1)))
-    (hcap : (r : ℝ) * L * ((m - 1 : ℕ) : ℝ) / ((n - 1 : ℕ) : ℝ) ≤ (1 / 2 : ℝ)) :
-    (∑ S : Finset (OpenAIMath186Extension.Edge n r) with
-        1 ≤ S.card ∧ (S.card : ℝ) ≤ L,
-      (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-      ≤ (2 : ℝ) * (r : ℝ) * (m : ℝ) ^ (-1 / 4 : ℝ) *
-          OpenAIMath186Extension.totalInfluence p f
- := by
+lemma ProofSteps.pce3972e8_constant_ratio (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (hnr : r ≤ n) (hnN : n < N) : (1/4:Real) ≤ (max ((2:Real)*(r:Real) + (192*(r:Real)) ^ ((r:Real)/((r:Real)-1))) ((Real.log (N:Real)) ^ ((r:Real)/((r:Real)-1))/4) / (Real.log (n:Real)) ^ ((r:Real)/((r:Real)-1))) := by
+  have hratio : (1/4:ℝ) ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) / (Real.log (n:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1)) := by
+    have hr1 : (1:ℝ) < (r:ℝ) := by exact_mod_cast (show (1:ℕ) < r by omega)
+    have hn3 : (3:ℝ) ≤ (n:ℝ) := by exact_mod_cast (le_trans hr hnr)
+    have hLn_pos : 0 < Real.log (n:ℝ) := Real.log_pos (by linarith)
+    have hnN' : (n:ℝ) < (N:ℝ) := by exact_mod_cast hnN
+    have hle : Real.log (n:ℝ) ≤ Real.log (N:ℝ) := Real.log_le_log (by linarith) (le_of_lt hnN')
+    have hα : 0 ≤ (r:ℝ)/((r:ℝ)-1) := by
+      apply div_nonneg
+      · linarith
+      · linarith
+    have hpow : Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ Real.log (N:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) :=
+      Real.rpow_le_rpow (le_of_lt hLn_pos) hle hα
+    have hLα_pos : 0 < Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) := Real.rpow_pos_of_pos hLn_pos _
+    have hmain : (1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) := by
+      have h1 : (1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ (Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4 := by nlinarith [hpow]
+      have h2 : (Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4 ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) := le_max_right _ _
+      linarith
+    rw [le_div_iff₀ hLα_pos]
+    exact hmain
+  exact hratio
+
+lemma ProofSteps.small_case (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (hnr : r ≤ n) (hnN : n < N) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) : OpenAIMath186Extension.variance p f ≤ (max ((2:Real)*(r:Real) + (192*(r:Real)) ^ ((r:Real)/((r:Real)-1))) ((Real.log (N:Real)) ^ ((r:Real)/((r:Real)-1))/4) / (Real.log (n:Real)) ^ ((r:Real)/((r:Real)-1))) * OpenAIMath186Extension.totalInfluence p f := by
+  have hratio : (1/4:ℝ) ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) / (Real.log (n:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1)) := by
+    have hr1 : (1:ℝ) < (r:ℝ) := by exact_mod_cast (show (1:ℕ) < r by omega)
+    have hn3 : (3:ℝ) ≤ (n:ℝ) := by exact_mod_cast (le_trans hr hnr)
+    have hLn_pos : 0 < Real.log (n:ℝ) := Real.log_pos (by linarith)
+    have hnN' : (n:ℝ) < (N:ℝ) := by exact_mod_cast hnN
+    have hle : Real.log (n:ℝ) ≤ Real.log (N:ℝ) := Real.log_le_log (by linarith) (le_of_lt hnN')
+    have hα : 0 ≤ (r:ℝ)/((r:ℝ)-1) := by
+      apply div_nonneg
+      · linarith
+      · linarith
+    have hpow : Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ Real.log (N:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) :=
+      Real.rpow_le_rpow (le_of_lt hLn_pos) hle hα
+    have hLα_pos : 0 < Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) := Real.rpow_pos_of_pos hLn_pos _
+    have hmain : (1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) := by
+      have h1 : (1/4:ℝ) * Real.log (n:ℝ) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ (Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4 := by nlinarith [hpow]
+      have h2 : (Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4 ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) := le_max_right _ _
+      linarith
+    rw [le_div_iff₀ hLα_pos]
+    exact hmain
+  have hweight_nonneg : ∀ x : OpenAIMath186Extension.Config n r, (0:ℝ) ≤ OpenAIMath186Extension.weight p x := by
+    intro x; simp only [OpenAIMath186Extension.weight]; apply Finset.prod_nonneg; intro e _
+    split_ifs with h
+    · exact le_of_lt hp
+    · exact le_of_lt (by linarith [hp1])
+  have hTI : (0:ℝ) ≤ OpenAIMath186Extension.totalInfluence p f := by
+    simp only [OpenAIMath186Extension.totalInfluence]; apply Finset.sum_nonneg; intro e _
+    simp only [OpenAIMath186Extension.edgeInfluence]; apply Finset.sum_nonneg; intro x _
+    split_ifs with h
+    · exact hweight_nonneg x
+    · exact le_refl 0
+  have hparse : OpenAIMath186Extension.variance p f ≤ (1/4) * OpenAIMath186Extension.totalInfluence p f :=
+    ProofSteps.pce3972e8_parseval_bound r hr N hN3 n hnr hnN p hp hp1 f hf
+  calc OpenAIMath186Extension.variance p f ≤ (1/4) * OpenAIMath186Extension.totalInfluence p f := hparse
+    _ ≤ max ((2:ℝ)*(r:ℝ) + (192*(r:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))) ((Real.log (N:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1))/4) / (Real.log (n:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1)) * OpenAIMath186Extension.totalInfluence p f := by
+        apply mul_le_mul_of_nonneg_right hratio hTI
+
+lemma ProofSteps.p9833123c_dirichlet (r : Nat) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) : (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f := by
   classical
-  have hm_pos_nat : 0 < m := lt_of_lt_of_le (Nat.succ_pos r) hm_ge
-  have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm_pos_nat
-  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (lt_of_lt_of_le hm_pos_nat hm_le)
-  have hblock := ProofSteps.block_restriction_estimate (n := n) (r := r) (p := p) hp hp1 f hf m hm_ge hm_le
-  rcases lt_or_ge L (1 : ℝ) with hLlt | hLge
-  have hsum0 : (∑ S : Finset (OpenAIMath186Extension.Edge n r) with 1 ≤ S.card ∧ (S.card : ℝ) ≤ L, (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2) = 0 := by
-    apply Finset.sum_eq_zero
+  have h := OAI.Problem313.BiasedFourier.boolean_dirichlet (ι := OpenAIMath186Extension.Edge n r) hp hp1 f
+  rw [h]
+  congr 1
+  rw [OpenAIMath186Extension.totalInfluence]
+  apply Finset.sum_congr rfl
+  intro e _
+  simp only [OpenAIMath186Extension.edgeInfluence, OAI.Problem313.Reindex.influence, OpenAIMath186Extension.weight, OAI.Problem313.Reindex.weight]
+  apply Finset.sum_congr (Finset.ext (fun x => by simp))
+  intro x _
+  have upd : ∀ (d1 d2 : DecidableEq (OpenAIMath186Extension.Edge n r)) (b : Bool),
+      @Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) d1 x e b
+        = @Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) d2 x e b := by
+    intro d1 d2 b
+    exact congrArg (fun d : DecidableEq (OpenAIMath186Extension.Edge n r) =>
+      @Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) d x e b) (Subsingleton.elim d1 d2)
+  rw [upd (fun a b => Classical.propDecidable (a = b)) (fun a b => Subtype.instDecidableEq a b) true,
+      upd (fun a b => Classical.propDecidable (a = b)) (fun a b => Subtype.instDecidableEq a b) false]
+
+lemma ProofSteps.p9833123c_tailtrunc (r : Nat) (n : Nat) (p : Real) (f : OpenAIMath186Extension.Config n r → Bool) (L : Real) (hL : 0 < L) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => L < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ L⁻¹ * (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) := by
+  classical
+  have hterm : ∀ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => L < (S.card : ℝ)),
+      OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2
+      ≤ L⁻¹ * ((S.card : ℝ) * OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2) := by
     intro S hS
     rw [Finset.mem_filter] at hS
-    have hS1 : 1 ≤ S.card := hS.2.1
-    have hSL : (S.card : ℝ) ≤ L := hS.2.2
-    have hS1r : (1 : ℝ) ≤ (S.card : ℝ) := by exact_mod_cast hS1
-    nlinarith
-  rw [hsum0]
-  have htot_nonneg : 0 ≤ OpenAIMath186Extension.totalInfluence p f := by
-    have hparse := ProofSteps.weighted_parseval_influence (n := n) (r := r) (p := p) hp hp1 f
-    have hleft_nonneg : 0 ≤ (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : ℝ) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2) := by
-      exact Finset.sum_nonneg (fun S hS => mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _))
-    have hpb_pos : 0 < p * (1 - p) := mul_pos hp (sub_pos.mpr hp1)
-    nlinarith
-  have hr_nonneg : (0 : ℝ) ≤ (r : ℝ) := Nat.cast_nonneg r
-  have hm_pow_nonneg : (0 : ℝ) ≤ (m : ℝ) ^ (-1 / 4 : ℝ) := by
-    exact Real.rpow_nonneg (le_of_lt hm_pos) _
-  have hprod_nonneg : (0 : ℝ) ≤ (2 : ℝ) * (r : ℝ) * (m : ℝ) ^ (-1 / 4 : ℝ) := by
-    exact mul_nonneg (mul_nonneg (by norm_num) hr_nonneg) hm_pow_nonneg
-  exact mul_nonneg hprod_nonneg htot_nonneg
-  have hk_nonneg : 0 ≤ k := by
-    rw [hk]
-    have hm_one_nat : 1 ≤ m := Nat.succ_le_of_lt hm_pos_nat
-    have hm_one : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm_one_nat
-    have hlog_nonneg : 0 ≤ Real.log (m : ℝ) := Real.log_nonneg hm_one
-    have hsqrt_nonneg : 0 ≤ Real.sqrt (p * (1 - p)) := Real.sqrt_nonneg _
-    have hprod_nonneg : 0 ≤ Real.sqrt (p * (1 - p)) * Real.log (m : ℝ) :=
-      mul_nonneg hsqrt_nonneg hlog_nonneg
-    exact div_nonneg hprod_nonneg (by norm_num)
-  rw [show (2 : ℝ) * (r : ℝ) * (m : ℝ) ^ (-1 / 4 : ℝ) * OpenAIMath186Extension.totalInfluence p f = (4 : ℝ) * (((r : ℝ) / 2) * (m : ℝ) ^ (-1 / 4 : ℝ) * OpenAIMath186Extension.totalInfluence p f) by ring]
-  refine OAI.Problem313.block_capture_mass_le
-      ((Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : ℝ) ≤ L))
-      (fun B : Finset (Fin n) => if B.card = m then (1 : ℝ) / (n.choose m : ℝ) else 0)
-      (fun S : Finset (OpenAIMath186Extension.Edge n r) => (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-      (fun B S => B.card = m ∧ 1 ≤ {e ∈ S | (↑e ∩ B).Nonempty}.card ∧ ({e ∈ S | (↑e ∩ B).Nonempty}.card : ℝ) ≤ k)
-      (m : ℝ) (n : ℝ) (((r : ℝ) / 2) * (m : ℝ) ^ (-1 / 4 : ℝ) * OpenAIMath186Extension.totalInfluence p f)
-      hm_pos hn_pos ?_ ?_ ?_ ?_
-  intro b; by_cases hb : b.card = m <;> simp [hb]
-  intro i; exact sq_nonneg _
-  intro i hi
-  rw [Finset.mem_filter] at hi
-  have hlower := ProofSteps.capture_support_probability_lower (S := i) hi.2 (by simpa using hcap) (by exact le_trans hr (le_trans (Nat.le_succ r) hm_ge)) hm_le hr hL hk_nonneg
-  calc
-    ↑m / ((2 : ℝ) * ↑n) ≤ ∑ b : Finset (Fin n), if b.card = m ∧ (1 : ℕ) ≤ {e ∈ i | (↑e ∩ b).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ b).Nonempty}.card : ℝ) ≤ k then (1 : ℝ) / ↑(n.choose m) else 0 := hlower
-    _ = ∑ b : Finset (Fin n), if b.card = m ∧ (1 : ℕ) ≤ {e ∈ i | (↑e ∩ b).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ b).Nonempty}.card : ℝ) ≤ k then (if b.card = m then (1 : ℝ) / ↑(n.choose m) else 0) else 0 := by
-      apply Finset.sum_congr rfl
-      intro b hb
-      by_cases hbcard : b.card = m <;> simp [hbcard]
-  have hblock_k := hblock
-  rw [← hk] at hblock_k
-  have hchoose_pos_nat : 0 < n.choose m := Nat.choose_pos hm_le
-  have hchoose_pos : 0 < (n.choose m : ℝ) := by exact_mod_cast hchoose_pos_nat
-  have hchoose_ne : (n.choose m : ℝ) ≠ 0 := ne_of_gt hchoose_pos
-  have hchoose_nonneg : 0 ≤ (1 / (n.choose m : ℝ)) := by positivity
-  have hrewrite :
-      (∑ b : Finset (Fin n),
-        (if b.card = m then (1 : ℝ) / (n.choose m : ℝ) else 0) *
-          ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-            if b.card = m ∧ 1 ≤ {e ∈ i | (↑e ∩ b).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ b).Nonempty}.card : ℝ) ≤ k then
-              (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-            else 0)
-        = (1 / (n.choose m : ℝ)) *
-            (∑ B : Finset (Fin n) with B.card = m,
-              ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-                if 1 ≤ {e ∈ i | (↑e ∩ B).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ B).Nonempty}.card : ℝ) ≤ k then
-                  (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-                else 0) := by
-    calc
-      (∑ b : Finset (Fin n),
-        (if b.card = m then (1 : ℝ) / (n.choose m : ℝ) else 0) *
-          ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-            if b.card = m ∧ 1 ≤ {e ∈ i | (↑e ∩ b).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ b).Nonempty}.card : ℝ) ≤ k then
-              (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-            else 0)
-        = ∑ b : Finset (Fin n),
-            if b.card = m then
-              ((1 : ℝ) / (n.choose m : ℝ)) *
-                ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-                  if 1 ≤ {e ∈ i | (↑e ∩ b).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ b).Nonempty}.card : ℝ) ≤ k then
-                    (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-                  else 0
-            else 0 := by
-        apply Finset.sum_congr rfl
-        intro b hb
-        by_cases hbm : b.card = m <;> simp [hbm]
-      _ = (1 / (n.choose m : ℝ)) *
-            (∑ B : Finset (Fin n) with B.card = m,
-              ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-                if 1 ≤ {e ∈ i | (↑e ∩ B).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ B).Nonempty}.card : ℝ) ≤ k then
-                  (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-                else 0) := by
-        rw [← Finset.sum_filter, Finset.mul_sum]
-  rw [hrewrite]
-  have hbound := mul_le_mul_of_nonneg_left hblock_k hchoose_nonneg
-  calc
-    (1 / ↑(n.choose m)) *
-        (∑ B : Finset (Fin n) with B.card = m,
-          ∑ i : Finset (OpenAIMath186Extension.Edge n r),
-            if 1 ≤ {e ∈ i | (↑e ∩ B).Nonempty}.card ∧ ({e ∈ i | (↑e ∩ B).Nonempty}.card : ℝ) ≤ k then
-              (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) i)^2
-            else 0)
-      ≤ (1 / ↑(n.choose m)) *
-          (↑(n.choose m) * (↑m ^ (-1 / 4 : ℝ) * (↑r * ↑m / ↑n * OpenAIMath186Extension.totalInfluence p f))) := hbound
-    _ = (2 : ℝ) * ↑m / ↑n * ((↑r : ℝ) / 2 * ↑m ^ (-1 / 4 : ℝ) * OpenAIMath186Extension.totalInfluence p f) := by
-      field_simp [hchoose_ne]
+    obtain ⟨_, hcard⟩ := hS
+    have hLpos : 0 < L⁻¹ := inv_pos.mpr hL
+    have hLm : (1:ℝ) ≤ L⁻¹ * (S.card : ℝ) := by
+      calc (1:ℝ) = L⁻¹ * L := (inv_mul_cancel₀ (ne_of_gt hL)).symm
+        _ ≤ L⁻¹ * (S.card : ℝ) := mul_le_mul_of_nonneg_left (le_of_lt hcard) (le_of_lt hLpos)
+    calc OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2
+        = 1 * OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2 := by ring
+      _ ≤ (L⁻¹ * (S.card : ℝ)) * OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2 := by
+          apply mul_le_mul_of_nonneg_right hLm (sq_nonneg _)
+      _ = L⁻¹ * ((S.card : ℝ) * OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S ^ 2) := by ring
+  rw [Finset.mul_sum]
+  refine le_trans (Finset.sum_le_sum hterm) ?_
+  apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+  intro S _ _
+  exact mul_nonneg (le_of_lt (inv_pos.mpr hL)) (mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _))
 
-lemma ProofSteps.completion_low_degree_scale {n r m : ℕ} {A I : ℝ}
-    (hr : 3 ≤ r)
-    (hm_ge : r + 1 ≤ m) (hm_le : m ≤ n)
-    (hfourth : ((m : ℝ) ^ (-1 / 4 : ℝ)) * (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1)) ≤ 1)
-    (hmass : A ≤ (2 * (r : ℝ) * (m : ℝ) ^ (-1 / 4 : ℝ)) * I)
-    (hI : 0 ≤ I) :
-    A ≤ (2 * (r : ℝ) / (Real.log (n : ℝ)).rpow ((r : ℝ) / ((r : ℝ) - 1))) * I
- := by
-  have hscale := ProofSteps.completion_low_degree_factor (n := n) (r := r) (m := m) hr hm_ge hm_le hfourth
-  exact le_trans hmass (mul_le_mul_of_nonneg_right hscale hI)
+lemma ProofSteps.p9833123c_bias (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) : p * (1 - p) / ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) ≤ (192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) := by
+  have hr3 : (3:ℝ) ≤ (r:ℝ) := by exact_mod_cast hr
+  have hrgt1 : (1:ℝ) < (r:ℝ) := by linarith
+  have hm4 : (4:ℕ) ≤ n.sqrt := by omega
+  have hmR : (1:ℝ) < ((n.sqrt : ℕ) : ℝ) := by exact_mod_cast (show (1:ℕ) < n.sqrt by omega)
+  have hlogm_pos : (0:ℝ) < Real.log ((n.sqrt : ℕ) : ℝ) := Real.log_pos hmR
+  have hnsq : n.sqrt * n.sqrt ≤ n := Nat.sqrt_le n
+  have hn16 : (16:ℕ) ≤ n := by nlinarith
+  have hnR : (1:ℝ) < (n:ℝ) := by exact_mod_cast (show (1:ℕ) < n by omega)
+  have hlogn_pos : (0:ℝ) < Real.log (n:ℝ) := Real.log_pos hnR
+  have hppos : (0:ℝ) < p*(1-p) := mul_pos hp (by linarith)
+  have hσpos : (0:ℝ) < Real.sqrt (p*(1-p)) := Real.sqrt_pos.mpr hppos
+  have hσnonneg : (0:ℝ) ≤ Real.sqrt (p*(1-p)) := le_of_lt hσpos
+  have hσsq : Real.sqrt (p*(1-p))^2 = p*(1-p) := by rw [Real.sq_sqrt (le_of_lt hppos)]
+  have hσle1 : Real.sqrt (p*(1-p)) ≤ 1 := by rw [Real.sqrt_le_one]; nlinarith [hp, hp1, sq_nonneg p]
+  have hrm1 : (0:ℝ) < (r:ℝ) - 1 := by linarith
+  have hαpos : (0:ℝ) < (r:ℝ)/((r:ℝ)-1) := div_pos (by linarith) hrm1
+  have hαle2 : (r:ℝ)/((r:ℝ)-1) ≤ 2 := by rw [div_le_iff₀ hrm1]; linarith
+  have h2α : (0:ℝ) ≤ 2 - (r:ℝ)/((r:ℝ)-1) := by linarith
+  have hc_pos : (0:ℝ) < 64 * (r:ℝ) := by positivity
+  have h192 : (192:ℝ) * (r:ℝ) = 3 * (64 * (r:ℝ)) := by ring
+  have hσ2α : Real.sqrt (p*(1-p)) ^ (2 - (r:ℝ)/((r:ℝ)-1)) ≤ 1 := Real.rpow_le_one hσnonneg hσle1 h2α
+  have hlogle : Real.log (n:ℝ) ≤ 3 * Real.log ((n.sqrt:ℕ):ℝ) := by linarith [h2]
+  have hlogpow : (Real.log (n:ℝ))^((r:ℝ)/((r:ℝ)-1)) ≤ (3:ℝ)^((r:ℝ)/((r:ℝ)-1)) * (Real.log ((n.sqrt:ℕ):ℝ))^((r:ℝ)/((r:ℝ)-1)) := by
+    have h3p : (0:ℝ) ≤ (3:ℝ) := by norm_num
+    have hmul : (3 * Real.log ((n.sqrt:ℕ):ℝ))^((r:ℝ)/((r:ℝ)-1)) = (3:ℝ)^((r:ℝ)/((r:ℝ)-1)) * (Real.log ((n.sqrt:ℕ):ℝ))^((r:ℝ)/((r:ℝ)-1)) := Real.mul_rpow h3p (le_of_lt hlogm_pos)
+    rw [← hmul]
+    exact Real.rpow_le_rpow (le_of_lt hlogn_pos) hlogle (le_of_lt hαpos)
+  set σ : ℝ := Real.sqrt (p*(1-p)) with hσdef
+  set Lm : ℝ := Real.log ((Nat.sqrt n : ℕ) : ℝ) with hLmdef
+  set Ln : ℝ := Real.log (n:ℝ) with hLndef
+  set α : ℝ := (r:ℝ)/((r:ℝ)-1) with hαdef
+  have hpσ : p*(1-p) = σ^(2:ℝ) := hσsq.symm.trans (Real.rpow_natCast σ 2).symm
+  have hσ2r : σ^(2:ℝ) = σ^α * σ^(2-α) := by
+    rw [← Real.rpow_add hσpos]
+    rw [show α + (2 - α) = (2:ℝ) from by ring]
+  have hσsq_le : p*(1-p) ≤ σ^α := by
+    rw [hpσ]
+    calc σ^(2:ℝ) = σ^α * σ^(2-α) := hσ2r
+      _ ≤ σ^α * 1 := mul_le_mul_of_nonneg_left hσ2α (le_of_lt (Real.rpow_pos_of_pos hσpos α))
+      _ = σ^α := mul_one _
+  have hspos : (0:ℝ) < σ^α := Real.rpow_pos_of_pos hσpos α
+  have hbase : (0:ℝ) < σ*Lm/((64:ℝ)*r) := div_pos (mul_pos hσpos hlogm_pos) hc_pos
+  have hDpos : (0:ℝ) < (σ*Lm/((64:ℝ)*r))^α := Real.rpow_pos_of_pos hbase α
+  have h3m : (1:ℝ) ≤ (3*Lm)/Ln := by
+    rw [le_div_iff₀ hlogn_pos]
+    linarith [hlogle]
+  have hbase_le : σ ≤ ((3*Lm)/Ln)*σ := by
+    have h := mul_le_mul_of_nonneg_right h3m (le_of_lt hσpos)
+    simpa using h
+  have hkey : σ^α ≤ (((3*Lm)/Ln)*σ)^α := Real.rpow_le_rpow hσnonneg hbase_le (le_of_lt hαpos)
+  have hcαpos : (0:ℝ) < ((64:ℝ)*r)^α := Real.rpow_pos_of_pos hc_pos α
+  have hLmαpos : (0:ℝ) < Lm^α := Real.rpow_pos_of_pos hlogm_pos α
+  have hLnαpos : (0:ℝ) < Ln^α := Real.rpow_pos_of_pos hlogn_pos α
+  have hden : (σ*Lm/((64:ℝ)*r))^α = σ^α * Lm^α / ((64:ℝ)*r)^α := by
+    rw [Real.div_rpow (mul_nonneg hσnonneg (le_of_lt hlogm_pos)) (le_of_lt hc_pos)]
+    rw [Real.mul_rpow hσnonneg (le_of_lt hlogm_pos)]
+  have hstep1 : p*(1-p)/(σ*Lm/((64:ℝ)*r))^α ≤ σ^α/(σ*Lm/((64:ℝ)*r))^α := div_le_div_of_nonneg_right hσsq_le (le_of_lt hDpos)
+  have hstep2 : σ^α/((σ*Lm/((64:ℝ)*r))^α) = ((64:ℝ)*r)^α / Lm^α := by
+    rw [hden]
+    have h1 : σ^α ≠ 0 := ne_of_gt hspos
+    have h2' : Lm^α ≠ 0 := ne_of_gt hLmαpos
+    have h3' : ((64:ℝ)*r)^α ≠ 0 := ne_of_gt hcαpos
+    field_simp
+  have h192pow : ((192:ℝ)*r)^α = (3:ℝ)^α * ((64:ℝ)*r)^α := by
+    rw [h192]
+    exact Real.mul_rpow (by norm_num) (le_of_lt hc_pos)
+  have hcross : ((64:ℝ)*r)^α * Ln^α ≤ ((192:ℝ)*r)^α * Lm^α := by
+    calc ((64:ℝ)*r)^α * Ln^α ≤ ((64:ℝ)*r)^α * ((3:ℝ)^α * Lm^α) :=
+          mul_le_mul_of_nonneg_left hlogpow (le_of_lt hcαpos)
+      _ = (3:ℝ)^α * ((64:ℝ)*r)^α * Lm^α := by ring
+      _ = ((192:ℝ)*r)^α * Lm^α := by rw [← h192pow]
+  have hdiv : ((64:ℝ)*r)^α / Lm^α ≤ ((192:ℝ)*r)^α / Ln^α := by
+    rw [le_div_iff₀ hLnαpos]
+    rw [div_mul_eq_mul_div, div_le_iff₀ hLmαpos]
+    exact hcross
+  have hstep2s : σ^α/(σ*Lm/((64:ℝ)*r))^α ≤ ((192:ℝ)*r)^α / Ln^α := by
+    rw [hstep2]
+    exact hdiv
+  exact hstep1.trans hstep2s
 
-lemma ProofSteps.completion_high_degree_terms {α : Type} [Fintype α] {L : ℝ}
-    (a b : α → ℝ) (hL : 0 < L)
-    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) :
-    L * (∑ i ∈ (Finset.univ : Finset α).filter (fun i => L < a i), b i) ≤
-      ∑ i : α, a i * b i
- := by
-  calc
-  L * (∑ i ∈ (Finset.univ : Finset α).filter (fun i => L < a i), b i) = ∑ i ∈ (Finset.univ : Finset α).filter (fun i => L < a i), L * b i := by
-    exact (Finset.mul_sum ((Finset.univ : Finset α).filter (fun i => L < a i)) b L)
-  _ ≤ ∑ i ∈ (Finset.univ : Finset α).filter (fun i => L < a i), a i * b i := by
+lemma ProofSteps.p9833123c_Lpos (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n) : 0 < (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) := by
+  have hm1 : (1:ℝ) < ((n.sqrt : ℕ) : ℝ) := by
+    have h2 : (1:ℕ) < n.sqrt := by omega
+    exact_mod_cast h2
+  have hlog : 0 < Real.log ((n.sqrt : ℕ) : ℝ) := Real.log_pos hm1
+  have hp' : (0:ℝ) < 1 - p := by linarith
+  have hsq : 0 < Real.sqrt (p * (1 - p)) := Real.sqrt_pos.mpr (mul_pos hp hp')
+  have hr0 : (0:ℝ) < (r:ℝ) := by exact_mod_cast (by omega : 0 < r)
+  have hden : (0:ℝ) < 64 * (r:ℝ) := by linarith
+  have hbase : 0 < Real.sqrt (p * (1 - p)) * Real.log ((n.sqrt : ℕ) : ℝ) / (64 * (r:ℝ)) :=
+    div_pos (mul_pos hsq hlog) hden
+  exact Real.rpow_pos_of_pos hbase _
+
+lemma ProofSteps.p9833123c_ti_nonneg (r : Nat) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) : 0 ≤ OpenAIMath186Extension.totalInfluence p f := by
+  classical
+  rw [OpenAIMath186Extension.totalInfluence]
+  refine Finset.sum_nonneg (fun e _ => ?_)
+  rw [OpenAIMath186Extension.edgeInfluence]
+  refine Finset.sum_nonneg (fun x _ => ?_)
+  split_ifs with h
+  · rw [OpenAIMath186Extension.weight]
+    refine Finset.prod_nonneg (fun i _ => ?_)
+    split_ifs with hx
+    · exact le_of_lt hp
+    · exact le_of_lt (sub_pos.mpr hp1)
+  · exact le_refl 0
+
+lemma ProofSteps.lc_tail (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child0 : Prop := (∀ (r : Nat) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child1 : Prop := (∀ (r : Nat) (n : Nat) (p : Real) (f : OpenAIMath186Extension.Config n r → Bool) (L : Real) (hL : 0 < L), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => L < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ L⁻¹ * (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2));
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)), p * (1 - p) / ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) ≤ (192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)));
+    let __assembly_child3 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n), 0 < (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)));
+    let __assembly_child4 : Prop := (∀ (r : Nat) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool), 0 ≤ OpenAIMath186Extension.totalInfluence p f);
+    ∀ (h_p9833123c_dirichlet : __assembly_child0),
+    ∀ (h_p9833123c_tailtrunc : __assembly_child1),
+    ∀ (h_p9833123c_bias : __assembly_child2),
+    ∀ (h_p9833123c_Lpos : __assembly_child3),
+    ∀ (h_p9833123c_ti_nonneg : __assembly_child4),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro __assembly_child3
+      intro __assembly_child4
+      intro h_p9833123c_dirichlet h_p9833123c_tailtrunc h_p9833123c_bias h_p9833123c_Lpos h_p9833123c_ti_nonneg
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2 __assembly_child3 __assembly_child4
+      exact (by
+        intro r hr n p hp hp1 f _hf h1 h2
+        set Lc : Real := (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) with hLc
+        have hLpos := h_p9833123c_Lpos r hr n p hp hp1 h1
+        have hdir := h_p9833123c_dirichlet r n p hp hp1 f
+        have hti := h_p9833123c_ti_nonneg r n p hp hp1 f
+        have hbias := h_p9833123c_bias r hr n p hp hp1 h1 h2
+        have htail := h_p9833123c_tailtrunc r n p f Lc hLpos
+        rw [hdir] at htail
+        refine le_trans htail ?_
+        have hLHS : Lc⁻¹ * (p * (1 - p) * OpenAIMath186Extension.totalInfluence p f) = (p * (1 - p) / Lc) * OpenAIMath186Extension.totalInfluence p f := by
+          rw [div_eq_mul_inv]
+          ring
+        rw [hLHS]
+        exact mul_le_mul_of_nonneg_right hbias hti
+      )) (@ProofSteps.p9833123c_dirichlet) (@ProofSteps.p9833123c_tailtrunc) (@ProofSteps.p9833123c_bias) (@ProofSteps.p9833123c_Lpos) (@ProofSteps.p9833123c_ti_nonneg)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.p5859bc5d_variance_split (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) := by
+  have hw : ∀ x : OpenAIMath186Extension.Config n r, OpenAIMath186Extension.weight p x = OAI.Problem313.BiasedFourier.weight p x := by
+    intro x
+    simp [OpenAIMath186Extension.weight, OAI.Problem313.BiasedFourier.weight, OAI.Problem313.BiasedFourier.scalarWeight]
+  have hmean : OpenAIMath186Extension.mean p f = OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) ∅ := by
+    simp only [OpenAIMath186Extension.mean, OAI.Problem313.BiasedFourier.coeff_empty]
+    exact Finset.sum_congr (by ext x; simp) (fun x _ => by rw [hw x])
+  have hvar : OpenAIMath186Extension.variance p f = ∑ x, OAI.Problem313.BiasedFourier.weight p x * (OAI.Problem313.boolReal (f x) - OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) ∅) ^ 2 := by
+    simp only [OpenAIMath186Extension.variance, hmean]
+    exact Finset.sum_congr (by ext x; simp) (fun x _ => by rw [hw x])
+  rw [hvar]
+  have hparse := (OAI.Problem313.BiasedFourier.parseval hp hp1 (fun x => OAI.Problem313.boolReal (f x))).symm
+  set g : OpenAIMath186Extension.Config n r → ℝ := fun x => OAI.Problem313.boolReal (f x) with hg
+  have hNE := OAI.Problem313.BiasedFourier.variance_eq_nonempty (ι := OpenAIMath186Extension.Edge n r) (p := p) hp hp1 g
+  simp only [hg] at hNE ⊢
+  have hsumI : ∀ (I J : Fintype (OpenAIMath186Extension.Config n r)) (F : OpenAIMath186Extension.Config n r → ℝ),
+      (@Finset.univ (OpenAIMath186Extension.Config n r) I).sum F =
+        (@Finset.univ (OpenAIMath186Extension.Config n r) J).sum F := by
+    intro I J F
+    exact Finset.sum_congr (Finset.ext (fun x => by simp)) (fun x _ => rfl)
+  have hL : (0:ℝ) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : ℝ) / (64 * (r : ℝ))) ^ ((r : ℝ) / ((r : ℝ) - 1)) := by
+    apply Real.rpow_nonneg
+    apply div_nonneg
+    · apply mul_nonneg (Real.sqrt_nonneg _)
+      have h4 : (4:ℝ) ≤ (Nat.sqrt n : ℝ) := by exact_mod_cast (by omega : 4 ≤ Nat.sqrt n)
+      exact Real.log_nonneg (by linarith)
+    · positivity
+  refine (hsumI _ _ _).trans (hNE.trans ?_)
+  have U : Finset (Finset (OpenAIMath186Extension.Edge n r)) := Finset.univ
+  set E : ℝ := (Real.sqrt (p * ((1 : ℝ) - p)) * Real.log (Nat.sqrt n : ℝ) / ((64 : ℝ) * (r : ℝ))) ^ ((r : ℝ) / ((r : ℝ) - (1 : ℝ))) with hE
+  have hL' : (0:ℝ) ≤ E := hL
+  have e1 : (Finset.univ.erase (∅ : Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (S.card : ℝ) ≤ E)
+      = (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : ℝ) ≤ E) := by
+    ext S
+    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, true_and, and_true, and_assoc]
+    constructor
+    · rintro ⟨hne, hle⟩
+      exact ⟨Nat.one_le_iff_ne_zero.mpr (fun h => hne (Finset.card_eq_zero.mp h)), hle⟩
+    · rintro ⟨h1', hle⟩
+      refine ⟨?_, hle⟩
+      intro h0
+      rw [h0] at h1'
+      simp only [Finset.card_empty] at h1'
+      omega
+  have e2 : (Finset.univ.erase (∅ : Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => ¬ (S.card : ℝ) ≤ E)
+      = (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => E < (S.card : ℝ)) := by
+    ext S
+    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, true_and, and_true, not_le]
+    constructor
+    · rintro ⟨-, h⟩
+      exact h
+    · intro h
+      refine ⟨?_, h⟩
+      intro h0
+      rw [h0] at h
+      simp only [Finset.card_empty, Nat.cast_zero] at h
+      linarith
+  rw [← e1, ← e2]
+  conv_rhs => rw [Finset.sum_filter_add_sum_filter_not (s := (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).erase (∅ : Finset (OpenAIMath186Extension.Edge n r))) (p := fun S : Finset (OpenAIMath186Extension.Edge n r) => (S.card : ℝ) ≤ E)]
+  exact Finset.sum_congr (Finset.ext (fun S => by simp)) (fun _ _ => rfl)
+
+lemma ProofSteps.p5859bc5d_dirichlet (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f := by
+  have hb := OAI.Problem313.BiasedFourier.boolean_dirichlet (ι := OpenAIMath186Extension.Edge n r) hp hp1 f
+  rw [hb]
+  congr 1
+  simp only [OpenAIMath186Extension.totalInfluence]
+  refine Finset.sum_congr rfl (fun e _ => ?_)
+  simp only [OAI.Problem313.Reindex.influence, OpenAIMath186Extension.edgeInfluence]
+  refine Finset.sum_congr (by apply Finset.ext; intro x; simp) (fun x _ => ?_)
+  have hw : OAI.Problem313.Reindex.weight p x = OpenAIMath186Extension.weight p x := by
+    simp only [OAI.Problem313.Reindex.weight, OpenAIMath186Extension.weight]
+  rw [hw]
+  have hupd : ∀ (b : Bool), @Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) (fun a b => Classical.propDecidable (a = b)) x e b = @Function.update (OpenAIMath186Extension.Edge n r) (fun _ => Bool) (Subtype.instDecidableEq) x e b := by
+    intro b
+    funext z
+    simp only [Function.update_apply]
+    by_cases hz : z = e <;> simp [hz]
+  rw [hupd true]
+  rw [hupd false]
+
+lemma ProofSteps.p5859bc5d_nonneg (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f := by
+  unfold OpenAIMath186Extension.totalInfluence OpenAIMath186Extension.edgeInfluence OpenAIMath186Extension.weight
+  apply Finset.sum_nonneg
+  intro e _
+  apply Finset.sum_nonneg
+  intro x _
+  split_ifs with h
+  · apply Finset.prod_nonneg
+    intro e _
+    split_ifs with he
+    · exact le_of_lt hp
+    · exact le_of_lt (sub_pos.mpr hp1)
+  · exact le_refl 0
+
+lemma ProofSteps.p5859bc5d_logpos (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) := by
+  have h4 : 4 ≤ Nat.sqrt n := le_trans (by omega) h1
+  have h16 : 16 ≤ n := by
+    have := Nat.le_sqrt.mp h4
+    omega
+  have hlog : 0 < Real.log (n : ℝ) := Real.log_pos (by exact_mod_cast (by omega : 1 < n))
+  exact Real.rpow_pos_of_pos hlog _
+
+lemma ProofSteps.lc_fourier (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1))) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child3 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)));
+    ∀ (h_var : __assembly_child0),
+    ∀ (h_dir : __assembly_child1),
+    ∀ (h_nn : __assembly_child2),
+    ∀ (h_log : __assembly_child3),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro __assembly_child3
+      intro h_var h_dir h_nn h_log
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2 __assembly_child3
+      exact (by
+        intro r hr n p hp hp1 f hf h1
+        refine ⟨h_var r hr n p hp hp1 f hf h1, h_dir r hr n p hp hp1 f hf h1, h_nn r hr n p hp hp1 f hf h1, h_log r hr n p hp hp1 f hf h1⟩
+      )) (@ProofSteps.p5859bc5d_variance_split) (@ProofSteps.p5859bc5d_dirichlet) (@ProofSteps.p5859bc5d_nonneg) (@ProofSteps.p5859bc5d_logpos)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.lc_low_capture_cond (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2) : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2 := by
+  have hr3 : (3:ℝ) ≤ (r:ℝ) := by exact_mod_cast hr
+  have hm4n : 4 ≤ Nat.sqrt n := by omega
+  have hn4n : 4 ≤ n := le_trans hm4n (Nat.sqrt_le_self n)
+  have hn4 : (4:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn4n
+  have hNpos : (0:ℝ) < (n:ℝ) := by linarith
+  have hN1 : (0:ℝ) < (n:ℝ) - 1 := by linarith
+  have hsqrtN_sq : (Real.sqrt (n:ℝ))^2 = (n:ℝ) := Real.sq_sqrt (le_of_lt hNpos)
+  have hsqrtpos : (0:ℝ) < Real.sqrt (n:ℝ) := Real.sqrt_pos.mpr hNpos
+  have hsqrtge1 : (1:ℝ) ≤ Real.sqrt (n:ℝ) := by nlinarith [hsqrtN_sq, hn4, hsqrtpos]
+  have hmle : (Nat.sqrt n : ℝ) ≤ Real.sqrt (n:ℝ) := Real.nat_sqrt_le_real_sqrt
+  have hmul : ((Nat.sqrt n : ℝ) - 1) * Real.sqrt (n:ℝ) ≤ (Real.sqrt (n:ℝ) - 1) * Real.sqrt (n:ℝ) := by
+    apply mul_le_mul_of_nonneg_right _ (le_of_lt hsqrtpos)
+    linarith [hmle]
+  have hratio : ((Nat.sqrt n : ℝ) - 1) / ((n:ℝ) - 1) ≤ (n:ℝ) ^ (-(1/2:ℝ)) := by
+    have key : ((Nat.sqrt n : ℝ) - 1) / ((n:ℝ) - 1) ≤ 1 / Real.sqrt (n:ℝ) := by
+      rw [div_le_div_iff₀ hN1 hsqrtpos]
+      nlinarith [hmul, hsqrtN_sq, hsqrtge1]
+    have hid : (n:ℝ) ^ (-(1/2:ℝ)) = 1 / Real.sqrt (n:ℝ) := by
+      rw [Real.rpow_neg (le_of_lt hNpos), ← Real.sqrt_eq_rpow, inv_eq_one_div]
+    rw [hid]; exact key
+  have hlogm_nonneg : (0:ℝ) ≤ Real.log ((Nat.sqrt n : ℕ):ℝ) := by
+    apply le_of_lt
+    apply Real.log_pos
+    exact_mod_cast (show (1:ℕ) < Nat.sqrt n by omega)
+  have hlogm_le : Real.log ((Nat.sqrt n : ℕ):ℝ) ≤ Real.log (n:ℝ) := by
+    apply Real.log_le_log
+    · exact_mod_cast (show (0:ℕ) < Nat.sqrt n by omega)
+    · exact_mod_cast Nat.sqrt_le_self n
+  have hσle1 : Real.sqrt (p*(1-p)) ≤ 1 := by
+    rw [Real.sqrt_le_one]
+    nlinarith [hp, hp1]
+  have h64rge1 : (1:ℝ) ≤ 64 * (r:ℝ) := by nlinarith [hr3]
+  have h64rpos : (0:ℝ) < 64 * (r:ℝ) := by linarith
+  have hLnn : (0:ℝ) ≤ Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ)) := by
+    apply div_nonneg
+    · exact mul_nonneg (Real.sqrt_nonneg _) hlogm_nonneg
+    · exact le_of_lt h64rpos
+  have hnum : Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) ≤ Real.log ((Nat.sqrt n : ℕ):ℝ) := by
+    have h := mul_le_mul_of_nonneg_right hσle1 hlogm_nonneg
+    simpa using h
+  have hstep1 : Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ)) ≤ Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ)) := by
+    rw [div_le_div_iff₀ h64rpos h64rpos]
+    nlinarith [hnum, h64rpos]
+  have hstep2 : Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ)) ≤ Real.log ((Nat.sqrt n : ℕ):ℝ) :=
+    div_le_self hlogm_nonneg h64rge1
+  have hLle : Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ)) ≤ Real.log (n:ℝ) :=
+    le_trans (le_trans hstep1 hstep2) hlogm_le
+  have hαnn : (0:ℝ) ≤ (r:ℝ) / ((r:ℝ) - 1) := by
+    apply div_nonneg (by positivity) (by linarith)
+  have hpow_le : (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) ≤ (Real.log (n:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1)) :=
+    Real.rpow_le_rpow hLnn hLle hαnn
+  have hB : (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) * (n:ℝ)^(-(1/2:ℝ)) ≤ 1/2 := by
+    have hstep : (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) * (n:ℝ)^(-(1/2:ℝ)) ≤ (r:ℝ) * (Real.log (n:ℝ)) ^ ((r:ℝ)/((r:ℝ)-1)) * (n:ℝ)^(-(1/2:ℝ)) := by
+      apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg (le_of_lt hNpos) _)
+      apply mul_le_mul_of_nonneg_left hpow_le (by positivity)
+    exact le_trans hstep h3
+  have hcoef : (0:ℝ) ≤ (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) := by
+    apply mul_nonneg (by positivity)
+    exact Real.rpow_nonneg hLnn _
+  calc (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) * (((Nat.sqrt n : ℕ):ℝ) - 1) / ((n:ℝ) - 1)
+      = (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) * ((((Nat.sqrt n : ℕ):ℝ) - 1) / ((n:ℝ) - 1)) := by rw [mul_div_assoc]
+    _ ≤ (r:ℝ) * (Real.sqrt (p*(1-p)) * Real.log ((Nat.sqrt n : ℕ):ℝ) / (64*(r:ℝ))) ^ ((r:ℝ)/((r:ℝ)-1)) * ((n:ℝ)^(-(1/2:ℝ))) := mul_le_mul_of_nonneg_left hratio hcoef
+    _ ≤ 1/2 := hB
+
+lemma ProofSteps.lc_low_final_glue (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1) : 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f ≤ 2 * (r : Real) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f := by
+  have hI : (0 : ℝ) ≤ OpenAIMath186Extension.totalInfluence p f := ProofSteps.p9833123c_ti_nonneg r n p hp hp1 f
+  have hlpos : (0 : ℝ) < Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)) := ProofSteps.p5859bc5d_logpos r hr n p hp hp1 f hf h1
+  have hr0 : (0 : ℝ) ≤ (r : ℝ) := by exact_mod_cast (Nat.zero_le r)
+  have hcoef : (↑n.sqrt : ℝ) ^ (-(1 / 4 : ℝ)) ≤ (Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)))⁻¹ := by
+    have hb : (0 : ℝ) ≤ (Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)))⁻¹ := le_of_lt (inv_pos.mpr hlpos)
+    calc (↑n.sqrt : ℝ) ^ (-(1 / 4 : ℝ))
+        = (↑n.sqrt : ℝ) ^ (-(1 / 4 : ℝ)) * Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)) * (Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)))⁻¹ := by
+            rw [mul_assoc, mul_inv_cancel₀ (ne_of_gt hlpos), mul_one]
+      _ ≤ 1 * (Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)))⁻¹ := mul_le_mul_of_nonneg_right h4 hb
+      _ = (Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)))⁻¹ := one_mul _
+  have hcoef2 : (2 : ℝ) * (r : ℝ) * (↑n.sqrt : ℝ) ^ (-(1 / 4 : ℝ)) ≤ (2 : ℝ) * (r : ℝ) / Real.log (n : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)) := by
+    rw [div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_left hcoef (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hr0)
+  exact mul_le_mul_of_nonneg_right hcoef2 hI
+
+lemma ProofSteps.lc_cm_incidence (r : Nat) (hr : 3 ≤ r) (n : Nat) (e : OpenAIMath186Extension.Edge n r) : (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if (e.1 ∩ (B.1)).Nonempty then (1 : Real) else 0) ≤ ((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) := by
+  obtain ⟨ef, hfcard⟩ := e
+  set m := Nat.sqrt n with hm
+  have hrn : r ≤ n := by
+    rw [← hfcard]
+    calc ef.card ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_le_univ ef
+      _ = n := by simp
+  have hn3 : 3 ≤ n := le_trans hr hrn
+  have hn0 : 0 < n := lt_of_lt_of_le (by norm_num) hn3
+  have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hn0)
+  have h1m : 1 ≤ m := by
+    rw [hm]
+    exact Nat.succ_le_of_lt (Nat.sqrt_pos.mpr hn0)
+  have hmn : m ≤ n := by rw [hm]; exact Nat.sqrt_le_self n
+  simp only [Subtype.coe_mk]
+  have hsub : ∀ x : Finset (Fin n), x ∈ ((Finset.univ : Finset (Fin n)).powersetCard m) ↔ x.card = m := by
+    intro x; rw [Finset.mem_powersetCard]; simp
+  rw [← Finset.sum_subtype (s := (Finset.univ : Finset (Fin n)).powersetCard m) (h := hsub) (f := fun B => if (ef ∩ B).Nonempty then (1:ℝ) else 0)]
+  have hpt : ∀ a ∈ Finset.powersetCard m (Finset.univ : Finset (Fin n)),
+      (if (ef ∩ a).Nonempty then (1:ℝ) else 0) ≤ ∑ v ∈ ef, if v ∈ a then (1:ℝ) else 0 := by
+    intro a ha
+    by_cases hne : (ef ∩ a).Nonempty
+    · rw [if_pos hne]
+      obtain ⟨v, hv⟩ := hne
+      rw [Finset.mem_inter] at hv
+      have h0 : ∀ i ∈ ef, (0:ℝ) ≤ (if i ∈ a then (1:ℝ) else 0) := by
+        intro i hi; split <;> norm_num
+      have hle := Finset.single_le_sum (f := fun v : Fin n => if v ∈ a then (1:ℝ) else 0) h0 hv.1
+      rwa [if_pos hv.2] at hle
+    · rw [if_neg hne]
+      exact Finset.sum_nonneg (fun v hv => by split <;> norm_num)
+  have hcn : ∀ v ∈ ef, (∑ a ∈ Finset.powersetCard m (Finset.univ : Finset (Fin n)), if v ∈ a then (1:ℝ) else 0) = ↑(Nat.choose (n - 1) (m - 1)) := by
+    intro v hv
+    rw [Finset.sum_boole]
+    have hcf : ({v} : Finset (Fin n)) ⊆ (Finset.univ : Finset (Fin n)) := by simp
+    have hlem : ({v} : Finset (Fin n)).card ≤ m := by simp [h1m]
+    have hcard := Finset.card_filter_powersetCard_subset ({v} : Finset (Fin n)) (Finset.univ : Finset (Fin n)) m hcf hlem
+    simp only [Finset.singleton_subset_iff, Finset.card_univ, Fintype.card_fin, Finset.card_singleton] at hcard
+    rw [hcard]
+  refine le_trans (Finset.sum_le_sum hpt) ?_
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun v hv => hcn v hv), Finset.sum_const, nsmul_eq_mul, hfcard]
+  have hnat : Nat.choose n m * m = n * Nat.choose (n - 1) (m - 1) := by
+    have h := Nat.choose_mul (n := n) (k := m) (s := 1) h1m
+    rwa [Nat.choose_one_right, Nat.choose_one_right] at h
+  have h1 : (m : ℝ) * ((Nat.choose n m : ℕ) : ℝ) = (n : ℝ) * ((Nat.choose (n - 1) (m - 1) : ℕ) : ℝ) := by
+    rw [mul_comm (m : ℝ) ((Nat.choose n m : ℕ) : ℝ)]
+    exact_mod_cast hnat
+  have hA : ((Nat.choose (n - 1) (m - 1) : ℕ) : ℝ) = (m : ℝ) * ((Nat.choose n m : ℕ) : ℝ) / (n : ℝ) := by
+    rw [eq_div_iff hnR, mul_comm ((Nat.choose (n - 1) (m - 1) : ℕ) : ℝ) (n : ℝ), ← h1]
+  rw [hA]
+  exact le_of_eq (by ring)
+
+lemma ProofSteps.lc_cm_normalize (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) : (0 ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) ∧ (0 < ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real)) ∧ (∀ e : OpenAIMath186Extension.Edge n r, 0 ≤ OpenAIMath186Extension.edgeInfluence p f e) ∧ (((((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) * (((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real))) / (((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real)) = 2 * (r : Real) * ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) := by
+  have h4m : 4 ≤ Nat.sqrt n := by omega
+  have hm_pos : (0:ℝ) < (Nat.sqrt n : ℝ) := by
+    have hpos : (0:ℕ) < Nat.sqrt n := by omega
+    exact_mod_cast hpos
+  have hn4 : 4 ≤ n := le_trans h4m (Nat.sqrt_le_self n)
+  have hn_pos : (0:ℝ) < (n : ℝ) := by
+    have hpos : (0:ℕ) < n := by omega
+    exact_mod_cast hpos
+  have hmle : Nat.sqrt n ≤ n := Nat.sqrt_le_self n
+  have hC_pos : (0:ℝ) < ((n.choose (Nat.sqrt n) : ℕ) : ℝ) := by
+    have hpos : 0 < n.choose (Nat.sqrt n) := Nat.choose_pos hmle
+    exact_mod_cast hpos
+  have hweight : ∀ x : OpenAIMath186Extension.Config n r, (0:ℝ) ≤ OpenAIMath186Extension.weight p x := by
+    intro x
+    unfold OpenAIMath186Extension.weight
+    apply Finset.prod_nonneg
+    intro e he
+    split_ifs with hx <;> linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact Real.rpow_nonneg (le_of_lt hm_pos) _
+  · exact mul_pos (div_pos hm_pos (by linarith)) hC_pos
+  · intro e
+    unfold OpenAIMath186Extension.edgeInfluence
+    apply Finset.sum_nonneg
+    intro x hx
+    split_ifs with hcond
+    · exact hweight x
+    · exact le_refl 0
+  · have hden : ((Nat.sqrt n : ℝ) / (2 * (n : ℝ)) * (n.choose (Nat.sqrt n) : ℝ)) ≠ 0 :=
+      ne_of_gt (mul_pos (div_pos hm_pos (by linarith)) hC_pos)
+    have hnne : (n : ℝ) ≠ 0 := ne_of_gt hn_pos
+    have hmne : (Nat.sqrt n : ℝ) ≠ 0 := ne_of_gt hm_pos
+    have hCne : ((n.choose (Nat.sqrt n) : ℝ)) ≠ 0 := ne_of_gt hC_pos
+    field_simp
+
+lemma ProofSteps.p69e2f462_setup (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) : 2 ≤ Nat.sqrt n ∧ 2 ≤ n ∧ Nat.sqrt n ≤ n ∧ (0 : Real) < (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) := by
+  have hLpos : 0 < (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : ℝ) / (64 * (r : ℝ))) ^ ((r : ℝ) / ((r : ℝ) - 1)) := by
+    have h1 : (1 : ℝ) ≤ (S.card : ℝ) := by exact_mod_cast hS1
+    exact lt_of_lt_of_le zero_lt_one (le_trans h1 hS2)
+  have hsqrt2 : 2 ≤ Nat.sqrt n := by
+    by_contra hcon
+    have hle1 : Nat.sqrt n ≤ 1 := by omega
+    have hlog : Real.log ((Nat.sqrt n : Nat) : ℝ) = 0 := by
+      have hcases : Nat.sqrt n = 0 ∨ Nat.sqrt n = 1 := by omega
+      rcases hcases with h0 | h1
+      · rw [h0]; simp
+      · rw [h1]; simp
+    have hb : (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : ℝ) / (64 * (r : ℝ))) = 0 := by
+      rw [hlog]; ring
+    have hzero : (0 : ℝ) ^ ((r : ℝ) / ((r : ℝ) - 1)) = 0 := by
+      rw [Real.zero_rpow]
+      have hr3 : (3 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
+      exact div_ne_zero (by linarith) (by linarith)
+    rw [hb, hzero] at hLpos
+    exact lt_irrefl 0 hLpos
+  have hsqrtle : Nat.sqrt n ≤ n := Nat.sqrt_le_self n
+  refine ⟨hsqrt2, ?_, hsqrtle, hLpos⟩
+  exact le_trans hsqrt2 hsqrtle
+
+lemma ProofSteps.p69e2f462_vbound (r : Nat) (n : Nat) (S : Finset (OpenAIMath186Extension.Edge n r)) : (((S.biUnion (fun e => e.1)).card : Nat) : Real) ≤ (r : Real) * (S.card : Real) := by
+  have h1 : (S.biUnion (fun e => e.1)).card ≤ S.card * r := by
+    calc (S.biUnion (fun e : OpenAIMath186Extension.Edge n r => e.1)).card ≤ ∑ e ∈ S, (e.1).card := Finset.card_biUnion_le
+      _ = ∑ e ∈ S, r := Finset.sum_congr rfl (fun e _ => e.2)
+      _ = S.card * r := by rw [Finset.sum_const, smul_eq_mul]
+  calc ((S.biUnion (fun e => e.1)).card : Real) ≤ ((S.card * r : Nat) : Real) := by exact_mod_cast h1
+    _ = (r : Real) * (S.card : Real) := by push_cast; ring
+
+lemma ProofSteps.p69e2f462_deg (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hm2 : 2 ≤ Nat.sqrt n) : ∃ u ∈ S.biUnion (fun e => e.1), 1 ≤ (S.filter (fun e => u ∈ e.1)).card ∧ ((S.filter (fun e => u ∈ e.1)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 := by
+  classical
+  have hSne : S.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨e0, he0⟩ := hSne
+  have hEne : e0.1.Nonempty := Finset.card_pos.mp (by rw [e0.2]; omega)
+  have hVne : (S.biUnion (fun e => e.1)).Nonempty := ⟨e0.1.min' hEne, Finset.mem_biUnion.mpr ⟨e0, he0, Finset.min'_mem _ hEne⟩⟩
+  classical
+  have hSpos : 0 < S.card := by omega
+  obtain ⟨e0, he0⟩ := Finset.card_pos.mp hSpos
+  have hEne : e0.1.Nonempty := Finset.card_pos.mp (by rw [e0.2]; omega)
+  have hVne : (S.biUnion (fun e => e.1)).Nonempty :=
+    ⟨e0.1.min' hEne, Finset.mem_biUnion.mpr ⟨e0, he0, Finset.min'_mem _ hEne⟩⟩
+  obtain ⟨u, huV, hmin⟩ :=
+    Finset.exists_min_image (s := S.biUnion (fun e => e.1))
+      (f := fun u : Fin n => (S.filter (fun e : OpenAIMath186Extension.Edge n r => u ∈ e.1)).card) hVne
+  refine ⟨u, huV, ?_, ?_⟩
+  · obtain ⟨e, heS, hue⟩ := Finset.mem_biUnion.mp huV
+    have hpos : 0 < (S.filter (fun e : OpenAIMath186Extension.Edge n r => u ∈ e.1)).card :=
+      Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨heS, hue⟩⟩
+    omega
+  have hsum : (∑ x ∈ S.biUnion (fun e => e.1), (S.filter (fun e => x ∈ e.1)).card) = r * S.card := by
+    have key : ∀ x : Fin n, (S.filter (fun e => x ∈ e.1)) = (Finset.univ.filter (fun j : OpenAIMath186Extension.Edge n r => j ∈ S ∧ x ∈ j.1)) := by
+      intro x
+      ext j
+      simp [Finset.mem_filter]
+    simp only [key]
+    rw [← Finset.sum_card_eq_sum_biUnion_card (fun e => e.1) S]
+    have hcalc : (∑ j ∈ S, (j.1).card) = S.card * r := by
+      rw [Finset.sum_congr rfl (fun j _ => j.2), Finset.sum_const, smul_eq_mul]
+    rw [hcalc]
+    exact Nat.mul_comm _ _
+  have hminbound : ((S.filter (fun e => u ∈ e.1)).card : ℝ) ≤ (r : ℝ) * (S.card : ℝ) / ((S.biUnion (fun e => e.1)).card : ℝ) := by
+    have h1 : (S.biUnion (fun e => e.1)).card • (S.filter (fun e => u ∈ e.1)).card ≤ ∑ x ∈ S.biUnion (fun e => e.1), (S.filter (fun e => x ∈ e.1)).card :=
+      Finset.card_nsmul_le_sum (S.biUnion (fun e => e.1)) (fun x => (S.filter (fun e => x ∈ e.1)).card) ((S.filter (fun e => u ∈ e.1)).card) (fun x hx => hmin x hx)
+    rw [hsum] at h1
+    rw [nsmul_eq_mul] at h1
+    have h2 : ((S.biUnion (fun e => e.1)).card : ℝ) * ((S.filter (fun e => u ∈ e.1)).card : ℝ) ≤ (r : ℝ) * (S.card : ℝ) := by exact_mod_cast h1
+    have hvpos : (0:ℝ) < ((S.biUnion (fun e => e.1)).card : ℝ) := by
+      have hpos : 0 < (S.biUnion (fun e => e.1)).card := Finset.card_pos.mpr hVne
+      exact_mod_cast hpos
+    rw [le_div_iff₀ hvpos]
+    linarith [h2]
+  set s : ℝ := (S.card : ℝ) with hs
+  set v : ℝ := ((S.biUnion fun e => e.1).card : ℝ) with hv
+  set d : ℝ := ((S.filter fun e => u ∈ e.1).card : ℝ) with hd
+  set K : ℝ := √(p * ((1:ℝ) - p)) * Real.log (↑n.sqrt) / ((64:ℝ) * (r:ℝ)) with hK
+  have hcard : S.card ≤ (S.biUnion fun e => e.1).card ^ r := by
+    have hinj : Function.Injective (fun e : OpenAIMath186Extension.Edge n r => e.1) := fun a b h => Subtype.ext h
+    have hsub : S.image (fun e : OpenAIMath186Extension.Edge n r => e.1) ⊆ (S.biUnion fun e => e.1).powersetCard r := by
+      intro x hx
+      rw [Finset.mem_image] at hx
+      obtain ⟨e, heS, rfl⟩ := hx
+      rw [Finset.mem_powersetCard]
+      exact ⟨fun y hy => Finset.mem_biUnion.mpr ⟨e, heS, hy⟩, e.2⟩
+    have hcl := Finset.card_le_card hsub
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_powersetCard] at hcl
+    exact le_trans hcl (Nat.choose_le_pow _ r)
+  have hr3 : (3:ℝ) ≤ (r:ℝ) := by exact_mod_cast hr
+  have hrpos : (0:ℝ) < (r:ℝ) := by linarith
+  have hrne : (r:ℝ) ≠ 0 := ne_of_gt hrpos
+  have hrm1 : (r:ℝ) - 1 ≠ 0 := by intro hh; linarith
+  have hexp_nonneg : (0:ℝ) ≤ ((r:ℝ) - 1) / (r:ℝ) := by apply div_nonneg <;> linarith
+  have hspos : 0 < s := by rw [hs]; exact_mod_cast hSpos
+  have hvpos : 0 < v := by rw [hv]; exact_mod_cast Finset.card_pos.mpr hVne
+  have hcardR : s ≤ v ^ r := by rw [hs, hv]; exact_mod_cast hcard
+  have hlog : 0 ≤ Real.log ((n.sqrt : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast (show (1:ℕ) ≤ n.sqrt by omega))
+  have hK0 : 0 ≤ K := by
+    rw [hK]
+    apply div_nonneg
+    · apply mul_nonneg (Real.sqrt_nonneg _) hlog
+    · apply mul_nonneg (by norm_num) (le_of_lt hrpos)
+  have hu : s ^ (1 / (↑r:ℝ)) ≤ v := by
+    have hpow : s ^ (1 / (↑r:ℝ)) ≤ (v ^ r) ^ (1 / (↑r:ℝ)) :=
+      Real.rpow_le_rpow (le_of_lt hspos) hcardR (div_nonneg (by norm_num) (le_of_lt hrpos))
+    rwa [← Real.rpow_natCast v r, ← Real.rpow_mul hvpos.le,
+      show (↑r:ℝ) * (1 / (↑r:ℝ)) = 1 by rw [mul_one_div, div_self hrne], Real.rpow_one] at hpow
+  have hspow : 0 < s ^ (1 / (↑r:ℝ)) := Real.rpow_pos_of_pos hspos _
+  have hsv1 : s / v ≤ s / s ^ (1 / (↑r:ℝ)) := by
+    rw [le_div_iff₀ hspow, div_mul_eq_mul_div, div_le_iff₀ hvpos]
+    exact mul_le_mul_of_nonneg_left hu (le_of_lt hspos)
+  have hexp : (1:ℝ) - 1 / (↑r:ℝ) = ((↑r:ℝ) - 1) / (↑r:ℝ) := by rw [sub_div, div_self hrne]
+  have hsub : s / s ^ (1 / (↑r:ℝ)) = s ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) := by
+    have h1 : s / s ^ (1 / (↑r:ℝ)) = s ^ ((1:ℝ) - 1 / (↑r:ℝ)) := by
+      rw [Real.rpow_sub hspos, Real.rpow_one]
+    rw [h1, hexp]
+  have hsv : s / v ≤ s ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) := le_trans hsv1 (le_of_eq hsub)
+  have hA : s ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) ≤ K := by
+    have hstep : s ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) ≤ (K ^ ((↑r:ℝ) / ((↑r:ℝ) - 1))) ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) :=
+      Real.rpow_le_rpow (le_of_lt hspos) hS2 hexp_nonneg
+    have hKm : (K ^ ((↑r:ℝ) / ((↑r:ℝ) - 1))) ^ (((↑r:ℝ) - 1) / (↑r:ℝ)) = K := by
+      rw [← Real.rpow_mul hK0]
+      rw [show ((↑r:ℝ) / ((↑r:ℝ) - 1)) * (((↑r:ℝ) - 1) / (↑r:ℝ)) = 1 by field_simp]
+      rw [Real.rpow_one]
+    rwa [hKm] at hstep
+  have hsv_r : d ≤ (↑r:ℝ) * (s / v) := by
+    rw [← mul_div_assoc]
+    exact hminbound
+  have hdK : d ≤ (↑r:ℝ) * K :=
+    le_trans hsv_r (mul_le_mul_of_nonneg_left (le_trans hsv hA) (le_of_lt hrpos))
+  have hRK : (↑r:ℝ) * K = √(p * ((1:ℝ) - p)) * Real.log (↑n.sqrt) / (64:ℝ) := by
+    rw [hK]
+    field_simp
+  calc d ≤ (↑r:ℝ) * K := hdK
+    _ = √(p * ((1:ℝ) - p)) * Real.log (↑n.sqrt) / (64:ℝ) := hRK
+
+lemma ProofSteps.p69e2f462_prob (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2) (u : Fin n) (huV : u ∈ S.biUnion (fun e => e.1)) (hv : (((S.biUnion (fun e => e.1)).card : Nat) : Real) ≤ (r : Real) * (S.card : Real)) (hm2 : 2 ≤ Nat.sqrt n) (hmn : Nat.sqrt n ≤ n) : ((Nat.sqrt n : Nat) : Real) / (2 * (n : Real)) ≤ OAI.Problem313.blockProbability (Finset.univ : Finset (Fin n)) (Nat.sqrt n) (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u}) := by
+  classical
+  let Lv : ℝ := (√(p * (1 - p)) * Real.log ((n.sqrt : ℕ) : ℝ) / (64 * (r : ℝ))) ^ ((r : ℝ) / ((r : ℝ) - 1))
+  have hVU : S.biUnion (fun e => e.1) ⊆ (Finset.univ : Finset (Fin n)) := fun x _ => Finset.mem_univ x
+  have hVL : ((S.biUnion (fun e => e.1)).card : ℝ) ≤ (r : ℝ) * Lv := by
+    have h1 : ((S.biUnion (fun e => e.1)).card : ℝ) ≤ (r : ℝ) * (S.card : ℝ) := hv
+    have h2 : (r : ℝ) * (S.card : ℝ) ≤ (r : ℝ) * Lv := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      exact hS2
+    exact le_trans h1 h2
+  have hD : 0 < (n : ℝ) - 1 := by
+    have h2n : (2:ℝ) ≤ (n:ℝ) := by exact_mod_cast (le_trans hm2 hmn)
+    linarith
+  have hBnn : 0 ≤ ((n.sqrt : ℕ) : ℝ) - 1 := by
+    have h2 : (2:ℝ) ≤ ((n.sqrt:ℕ):ℝ) := by exact_mod_cast hm2
+    linarith
+  have hkey : ((S.biUnion (fun e => e.1)).card : ℝ) - 1 ≤ (r : ℝ) * Lv := by linarith [hVL]
+  have hcapL : (r : ℝ) * Lv * (((n.sqrt : ℕ) : ℝ) - 1) / ((n : ℝ) - 1) ≤ 1/2 := hcap
+  have hrl : (r : ℝ) * Lv * (((n.sqrt : ℕ) : ℝ) - 1) ≤ (1/2) * ((n : ℝ) - 1) := (div_le_iff₀ hD).mp hcapL
+  have hstep : (((S.biUnion (fun e => e.1)).card : ℝ) - 1) * (((n.sqrt : ℕ) : ℝ) - 1) ≤ (1/2) * ((n : ℝ) - 1) := by
+    have hAB : (((S.biUnion (fun e => e.1)).card : ℝ) - 1) * (((n.sqrt : ℕ) : ℝ) - 1) ≤ (r : ℝ) * Lv * (((n.sqrt : ℕ) : ℝ) - 1) := mul_le_mul_of_nonneg_right hkey hBnn
+    linarith [hAB, hrl]
+  have hcollision : (((S.biUnion (fun e => e.1)).card : ℝ) - 1) * (((n.sqrt : ℕ) : ℝ) - 1) / (((Finset.univ : Finset (Fin n)).card : ℝ) - 1) ≤ 1/2 := by
+    rw [show ((Finset.univ : Finset (Fin n)).card : ℝ) = (n:ℝ) by simp]
+    rw [div_le_iff₀ hD]
+    exact hstep
+  have key := OAI.Problem313.blockProbability_singleton_inter_ge_half (Finset.univ : Finset (Fin n)) (S.biUnion (fun e => e.1)) hVU huV hm2 (by simpa using hmn) hcollision
+  simpa using key
+
+lemma ProofSteps.p69e2f462_count (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (u : Fin n) (huV : u ∈ S.biUnion (fun e => e.1)) (hd1 : 1 ≤ (S.filter (fun e => u ∈ e.1)).card) (hdk : ((S.filter (fun e => u ∈ e.1)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64) (hprob : ((Nat.sqrt n : Nat) : Real) / (2 * (n : Real)) ≤ OAI.Problem313.blockProbability (Finset.univ : Finset (Fin n)) (Nat.sqrt n) (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u})) : (((Nat.sqrt n : Nat) : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ ∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0 := by
+  set V := S.biUnion (fun e => e.1)
+  set m := Nat.sqrt n
+  set V := S.biUnion (fun e => e.1)
+  set m := Nat.sqrt n
+  have hcard : ((Finset.univ : Finset (Fin n)).powersetCard m).card = n.choose m := by
+    rw [Finset.card_powersetCard]
+    simp
+  rw [OAI.Problem313.blockProbability_eq, hcard] at hprob
+  have hmul : (↑(Nat.sqrt n) : ℝ) / ((2 : ℝ) * ↑n) * ↑(n.choose (Nat.sqrt n)) ≤ ↑(((Finset.univ : Finset (Fin n)).powersetCard (Nat.sqrt n)).filter (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u})).card := by
+    have hd : (0 : ℝ) < ↑(n.choose (Nat.sqrt n)) := by
+      exact_mod_cast Nat.choose_pos (Nat.sqrt_le_self n)
+    calc (↑(Nat.sqrt n) : ℝ) / ((2 : ℝ) * ↑n) * ↑(n.choose (Nat.sqrt n))
+        ≤ (↑(((Finset.univ : Finset (Fin n)).powersetCard (Nat.sqrt n)).filter (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u})).card / ↑(n.choose (Nat.sqrt n))) * ↑(n.choose (Nat.sqrt n)) := by
+          apply mul_le_mul_of_nonneg_right _ (le_of_lt hd)
+          exact hprob
+      _ = ↑(((Finset.univ : Finset (Fin n)).powersetCard (Nat.sqrt n)).filter (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u})).card := by
+          rw [div_mul_cancel₀ _ (ne_of_gt hd)]
+  classical
+  have hcard : ((Finset.univ : Finset (Fin n)).powersetCard (Nat.sqrt n)).card = n.choose (Nat.sqrt n) := by
+    rw [Finset.card_powersetCard]
+    simp
+  classical
+  set s : Finset (Finset (Fin n)) := (Finset.powersetCard (Nat.sqrt n) Finset.univ).filter (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u}) with hs
+  have hmul' : (↑(Nat.sqrt n) : ℝ) / ((2 : ℝ) * ↑n) * ↑(n.choose (Nat.sqrt n)) ≤ ↑s.card := by
+    rw [hs]
+    exact hmul
+  have hsub : ∀ B ∈ s, B.card = Nat.sqrt n := by
+    intro B hB
+    rw [hs] at hB
+    exact (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hB).1).2
+  have hP : ∀ B ∈ s, 1 ≤ (S.filter (fun e => (e.1 ∩ B).Nonempty)).card ∧ ((S.filter (fun e => (e.1 ∩ B).Nonempty)).card : ℝ) ≤ √(p * ((1:ℝ) - p)) * Real.log (↑(Nat.sqrt n)) / 64 := by
+    intro B hB
+    rw [hs] at hB
+    obtain ⟨hBcard, hBV⟩ := Finset.mem_filter.mp hB
+    have huB : u ∈ B := by
+      have hmem : u ∈ B ∩ (S.biUnion (fun e => e.1)) := by rw [hBV]; simp
+      exact (Finset.mem_inter.mp hmem).1
+    have hiff : ∀ e ∈ S, (e.1 ∩ B).Nonempty ↔ u ∈ e.1 := by
+      intro e he
+      constructor
+      · rintro ⟨x, hx⟩
+        rw [Finset.mem_inter] at hx
+        obtain ⟨hxe, hxB⟩ := hx
+        have hxV : x ∈ S.biUnion (fun e => e.1) := Finset.subset_biUnion_of_mem (fun e => e.1) he hxe
+        have hxs : x ∈ ({u} : Finset (Fin n)) := by
+          rw [← hBV]
+          exact Finset.mem_inter.mpr ⟨hxB, hxV⟩
+        rw [Finset.mem_singleton] at hxs
+        simpa [hxs] using hxe
+      · intro hue
+        exact ⟨u, Finset.mem_inter.mpr ⟨hue, huB⟩⟩
+    have hfilt : S.filter (fun e => (e.1 ∩ B).Nonempty) = S.filter (fun e => u ∈ e.1) :=
+      Finset.filter_congr (fun e he => hiff e he)
+    rw [hfilt]
+    exact ⟨hd1, hdk⟩
+  have hcount_eq : s.card = (Finset.univ.filter (fun B : {B : Finset (Fin n) // B.card = Nat.sqrt n} => B.1 ∈ s)).card := by
+    apply Finset.card_bij (fun (B : Finset (Fin n)) (hB : B ∈ s) => (⟨B, hsub B hB⟩ : {B : Finset (Fin n) // B.card = Nat.sqrt n}))
+    · intro B hB
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact hB
+    · intro B1 hB1 B2 hB2 heq
+      exact congrArg Subtype.val heq
+    · intro B hB
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hB
+      exact ⟨B.1, hB, Subtype.ext rfl⟩
+  have hcount : (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, (if B.1 ∈ s then (1:ℝ) else 0)) = ↑s.card := by
+    rw [Finset.sum_boole]
+    rw [← hcount_eq]
+  have hPgoal : ∀ B : {B : Finset (Fin n) // B.card = Nat.sqrt n},
+      (if B.1 ∈ s then (1:ℝ) else 0) ≤ (if (1 ≤ (S.filter (fun e => (e.1 ∩ B.1).Nonempty)).card ∧ ((S.filter (fun e => (e.1 ∩ B.1).Nonempty)).card : ℝ) ≤ √(p * ((1:ℝ) - p)) * Real.log (↑(Nat.sqrt n)) / 64) then (1:ℝ) else 0) := by
+    intro B
+    by_cases hB : B.1 ∈ s
+    · have hp := hP B.1 hB
+      simp [hB, hp]
+    · rw [if_neg hB]
+      split <;> norm_num
+  have hsum_le : (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, (if B.1 ∈ s then (1:ℝ) else 0)) ≤
+      (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, (if (1 ≤ (S.filter (fun e => (e.1 ∩ B.1).Nonempty)).card ∧ ((S.filter (fun e => (e.1 ∩ B.1).Nonempty)).card : ℝ) ≤ √(p * ((1:ℝ) - p)) * Real.log (↑(Nat.sqrt n)) / 64) then (1:ℝ) else 0)) := by
     apply Finset.sum_le_sum
-    intro i hi
-    have hiL : L < a i := (Finset.mem_filter.mp hi).2
-    exact mul_le_mul_of_nonneg_right (le_of_lt hiL) (hb i)
-  _ ≤ ∑ i : α, a i * b i := by
-    apply Finset.sum_le_sum_of_subset_of_nonneg
-    · exact Finset.subset_univ ((Finset.univ : Finset α).filter (fun i => L < a i))
-    · intro i _ _
-      exact mul_nonneg (ha i) (hb i)
+    intro B _
+    exact hPgoal B
+  exact le_trans hmul' (hcount.symm.trans_le hsum_le)
 
-lemma ProofSteps.completion_filtered_sum_bound {ι : Type} [Fintype ι] {L : ℝ} (a b : ι → ℝ) (hL : 0 < L) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) : (∑ i : ι with L < a i, b i) ≤ (1 / L) * (∑ i : ι, a i * b i)
- := by
-  rw [one_div_mul_eq_div L (∑ i : ι, a i * b i)]
-  rw [le_div_iff₀ hL]
-  rw [mul_comm]
-  exact ProofSteps.completion_high_degree_terms a b hL ha hb
+lemma ProofSteps.lc_cm_capture (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2) : ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), 2 ≤ Nat.sqrt n ∧ 2 ≤ n ∧ Nat.sqrt n ≤ n ∧ (0 : Real) < (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (n : Nat) (S : Finset (OpenAIMath186Extension.Edge n r)), (((S.biUnion (fun e => e.1)).card : Nat) : Real) ≤ (r : Real) * (S.card : Real));
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hm2 : 2 ≤ Nat.sqrt n), ∃ u ∈ S.biUnion (fun e => e.1), 1 ≤ (S.filter (fun e => u ∈ e.1)).card ∧ ((S.filter (fun e => u ∈ e.1)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64);
+    let __assembly_child3 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2) (u : Fin n) (huV : u ∈ S.biUnion (fun e => e.1)) (hv : (((S.biUnion (fun e => e.1)).card : Nat) : Real) ≤ (r : Real) * (S.card : Real)) (hm2 : 2 ≤ Nat.sqrt n) (hmn : Nat.sqrt n ≤ n), ((Nat.sqrt n : Nat) : Real) / (2 * (n : Real)) ≤ OAI.Problem313.blockProbability (Finset.univ : Finset (Fin n)) (Nat.sqrt n) (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u}));
+    let __assembly_child4 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (u : Fin n) (huV : u ∈ S.biUnion (fun e => e.1)) (hd1 : 1 ≤ (S.filter (fun e => u ∈ e.1)).card) (hdk : ((S.filter (fun e => u ∈ e.1)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64) (hprob : ((Nat.sqrt n : Nat) : Real) / (2 * (n : Real)) ≤ OAI.Problem313.blockProbability (Finset.univ : Finset (Fin n)) (Nat.sqrt n) (fun B => B ∩ (S.biUnion (fun e => e.1)) = {u})), (((Nat.sqrt n : Nat) : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ ∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0);
+    ∀ (h_setup : __assembly_child0),
+    ∀ (h_vbound : __assembly_child1),
+    ∀ (h_deg : __assembly_child2),
+    ∀ (h_prob : __assembly_child3),
+    ∀ (h_count : __assembly_child4),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro __assembly_child3
+      intro __assembly_child4
+      intro h_setup h_vbound h_deg h_prob h_count
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2 __assembly_child3 __assembly_child4
+      exact (by
+        intro r hr n p hp hp1 S hS1 hS2 hcap
+        obtain ⟨hm2, hn2, hmn, hLpos⟩ := h_setup r hr n p hp hp1 S hS1 hS2
+        obtain ⟨u, huV, hd1, hdk⟩ := h_deg r hr n p hp hp1 S hS1 hS2 hm2
+        exact h_count r hr n p hp hp1 S u huV hd1 hdk (h_prob r hr n p hp hp1 S hS1 hS2 hcap u huV (h_vbound r n S) hm2 hmn)
+      )) (@ProofSteps.p69e2f462_setup) (@ProofSteps.p69e2f462_vbound) (@ProofSteps.p69e2f462_deg) (@ProofSteps.p69e2f462_prob) (@ProofSteps.p69e2f462_count)
+  apply __assembly_complete
+  all_goals assumption
 
-lemma ProofSteps.completion_high_degree_tail {n r : ℕ} {p L : ℝ}
-    (hp : 0 < p) (hp1 : p < 1)
-    (f : OpenAIMath186Extension.Config n r → Bool)
-    (hL : 0 < L) :
-    (∑ S : Finset (OpenAIMath186Extension.Edge n r) with L < (S.card : ℝ),
-      (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-      ≤ ((p * (1 - p)) / L) * OpenAIMath186Extension.totalInfluence p f
- := by
-  have hfilt := ProofSteps.completion_filtered_sum_bound
-      (ι := Finset (OpenAIMath186Extension.Edge n r))
-      (a := fun S => (S.card : ℝ))
-      (b := fun S => (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-      hL
-      (fun S => by exact_mod_cast Nat.zero_le S.card)
-      (fun S => sq_nonneg (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S))
-  have hweight := ProofSteps.weighted_parseval_influence hp hp1 f
-  calc
-    (∑ S : Finset (OpenAIMath186Extension.Edge n r) with L < (S.card : ℝ),
-        (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2)
-        ≤ (1 / L) * (∑ S : Finset (OpenAIMath186Extension.Edge n r),
-            (S.card : ℝ) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S)^2) := hfilt
-    _ = (1 / L) * ((p * (1 - p)) * OpenAIMath186Extension.totalInfluence p f) := by rw [hweight]
-    _ = ((p * (1 - p)) / L) * OpenAIMath186Extension.totalInfluence p f := by ring
+lemma ProofSteps.pb55f41af_rep (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) : (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0) = (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e) := by
+  refine ⟨?_, ?_⟩
+  · rw [Finset.sum_filter]
+  · rw [Finset.sum_filter]
 
-lemma ProofSteps.completion_bias_cancel_v2 {r α σ logm logn L : ℝ}
-    (hr_pos : 0 < r)
-    (hσ_pos : 0 < σ) (hσ_le_one : σ ≤ 1)
-    (hα_nonneg : 0 ≤ α) (hα_le_two : α ≤ 2)
-    (hlogm_pos : 0 < logm) (hlogn_pos : 0 < logn)
-    (hlog : logn / 3 ≤ logm)
-    (hL : L = (σ * logm / (64 * r)).rpow α) :
-    σ ^ (2 : ℕ) / L ≤ ((192 * r).rpow α) / logn.rpow α
- := by
-  let t : ℝ := logm / (64 * r)
-  have ht_pos : 0 < t := by
-    dsimp [t]
-    positivity
-  have ht_nonneg : 0 ≤ t := le_of_lt ht_pos
-  have h1t_nonneg : 0 ≤ 1 / t := by
-    positivity
-  have hL_t : L = (σ * t).rpow α := by
-    rw [hL]
-    congr 1
-    dsimp [t]
-    ring
-  have hgeneric : σ ^ (2 : ℕ) / (σ * t).rpow α ≤ (1 / t).rpow α := by
-    simp only [Real.rpow_eq_pow]
-    have hpower : σ ^ (2 : ℕ) ≤ σ ^ α := by
-      simpa only [Real.rpow_two] using
-        (Real.rpow_le_rpow_of_exponent_ge hσ_pos hσ_le_one hα_le_two)
-    have hσt_pos : 0 < σ * t := mul_pos hσ_pos ht_pos
-    calc
-      σ ^ (2 : ℕ) / (σ * t) ^ α ≤ σ ^ α / (σ * t) ^ α :=
-        div_le_div_of_nonneg_right hpower (le_of_lt (Real.rpow_pos_of_pos hσt_pos α))
-      _ = (1 / t) ^ α := by
-        rw [Real.mul_rpow (le_of_lt hσ_pos) ht_nonneg,
-          Real.div_rpow (by norm_num : (0 : ℝ) ≤ 1) ht_nonneg, Real.one_rpow]
-        field_simp [ne_of_gt (Real.rpow_pos_of_pos hσ_pos α),
-          ne_of_gt (Real.rpow_pos_of_pos ht_pos α)]
-  have htmul : logn ≤ (192 * r) * t := by
-    dsimp [t]
-    have hlog3 : logn ≤ 3 * logm := by
-      nlinarith [hlog]
-    calc
-      logn ≤ 3 * logm := hlog3
-      _ = (192 * r) * (logm / (64 * r)) := by
-        field_simp [ne_of_gt hr_pos]
-        ring
-  have hinv : 1 / t ≤ (192 * r) / logn := by
-    apply (div_le_div_iff₀ ht_pos hlogn_pos).2
-    simpa only [one_mul] using htmul
-  have hratio_rpow : (1 / t).rpow α ≤ ((192 * r) / logn).rpow α :=
-    Real.rpow_le_rpow h1t_nonneg hinv hα_nonneg
-  have hdiv : ((192 * r) / logn).rpow α = ((192 * r).rpow α) / logn.rpow α := by
-    simp only [Real.rpow_eq_pow]
-    rw [Real.div_rpow (by positivity : 0 ≤ (192 : ℝ) * r) (le_of_lt hlogn_pos)]
-  calc
-    σ ^ (2 : ℕ) / L = σ ^ (2 : ℕ) / (σ * t).rpow α := by rw [hL_t]
-    _ ≤ (1 / t).rpow α := hgeneric
-    _ ≤ ((192 * r) / logn).rpow α := hratio_rpow
-    _ = ((192 * r).rpow α) / logn.rpow α := hdiv
+lemma ProofSteps.pb55f41af_mass (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = (∑ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), OAI.Problem313.BiasedFourier.weight p y * (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0)) := by
+  classical
+  rw [Finset.sum_filter]
+  simp only [Finset.one_le_card]
+  rw [OAI.Problem313.BiasedFourier.restriction_low_degree_mass_subtype (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty) hp hp1 (fun x => OAI.Problem313.boolReal (f x)) (Real.sqrt (p * (1 - p)) * Real.log ((n.sqrt : ℕ) : ℝ) / 64)]
+  rfl
 
-lemma ProofSteps.completion_alpha_le_two {r : ℝ} (hr : 3 ≤ r) : r / (r - 1) ≤ 2
- := by
-  have hr1 : 0 < r - 1 := by nlinarith [hr]
-  rw [div_le_iff₀ hr1]
-  nlinarith [hr]
+lemma ProofSteps.pb55f41af_perY_lowdeg (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) :
+  ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool),
+  (∀ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty},
+    OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real))
+  → (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0)
+    ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i) := by
+  intro y horbit
+  have hm : (1:ℝ) ≤ (n.sqrt:ℝ) := by
+    have h : (1:ℕ) ≤ n.sqrt := by omega
+    exact_mod_cast h
+  have key := OAI.Problem313.BiasedFourier.low_degree_estimate (p := p) hp hp1
+    (fun x => f (OAI.Problem313.RestrictionInfluence.join (ι := OpenAIMath186Extension.Edge n r) (fun e => (e.1 ∩ B.1).Nonempty) x y))
+    (n.sqrt:ℝ) hm horbit
+  have hexp : (-(1/4:ℝ)) = (-1:ℝ)/4 := by norm_num
+  rw [hexp]
+  simpa only [Function.comp_def, OAI.Problem313.restrictionInfluence_eq_reindexInfluence] using key
+
+lemma ProofSteps.pb55f41af_orb_fam (r : Nat) (hr : 3 ≤ r) (n : Nat) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) :
+  ∀ (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+    ∃ S : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty},
+      ((Nat.sqrt n : Nat) : Real) ≤ (S.card : Real) ∧
+        ∀ j ∈ S, ∃ τ : Equiv.Perm (Fin n),
+          (∀ u : Fin n, u ∉ (B.1) → τ u = u) ∧
+            OpenAIMath186Extension.permEdge τ i.1 = j.1 := by
+  intro i
+  have hAle : (i.1.1 ∩ B.1 : Finset (Fin n)).card ≤ r := by
+    have h : (i.1.1 ∩ B.1 : Finset (Fin n)).card ≤ (i.1.1 : Finset (Fin n)).card :=
+      Finset.card_le_card (by intro x hx; exact (Finset.mem_inter.mp hx).1)
+    have hi : (i.1.1 : Finset (Fin n)).card = r := i.1.2
+    omega
+  have hltm : r < Nat.sqrt n := by omega
+  have hBcard : (B.1 : Finset (Fin n)).card = Nat.sqrt n := B.2
+  have hAcard_lt : (i.1.1 ∩ B.1 : Finset (Fin n)).card < (B.1 : Finset (Fin n)).card := by
+    rw [hBcard]; omega
+  obtain ⟨a0, ha0⟩ := i.2
+  have ha0i : a0 ∈ (i.1.1 : Finset (Fin n)) := (Finset.mem_inter.mp ha0).1
+  have ha0B : a0 ∈ (B.1 : Finset (Fin n)) := (Finset.mem_inter.mp ha0).2
+  have hw_ex : ∃ w ∈ (B.1 : Finset (Fin n)), w ∉ (i.1.1 ∩ B.1 : Finset (Fin n)) := by
+    by_contra h; push_neg at h
+    have hle := Finset.card_le_card h
+    omega
+  obtain ⟨w, hwB, hwA⟩ := hw_ex
+  have hwi : w ∉ (i.1.1 : Finset (Fin n)) := fun h => hwA (Finset.mem_inter.mpr ⟨h, hwB⟩)
+  have testsymm : ∀ (x y : Fin n), (Equiv.swap x y).symm = Equiv.swap x y := by
+    intro x y; exact Equiv.symm_swap x y
+  have testrefl : (Equiv.refl (Fin n)).symm a0 = a0 := by simp
+  have mem_permEdge : ∀ (π : Equiv.Perm (Fin n)) (e : OpenAIMath186Extension.Edge n r) (x : Fin n),
+      (x ∈ (OpenAIMath186Extension.permEdge π e).1) ↔ π.symm x ∈ e.1 := by
+    intro π e x
+    simp only [OpenAIMath186Extension.permEdge]
+    exact Finset.mem_map_equiv
+  have swap_fix : ∀ (u v : Fin n), u ∈ (B.1 : Finset (Fin n)) → v ∈ (B.1 : Finset (Fin n)) →
+      ∀ x : Fin n, x ∉ (B.1 : Finset (Fin n)) → Equiv.swap u v x = x := by
+    intro u v hu hv x hx
+    exact Equiv.swap_apply_of_ne_of_ne (fun h => hx (h ▸ hu)) (fun h => hx (h ▸ hv))
+  let tau : Fin n → Equiv.Perm (Fin n) := fun b =>
+    if b = a0 then (Equiv.refl (Fin n))
+    else if b ∈ (i.1.1 : Finset (Fin n)) then Equiv.swap b w
+    else Equiv.swap a0 b
+  have tau_fix : ∀ b, b ∈ (B.1 : Finset (Fin n)) → ∀ u : Fin n, u ∉ (B.1 : Finset (Fin n)) → tau b u = u := by
+    intro b hb u hu
+    by_cases hba : b = a0
+    · rw [show tau b = Equiv.refl (Fin n) from by simp [tau, hba]]
+      rfl
+    · by_cases hbA : b ∈ (i.1.1 : Finset (Fin n))
+      · rw [show tau b = Equiv.swap b w from by simp [tau, hba, hbA]]
+        exact swap_fix b w hb hwB u hu
+      · rw [show tau b = Equiv.swap a0 b from by simp [tau, hba, hbA]]
+        exact swap_fix a0 b ha0B hb u hu
+  have meetProof : ∀ b, b ∈ (B.1 : Finset (Fin n)) →
+      ((OpenAIMath186Extension.permEdge (tau b) i.1).1 ∩ B.1).Nonempty := by
+    intro b hb
+    by_cases hba : b = a0
+    · refine ⟨a0, ?_⟩
+      rw [Finset.mem_inter]
+      refine ⟨(mem_permEdge (tau b) i.1 a0).mpr ?_, ha0B⟩
+      rw [show tau b = (Equiv.refl (Fin n)) from by simp [tau, hba]]
+      simpa using ha0i
+    · by_cases hbA : b ∈ (i.1.1 : Finset (Fin n))
+      · refine ⟨w, ?_⟩
+        rw [Finset.mem_inter]
+        refine ⟨(mem_permEdge (tau b) i.1 w).mpr ?_, hwB⟩
+        rw [show tau b = Equiv.swap b w from by simp [tau, hba, hbA]]
+        rw [Equiv.symm_swap b w, Equiv.swap_apply_right]
+        exact hbA
+      · refine ⟨b, ?_⟩
+        rw [Finset.mem_inter]
+        refine ⟨(mem_permEdge (tau b) i.1 b).mpr ?_, hb⟩
+        rw [show tau b = Equiv.swap a0 b from by simp [tau, hba, hbA]]
+        rw [Equiv.symm_swap a0 b, Equiv.swap_apply_right]
+        exact ha0i
+  let eFun : Fin n → {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ B.1).Nonempty} := fun b =>
+    if hb : b ∈ (B.1 : Finset (Fin n)) then ⟨OpenAIMath186Extension.permEdge (tau b) i.1, meetProof b hb⟩
+    else ⟨OpenAIMath186Extension.permEdge (Equiv.refl (Fin n)) i.1,
+      ⟨a0, by rw [Finset.mem_inter]; exact ⟨(mem_permEdge (Equiv.refl (Fin n)) i.1 a0).mpr (by simpa using ha0i), ha0B⟩⟩⟩
+  refine ⟨(B.1 : Finset (Fin n)).image eFun, ?_, ?_⟩
+  case refine_2 =>
+    intro j hj
+    rw [Finset.mem_image] at hj
+    obtain ⟨b, hb, hbj⟩ := hj
+    subst hbj
+    refine ⟨tau b, tau_fix b hb, ?_⟩
+    show OpenAIMath186Extension.permEdge (tau b) i.1 = (eFun b).1
+    simp only [eFun, dif_pos hb]
+  have memPhi : ∀ b (hb : b ∈ (B.1 : Finset (Fin n))) (x : Fin n),
+      (x ∈ (eFun b).1.1 ↔ (tau b).symm x ∈ (i.1.1 : Finset (Fin n))) := by
+    intro b hb x
+    have h1 : (eFun b).1.1 = (OpenAIMath186Extension.permEdge (tau b) i.1).1 := by
+      simp only [eFun, dif_pos hb]
+    rw [h1]
+    exact mem_permEdge (tau b) i.1 x
+  have hbw : ∀ b, b ∈ (i.1.1 : Finset (Fin n)) → b ≠ w := by
+    intro b hbin h; exact hwi (h ▸ hbin)
+  have factA' : ∀ b (hb : b ∈ (B.1 : Finset (Fin n))), b = a0 → ∀ x,
+      (x ∈ (eFun b).1.1 ↔ x ∈ (i.1.1 : Finset (Fin n))) := by
+    intro b hb hba x
+    have htau : tau b = Equiv.refl (Fin n) := by simp [tau, hba]
+    rw [memPhi b hb x, htau]
+    simp
+  have factB' : ∀ b (hb : b ∈ (B.1 : Finset (Fin n))), b ≠ a0 → b ∈ (i.1.1 : Finset (Fin n)) → ∀ x,
+      (x ∈ (eFun b).1.1 ↔ (x ∈ (i.1.1 : Finset (Fin n)) ∧ x ≠ b) ∨ x = w) := by
+    intro b hb hba hbA x
+    have htau : tau b = Equiv.swap b w := by simp [tau, hba, hbA]
+    have hsymm : (tau b).symm = Equiv.swap b w := by rw [htau]; exact Equiv.symm_swap b w
+    rw [memPhi b hb x, hsymm]
+    by_cases hxb : x = b
+    · rw [hxb, Equiv.swap_apply_left b w]
+      constructor
+      · intro h; exact absurd h hwi
+      · intro h; rcases h with ⟨_, h2⟩ | h2
+        · exact absurd rfl h2
+        · exact absurd h2 (hbw b hbA)
+    · by_cases hxw : x = w
+      · rw [hxw, Equiv.swap_apply_right b w]
+        constructor
+        · intro h; exact Or.inr rfl
+        · intro h; exact hbA
+      · rw [show Equiv.swap b w x = x from by
+          apply Equiv.swap_apply_of_ne_of_ne
+          · exact hxb
+          · exact hxw]
+        constructor
+        · intro h; exact Or.inl ⟨h, hxb⟩
+        · intro h; rcases h with ⟨h1, _⟩ | h2
+          · exact h1
+          · exact absurd h2 hxw
+  have factC' : ∀ b (hb : b ∈ (B.1 : Finset (Fin n))), b ≠ a0 → b ∉ (i.1.1 : Finset (Fin n)) → ∀ x,
+      (x ∈ (eFun b).1.1 ↔ (x ∈ (i.1.1 : Finset (Fin n)) ∧ x ≠ a0) ∨ x = b) := by
+    intro b hb hba hbA x
+    have htau : tau b = Equiv.swap a0 b := by simp [tau, hba, hbA]
+    have hsymm : (tau b).symm = Equiv.swap a0 b := by rw [htau]; exact Equiv.symm_swap a0 b
+    rw [memPhi b hb x, hsymm]
+    by_cases hxa : x = a0
+    · rw [hxa, Equiv.swap_apply_left a0 b]
+      constructor
+      · intro h; exact absurd h hbA
+      · intro h; rcases h with ⟨_, h2⟩ | h2
+        · exact absurd rfl h2
+        · exact absurd h2.symm hba
+    · by_cases hxb : x = b
+      · rw [hxb, Equiv.swap_apply_right a0 b]
+        constructor
+        · intro h; exact Or.inr rfl
+        · intro h; exact ha0i
+      · rw [show Equiv.swap a0 b x = x from by
+          apply Equiv.swap_apply_of_ne_of_ne
+          · exact hxa
+          · exact hxb]
+        constructor
+        · intro h; exact Or.inl ⟨h, hxa⟩
+        · intro h; rcases h with ⟨h1, _⟩ | h2
+          · exact h1
+          · exact absurd h2 hxb
+  have hinj : Set.InjOn eFun ((B.1 : Finset (Fin n)) : Set (Fin n)) := by
+    intro b1 hb1 b2 hb2 heq
+    by_cases h1a : b1 = a0
+    · by_cases h2a : b2 = a0
+      · exact h1a.trans h2a.symm
+      · by_cases h2i : b2 ∈ (i.1.1 : Finset (Fin n))
+        · have hw2 : w ∈ (eFun b2).1.1 := (factB' b2 hb2 h2a h2i w).mpr (Or.inr rfl)
+          have hw1 : w ∉ (eFun b1).1.1 := fun h => hwi ((factA' b1 hb1 h1a w).mp h)
+          exact absurd (heq.symm ▸ hw2) hw1
+        · have ha02 : a0 ∉ (eFun b2).1.1 := by
+            intro h
+            rcases (factC' b2 hb2 h2a h2i a0).mp h with ⟨_, h2⟩ | h2
+            · exact h2 rfl
+            · exact h2a h2.symm
+          exact absurd (heq ▸ ((factA' b1 hb1 h1a a0).mpr ha0i)) ha02
+    · by_cases h1i : b1 ∈ (i.1.1 : Finset (Fin n))
+      · by_cases h2a : b2 = a0
+        · have hw1 : w ∈ (eFun b1).1.1 := (factB' b1 hb1 h1a h1i w).mpr (Or.inr rfl)
+          have hw2 : w ∉ (eFun b2).1.1 := fun h => hwi ((factA' b2 hb2 h2a w).mp h)
+          exact absurd (heq ▸ hw1) hw2
+        · by_cases h2i : b2 ∈ (i.1.1 : Finset (Fin n))
+          · by_cases h12 : b1 = b2
+            · exact h12
+            · have hb1in2 : b1 ∈ (eFun b2).1.1 :=
+                (factB' b2 hb2 h2a h2i b1).mpr (Or.inl ⟨h1i, h12⟩)
+              have hb1not1 : b1 ∉ (eFun b1).1.1 := by
+                intro h
+                rcases (factB' b1 hb1 h1a h1i b1).mp h with ⟨_, h2⟩ | h2
+                · exact h2 rfl
+                · exact hbw b1 h1i h2
+              exact absurd (heq.symm ▸ hb1in2) hb1not1
+          · have ha01 : a0 ∈ (eFun b1).1.1 :=
+              (factB' b1 hb1 h1a h1i a0).mpr (Or.inl ⟨ha0i, fun h => h1a h.symm⟩)
+            have ha02 : a0 ∉ (eFun b2).1.1 := by
+              intro h
+              rcases (factC' b2 hb2 h2a h2i a0).mp h with ⟨_, h2⟩ | h2
+              · exact h2 rfl
+              · exact h2a h2.symm
+            exact absurd (heq ▸ ha01) ha02
+      · by_cases h2a : b2 = a0
+        · have ha01 : a0 ∉ (eFun b1).1.1 := by
+            intro h
+            rcases (factC' b1 hb1 h1a h1i a0).mp h with ⟨_, h2⟩ | h2
+            · exact h2 rfl
+            · exact h1a h2.symm
+          exact absurd (heq.symm ▸ ((factA' b2 hb2 h2a a0).mpr ha0i)) ha01
+        · by_cases h2i : b2 ∈ (i.1.1 : Finset (Fin n))
+          · have ha02 : a0 ∈ (eFun b2).1.1 :=
+              (factB' b2 hb2 h2a h2i a0).mpr (Or.inl ⟨ha0i, fun h => h2a h.symm⟩)
+            have ha01 : a0 ∉ (eFun b1).1.1 := by
+              intro h
+              rcases (factC' b1 hb1 h1a h1i a0).mp h with ⟨_, h2⟩ | h2
+              · exact h2 rfl
+              · exact h1a h2.symm
+            exact absurd (heq.symm ▸ ha02) ha01
+          · by_cases h12 : b1 = b2
+            · exact h12
+            · have hb1in1 : b1 ∈ (eFun b1).1.1 :=
+                (factC' b1 hb1 h1a h1i b1).mpr (Or.inr rfl)
+              have hb1not2 : b1 ∉ (eFun b2).1.1 := by
+                intro h
+                rcases (factC' b2 hb2 h2a h2i b1).mp h with ⟨h2, _⟩ | h2
+                · exact h1i h2
+                · exact h12 h2
+              exact absurd (heq ▸ hb1in1) hb1not2
+  have hcard : (Finset.image eFun (B.1 : Finset (Fin n))).card = (B.1 : Finset (Fin n)).card :=
+    Finset.card_image_of_injOn hinj
+  rw [hcard, hBcard]
+
+lemma ProofSteps.pb55f41af_orb_infl (r : Nat) (n : Nat) (p : Real)
+  (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f)
+  (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) :
+  ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool)
+    (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty})
+    (τ : Equiv.Perm (Fin n)),
+    (∀ u : Fin n, u ∉ (B.1) → τ u = u) →
+      ∀ (hP : ((OpenAIMath186Extension.permEdge τ i.1).1 ∩ (B.1)).Nonempty),
+        OAI.Problem313.Reindex.influence p
+            (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))
+            ⟨OpenAIMath186Extension.permEdge τ i.1, hP⟩
+          = OAI.Problem313.Reindex.influence p
+            (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i := by
+  intro y i τ hτ hP
+  classical
+  have hBgen : ∀ (π : Equiv.Perm (Fin n)), (∀ u : Fin n, u ∉ B.1 → π u = u) →
+      ∀ v : Fin n, v ∈ B.1 → π v ∈ B.1 := by
+    intro π hπ v hv
+    by_contra h
+    have h1 : π (π v) = π v := hπ (π v) h
+    have h4 : π.symm (π (π v)) = π.symm (π v) := congrArg π.symm h1
+    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply] at h4
+    exact h (h4.symm ▸ hv)
+  have hB : ∀ v : Fin n, v ∈ B.1 → τ v ∈ B.1 := hBgen τ hτ
+  have hτ' : ∀ u : Fin n, u ∉ B.1 → τ.symm u = u := by
+    intro u hu
+    have h1 : τ (τ.symm u) = u := Equiv.apply_symm_apply τ u
+    have h2 : τ (τ.symm u) = τ.symm u := by
+      refine hτ (τ.symm u) ?_
+      intro hmem
+      have h3 : τ (τ.symm u) ∈ B.1 := hB (τ.symm u) hmem
+      rw [h1] at h3
+      exact hu h3
+    rw [h1] at h2
+    exact h2.symm
+  have hB' : ∀ v : Fin n, v ∈ B.1 → τ.symm v ∈ B.1 := hBgen τ.symm hτ'
+  have hPτ : ∀ e : OpenAIMath186Extension.Edge n r,
+      (e.1 ∩ B.1).Nonempty → ((OpenAIMath186Extension.permEdge τ e).1 ∩ B.1).Nonempty := by
+    intro e he
+    obtain ⟨v, hv⟩ := he
+    rw [Finset.mem_inter] at hv
+    refine ⟨τ v, ?_⟩
+    rw [Finset.mem_inter]
+    refine ⟨?_, hB v hv.2⟩
+    show τ v ∈ Finset.map (Equiv.toEmbedding τ) e.1
+    exact Finset.mem_map.mpr ⟨v, hv.1, rfl⟩
+  have hPτs : ∀ e : OpenAIMath186Extension.Edge n r,
+      (e.1 ∩ B.1).Nonempty → ((OpenAIMath186Extension.permEdge τ.symm e).1 ∩ B.1).Nonempty := by
+    intro e he
+    obtain ⟨v, hv⟩ := he
+    rw [Finset.mem_inter] at hv
+    refine ⟨τ.symm v, ?_⟩
+    rw [Finset.mem_inter]
+    refine ⟨?_, hB' v hv.2⟩
+    show τ.symm v ∈ Finset.map (Equiv.toEmbedding τ.symm) e.1
+    exact Finset.mem_map.mpr ⟨v, hv.1, rfl⟩
+  have hPe_cancel : ∀ (π : Equiv.Perm (Fin n)) (e : OpenAIMath186Extension.Edge n r),
+      OpenAIMath186Extension.permEdge π.symm (OpenAIMath186Extension.permEdge π e) = e := by
+    intro π e
+    apply Subtype.ext
+    show Finset.map (Equiv.toEmbedding π.symm) (Finset.map (Equiv.toEmbedding π) e.1) = e.1
+    ext v
+    simp only [Finset.mem_map]
+    constructor
+    · rintro ⟨a, ⟨b, hb, rfl⟩, ha⟩
+      have hbv : b = v := by simpa using ha
+      rw [hbv] at hb
+      exact hb
+    · intro hv
+      exact ⟨π v, ⟨v, hv, rfl⟩, by simp⟩
+  have hPτneg : ∀ e : OpenAIMath186Extension.Edge n r,
+      ¬ (e.1 ∩ B.1).Nonempty → ¬ ((OpenAIMath186Extension.permEdge τ.symm e).1 ∩ B.1).Nonempty := by
+    intro e he h2
+    have hpc : OpenAIMath186Extension.permEdge τ (OpenAIMath186Extension.permEdge τ.symm e) = e := by
+      simpa using hPe_cancel τ.symm e
+    exact he (hpc ▸ hPτ (OpenAIMath186Extension.permEdge τ.symm e) h2)
+  have hfix : ∀ e : OpenAIMath186Extension.Edge n r,
+      ¬ (e.1 ∩ B.1).Nonempty → OpenAIMath186Extension.permEdge τ.symm e = e := by
+    intro e he
+    apply Subtype.ext
+    show Finset.map (Equiv.toEmbedding τ.symm) e.1 = e.1
+    ext v
+    simp only [Finset.mem_map]
+    constructor
+    · rintro ⟨w, hw, hwv⟩
+      have hwB : w ∉ B.1 := fun h => he ⟨w, Finset.mem_inter.mpr ⟨hw, h⟩⟩
+      have hwv' : τ.symm w = v := by simpa using hwv
+      rw [← hwv', hτ' w hwB]
+      exact hw
+    · intro hv
+      have hvB : v ∉ B.1 := fun h => he ⟨v, Finset.mem_inter.mpr ⟨hv, h⟩⟩
+      exact ⟨v, hv, by simpa using hτ' v hvB⟩
+  let σ : Equiv.Perm {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ B.1).Nonempty} :=
+    { toFun := fun a => ⟨OpenAIMath186Extension.permEdge τ a.1, hPτ a.1 a.2⟩
+      invFun := fun a => ⟨OpenAIMath186Extension.permEdge τ.symm a.1, hPτs a.1 a.2⟩
+      left_inv := by
+        intro a
+        apply Subtype.ext
+        exact hPe_cancel τ a.1
+      right_inv := by
+        intro a
+        apply Subtype.ext
+        exact hPe_cancel τ.symm a.1 }
+  let F : ({e : OpenAIMath186Extension.Edge n r // (e.1 ∩ B.1).Nonempty} → Bool) → Bool :=
+    fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty) x y)
+  have hjoin : ∀ x : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ B.1).Nonempty} → Bool,
+      OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty)
+          (OAI.Problem313.Reindex.config σ x) y
+        = OpenAIMath186Extension.permuteConfig τ
+            (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty) x y) := by
+    intro x
+    funext e
+    simp only [OpenAIMath186Extension.permuteConfig, OAI.Problem313.RestrictionInfluence.join]
+    by_cases h : (e.1 ∩ B.1).Nonempty
+    · have h2 : ((OpenAIMath186Extension.permEdge τ.symm e).1 ∩ B.1).Nonempty := hPτs e h
+      rw [dif_pos h, dif_pos h2]
+      simp only [OAI.Problem313.Reindex.config]
+      exact congrArg x (Subtype.ext rfl)
+    · have h2 : ¬ ((OpenAIMath186Extension.permEdge τ.symm e).1 ∩ B.1).Nonempty := hPτneg e h
+      rw [dif_neg h, dif_neg h2]
+      exact congrArg y (Subtype.ext (hfix e h).symm)
+  have hfg : ∀ x : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ B.1).Nonempty} → Bool,
+      F (OAI.Problem313.Reindex.config σ x) = F x := by
+    intro x
+    change f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty)
+        (OAI.Problem313.Reindex.config σ x) y)
+      = f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ B.1).Nonempty) x y)
+    rw [hjoin x]
+    exact hf τ _
+  have hmain := OAI.Problem313.Reindex.influence_config σ p F F hfg i
+  have hσi : σ i = ⟨OpenAIMath186Extension.permEdge τ i.1, hP⟩ := Subtype.ext rfl
+  rw [hσi] at hmain
+  exact hmain
+
+lemma ProofSteps.pb55f41af_perY_orbit (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) :
+  ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool) (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+    OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i
+    ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool) (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+      OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i
+      ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool) (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+        OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i
+        ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+        ∃ S : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty},
+          ((Nat.sqrt n : Nat) : Real) ≤ (S.card : Real) ∧
+            ∀ j ∈ S, ∃ τ : Equiv.Perm (Fin n),
+              (∀ u : Fin n, u ∉ (B.1) → τ u = u) ∧
+                OpenAIMath186Extension.permEdge τ i.1 = j.1);
+    let __assembly_child1 : Prop := (∀ (r : Nat) (n : Nat) (p : Real) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool)
+        (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty})
+        (τ : Equiv.Perm (Fin n)),
+        (∀ u : Fin n, u ∉ (B.1) → τ u = u) →
+          ∀ (hP : ((OpenAIMath186Extension.permEdge τ i.1).1 ∩ (B.1)).Nonempty),
+            OAI.Problem313.Reindex.influence p
+                (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))
+                ⟨OpenAIMath186Extension.permEdge τ i.1, hP⟩
+              = OAI.Problem313.Reindex.influence p
+                (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i);
+    ∀ (h_pb55f41af_orb_fam : __assembly_child0),
+    ∀ (h_pb55f41af_orb_infl : __assembly_child1),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro h_pb55f41af_orb_fam h_pb55f41af_orb_infl
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1
+      exact (by
+        intro r hr n p hp hp1 f hf h1 B y i
+        obtain ⟨S, hcard, horbit⟩ := h_pb55f41af_orb_fam r hr n h1 B i
+        have hm : (0 : Real) < ((Nat.sqrt n : Nat) : Real) := by
+          have hpos : (0 : Nat) < Nat.sqrt n := by omega
+          exact_mod_cast hpos
+        refine OAI.Problem313.Reindex.influence_le_total_div (le_of_lt hp) (le_of_lt hp1) (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i S hm hcard ?_
+        intro j hj
+        obtain ⟨τ, hτ, hτj⟩ := horbit j hj
+        have hP : ((OpenAIMath186Extension.permEdge τ i.1).1 ∩ (B.1)).Nonempty := by
+          rw [hτj]
+          exact j.2
+        have hEq := h_pb55f41af_orb_infl r n p f hf B y i τ hτ hP
+        have hjj : j = ⟨OpenAIMath186Extension.permEdge τ i.1, hP⟩ := Subtype.ext hτj.symm
+        rw [hjj]
+        exact hEq
+      )) (@ProofSteps.pb55f41af_orb_fam) (@ProofSteps.pb55f41af_orb_infl)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.pb55f41af_perY (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) : ∀ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool) (i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}),
+        OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i
+        ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ (y : {e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool),
+      (∀ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty},
+        OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i ≤ (∑ j : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.Reindex.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) j) / ((Nat.sqrt n : Nat) : Real))
+      → (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0)
+        ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i));
+    ∀ (h_orbit_all : __assembly_child0),
+    ∀ (h_lowdeg : __assembly_child1),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro h_orbit_all h_lowdeg
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1
+      exact (by
+        intro r hr n p hp hp1 f hf h1 B y
+        exact h_lowdeg r hr n p hp hp1 f hf h1 B y (h_orbit_all r hr n p hp hp1 f hf h1 B y)
+      )) (@ProofSteps.pb55f41af_perY_orbit) (@ProofSteps.pb55f41af_perY_lowdeg)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.pb55f41af_ineq (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = (∑ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), OAI.Problem313.BiasedFourier.weight p y * (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0)));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), ∀ y : ({e : OpenAIMath186Extension.Edge n r // ¬(e.1 ∩ (B.1)).Nonempty} → Bool), (∑ A : Finset {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, if A.Nonempty ∧ (A.card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y))) A) ^ 2 else 0) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p (fun x => f (OAI.Problem313.RestrictionInfluence.join (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) x y)) i));
+    ∀ (h_pb55f41af_mass : __assembly_child0),
+    ∀ (h_pb55f41af_perY : __assembly_child1),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro h_pb55f41af_mass h_pb55f41af_perY
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1
+      exact (by
+        intro r hr n p hp hp1 f hf h1 B
+        classical
+        have hS : (∑ i : {e : OpenAIMath186Extension.Edge n r // (e.1 ∩ (B.1)).Nonempty}, OAI.Problem313.RestrictionInfluence.influence p f ↑i) = (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e) := by
+          rw [Finset.sum_subtype (p := fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) (s := (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)) (h := fun e => by simp) (f := fun e => OpenAIMath186Extension.edgeInfluence p f e)]
+          apply Finset.sum_congr rfl
+          intro i _
+          simp only [OAI.Problem313.RestrictionInfluence.influence, OAI.Problem313.RestrictionInfluence.weight, OpenAIMath186Extension.edgeInfluence, OpenAIMath186Extension.weight]
+        have hmain := OAI.Problem313.original_mass_bound_of_conditional (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty) p (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64) (((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) _ f hp.le hp1.le (h_pb55f41af_mass r hr n p hp hp1 f hf h1 B) (h_pb55f41af_perY r hr n p hp hp1 f hf h1 B)
+        refine hmain.trans (le_of_eq ?_)
+        rw [hS]
+      )) (@ProofSteps.pb55f41af_mass) (@ProofSteps.pb55f41af_perY)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.lc_cm_block (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) : (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0) := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0)) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0));
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0) = (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e ∈ (Finset.univ : Finset (OpenAIMath186Extension.Edge n r)).filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty), OpenAIMath186Extension.edgeInfluence p f e));
+    ∀ (h_pb55f41af_rep : __assembly_child0),
+    ∀ (h_pb55f41af_ineq : __assembly_child1),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro h_pb55f41af_rep h_pb55f41af_ineq
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1
+      exact (by
+        intro r hr n p hp hp1 f hf h1 B
+        obtain ⟨hrepS, hrepE⟩ := h_pb55f41af_rep r hr n p hp hp1 f hf h1 B
+        rw [hrepS, hrepE]
+        exact h_pb55f41af_ineq r hr n p hp hp1 f hf h1 B
+      )) (@ProofSteps.pb55f41af_rep) (@ProofSteps.pb55f41af_ineq)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.lc_low_captured_mass (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}), (∑ S : Finset (OpenAIMath186Extension.Edge n r), (if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2 else 0)) ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * (∑ e : OpenAIMath186Extension.Edge n r, if (e.1 ∩ (B.1)).Nonempty then OpenAIMath186Extension.edgeInfluence p f e else 0));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (S : Finset (OpenAIMath186Extension.Edge n r)) (hS1 : 1 ≤ S.card) (hS2 : (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real) ≤ (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64 then (1 : Real) else 0));
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (e : OpenAIMath186Extension.Edge n r), (∑ B : {B : Finset (Fin n) // B.card = Nat.sqrt n}, if (e.1 ∩ (B.1)).Nonempty then (1 : Real) else 0) ≤ ((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real));
+    let __assembly_child3 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), (0 ≤ ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) ∧ (0 < ((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real)) ∧ (∀ e : OpenAIMath186Extension.Edge n r, 0 ≤ OpenAIMath186Extension.edgeInfluence p f e) ∧ (((((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) * (((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real))) / (((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real)) = 2 * (r : Real) * ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))));
+    ∀ (h_lc_cm_block : __assembly_child0),
+    ∀ (h_lc_cm_capture : __assembly_child1),
+    ∀ (h_lc_cm_incidence : __assembly_child2),
+    ∀ (h_lc_cm_normalize : __assembly_child3),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro __assembly_child3
+      intro h_lc_cm_block h_lc_cm_capture h_lc_cm_incidence h_lc_cm_normalize
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2 __assembly_child3
+      exact (by
+        intro r hr n p hp hp1 f hf h1 hcap
+        obtain ⟨hmnn, hcpos, hInonneg, hcoef⟩ := h_lc_cm_normalize r hr n p hp hp1 f hf h1
+        have hmain := OAI.Problem313.BlockAverage.captured_mass_le
+          (fun _ : {B : Finset (Fin n) // B.card = Nat.sqrt n} => (1 : Real))
+          (fun S : Finset (OpenAIMath186Extension.Edge n r) => (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2)
+          (fun e : OpenAIMath186Extension.Edge n r => OpenAIMath186Extension.edgeInfluence p f e)
+          (fun (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) (S : Finset (OpenAIMath186Extension.Edge n r)) => 1 ≤ (S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card ∧ ((S.filter (fun e : OpenAIMath186Extension.Edge n r => (e.1 ∩ (B.1)).Nonempty)).card : Real) ≤ Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / 64)
+          (fun (B : {B : Finset (Fin n) // B.card = Nat.sqrt n}) (e : OpenAIMath186Extension.Edge n r) => (e.1 ∩ (B.1)).Nonempty)
+          ((Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))))
+          (((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)))
+          (((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real))
+          (((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real))
+          (by intro b; exact zero_le_one)
+          (by intro s; exact sq_nonneg _)
+          hInonneg
+          hmnn
+          hcpos
+          (by
+            intro s hs
+            exact h_lc_cm_capture r hr n p hp hp1 s (Finset.mem_filter.mp hs).2.1 (Finset.mem_filter.mp hs).2.2 hcap)
+          (fun b => h_lc_cm_block r hr n p hp hp1 f hf h1 b)
+          (fun i => h_lc_cm_incidence r hr n i)
+        have hfin : ((((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real))) * (((r : Real) * (Nat.sqrt n : Real) / (n : Real)) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real))) / (((Nat.sqrt n : Real) / (2 * (n : Real))) * ((Nat.choose n (Nat.sqrt n) : Nat) : Real)) * (∑ e : OpenAIMath186Extension.Edge n r, OpenAIMath186Extension.edgeInfluence p f e) = 2 * (r : Real) * ((Nat.sqrt n : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f := by
+          rw [hcoef]
+          rfl
+        exact le_trans hmain (le_of_eq hfin)
+      )) (@ProofSteps.lc_cm_block) (@ProofSteps.lc_cm_capture) (@ProofSteps.lc_cm_incidence) (@ProofSteps.lc_cm_normalize)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.lc_low (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1) : (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ (2 * (r : Real)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ (2 * (r : Real)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ (2 * (r : Real)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2), (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2);
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (hcap : (r : Real) * ((Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))) * (((Nat.sqrt n : Nat) : Real) - 1) / ((n : Real) - 1) ≤ 1 / 2), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), 2 * (r : Real) * (((Nat.sqrt n : Nat) : Real)) ^ (-(1 / 4 : Real)) * OpenAIMath186Extension.totalInfluence p f ≤ 2 * (r : Real) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f);
+    ∀ (h_lc_low_capture_cond : __assembly_child0),
+    ∀ (h_lc_low_captured_mass : __assembly_child1),
+    ∀ (h_lc_low_final_glue : __assembly_child2),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro h_lc_low_capture_cond h_lc_low_captured_mass h_lc_low_final_glue
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2
+      exact (by
+        intro r hr n p hp hp1 f hf h1 h2 h3 h4
+        have hcap := h_lc_low_capture_cond r hr n p hp hp1 h1 h2 h3
+        exact le_trans (h_lc_low_captured_mass r hr n p hp hp1 f hf h1 hcap) (h_lc_low_final_glue r hr n p hp hp1 f hf h1 h4)
+      )) (@ProofSteps.lc_low_capture_cond) (@ProofSteps.lc_low_captured_mass) (@ProofSteps.lc_low_final_glue)
+  apply __assembly_complete
+  all_goals assumption
+
+lemma ProofSteps.large_case (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1) : OpenAIMath186Extension.variance p f ≤ (max ((2:Real)*(r:Real) + (192*(r:Real)) ^ ((r:Real)/((r:Real)-1))) ((Real.log (N:Real)) ^ ((r:Real)/((r:Real)-1))/4) / (Real.log (n:Real)) ^ ((r:Real)/((r:Real)-1))) * OpenAIMath186Extension.totalInfluence p f := by
+  have __assembly_complete : (∀ (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), OpenAIMath186Extension.variance p f ≤ (max ((2:Real)*(r:Real) + (192*(r:Real)) ^ ((r:Real)/((r:Real)-1))) ((Real.log (N:Real)) ^ ((r:Real)/((r:Real)-1))/4) / (Real.log (n:Real)) ^ ((r:Real)/((r:Real)-1))) * OpenAIMath186Extension.totalInfluence p f) :=
+    (show (let __assembly_parent : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (N : Nat) (hN3 : 3 ≤ N) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1/2 : Real)) ≤ 1/2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1/4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), OpenAIMath186Extension.variance p f ≤ (max ((2:Real)*(r:Real) + (192*(r:Real)) ^ ((r:Real)/((r:Real)-1))) ((Real.log (N:Real)) ^ ((r:Real)/((r:Real)-1))/4) / (Real.log (n:Real)) ^ ((r:Real)/((r:Real)-1))) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child0 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n), OpenAIMath186Extension.variance p f = (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) + (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ∧ (∑ S : Finset (OpenAIMath186Extension.Edge n r), (S.card : Real) * (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) = p * (1 - p) * OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) ≤ OpenAIMath186Extension.totalInfluence p f ∧ (0 : Real) < (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)));
+    let __assembly_child1 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)) (h3 : (r : Real) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * (n : Real) ^ (-(1 / 2 : Real)) ≤ 1 / 2) (h4 : ((Nat.sqrt n : Nat) : Real) ^ (-(1 / 4 : Real)) * (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ 1), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => 1 ≤ S.card ∧ (S.card : Real) ≤ (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1))), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ (2 * (r : Real)) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f);
+    let __assembly_child2 : Prop := (∀ (r : Nat) (hr : 3 ≤ r) (n : Nat) (p : Real) (hp : 0 < p) (hp1 : p < 1) (f : OpenAIMath186Extension.Config n r → Bool) (hf : OpenAIMath186Extension.VertexInvariant f) (h1 : r + 1 ≤ Nat.sqrt n) (h2 : Real.log (n : Real) / 3 ≤ Real.log ((Nat.sqrt n : Nat) : Real)), (∑ S ∈ (Finset.univ : Finset (Finset (OpenAIMath186Extension.Edge n r))).filter (fun S => (Real.sqrt (p * (1 - p)) * Real.log ((Nat.sqrt n : Nat) : Real) / (64 * (r : Real))) ^ ((r : Real) / ((r : Real) - 1)) < (S.card : Real)), (OAI.Problem313.BiasedFourier.coeff p (fun x => OAI.Problem313.boolReal (f x)) S) ^ 2) ≤ ((192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) * OpenAIMath186Extension.totalInfluence p f);
+    ∀ (h_lc_fourier : __assembly_child0),
+    ∀ (h_lc_low : __assembly_child1),
+    ∀ (h_lc_tail : __assembly_child2),
+    __assembly_parent) from by
+      intro __assembly_parent
+      intro __assembly_child0
+      intro __assembly_child1
+      intro __assembly_child2
+      intro h_lc_fourier h_lc_low h_lc_tail
+      dsimp +zetaDelta only at *
+      clear __assembly_parent __assembly_child0 __assembly_child1 __assembly_child2
+      exact (by
+        intro r hr N hN3 n p hp hp1 f hf h1 h2 h3 h4
+        obtain ⟨hvar, hdir, hInn, hlogn⟩ := h_lc_fourier r hr n p hp hp1 f hf h1
+        rw [hvar]
+        have hlow := h_lc_low r hr n p hp hp1 f hf h1 h2 h3 h4
+        have htail := h_lc_tail r hr n p hp hp1 f hf h1 h2
+        have hcoef : (2 * (r : Real) + (192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) ≤ max ((2 : Real) * (r : Real) + (192 * (r : Real)) ^ ((r : Real) / ((r : Real) - 1))) ((Real.log (N : Real)) ^ ((r : Real) / ((r : Real) - 1)) / 4) / (Real.log (n : Real)) ^ ((r : Real) / ((r : Real) - 1)) := div_le_div_of_nonneg_right (le_max_left _ _) (le_of_lt hlogn)
+        refine le_trans (add_le_add hlow htail) ?_
+        rw [← add_mul, ← add_div]
+        exact mul_le_mul_of_nonneg_right hcoef hInn
+      )) (@ProofSteps.lc_fourier) (@ProofSteps.lc_low) (@ProofSteps.lc_tail)
+  apply __assembly_complete
+  all_goals assumption
