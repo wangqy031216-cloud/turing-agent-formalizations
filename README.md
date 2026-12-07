@@ -1,6 +1,6 @@
 # Turing Agent Formalizations
 
-> **Living Formalization Archive (长期维护的形式化定理库)** — This repository is the continuously maintained master collection of kernel-verified **Lean 4** mathematical and theoretical computer science formalizations produced with [**Turing Agent**](https://wangqy031216-cloud.github.io/turing-agent/). New research theorems, algorithmic reductions, and benchmark problems are added to [`problems/`](problems/) and [`catalog.json`](catalog.json) on an ongoing basis as they pass independent Lean kernel verification.
+> **Living Formalization Archive** — This repository is the continuously maintained master collection of kernel-verified **Lean 4** mathematical and theoretical computer science formalizations produced with [**Turing Agent**](https://wangqy031216-cloud.github.io/turing-agent/). New research theorems, algorithmic reductions, and benchmark problems are added to [`problems/`](problems/) and [`catalog.json`](catalog.json) on an ongoing basis as they pass independent Lean kernel verification.
 
 [![Status: Actively Maintained](https://img.shields.io/badge/status-actively%20maintained-237859)](CHANGELOG.md)
 [![Paper](https://img.shields.io/badge/arXiv-2611.21299-b4513f)](https://arxiv.org/pdf/2611.21299)
